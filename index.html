@@ -1132,6 +1132,8 @@
     html[lang^="zh"] .fleet-status { text-transform: none; letter-spacing: .08em; }
     .fleet-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
     .fleet-chip[data-status="live"] .fleet-status::before { background: var(--green); }
+    .fleet-all { margin-top: 30px; }
+    .fleet-all a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
     @media (max-width: 620px) {
       .fleet-chip { height: 40px; padding: 0 12px; }
       .fleet-group { margin-top: 28px; }
@@ -1475,6 +1477,7 @@
           <h3><span id="fleet-landing-label">Initialized — goals + roadmap published</span><span class="fleet-group-count" id="fleet-landing-count">30</span></h3>
           <div class="fleet-grid" id="fleet-landing-grid"></div>
         </div>
+        <p class="fleet-all"><a href="/apps" data-i18n="fleetAll">All games &amp; apps →</a></p>
       </section>
 
       <section class="product-page" id="product-page" aria-labelledby="product-title" hidden>
@@ -1537,6 +1540,7 @@
           appsIntro: "Each app solves one clear problem. Open any of them in your browser and start using it.",
           fleetTitle: "Built in the open \u2014 one human, real time",
           fleetIntro: "Every Dawn project \u2014 shipped or still a seed \u2014 has a public home from day one: its end goal, its roadmap, and where it stands right now. Nothing hidden; this is the whole fleet, building in real time.",
+          fleetAll: "All games & apps →",
           npmTitle: "Open-source libraries",
           npmIntro: "Small packages extracted from our apps, published for everyone. Install any of them with npm.",
           libAuthDesc: "Passwordless auth: magic link + 6-digit code + Google sign-in. Edge-safe, zero dependencies.",
@@ -1598,6 +1602,7 @@
           appsIntro: "每款 app 都只專心解決一個清晰問題。打開瀏覽器，就可以直接開始用。",
           fleetTitle: "公開建造中 — 一個人，即時進行",
           fleetIntro: "每一個 Dawn 項目 — 不論已經出街，定係仍然係一粒種子 — 由第一日就有一個公開嘅家：佢嘅最終目標、佢嘅路線圖，同埋佢而家行到邊。冇嘢收埋 — 成個艦隊，即時建造中。",
+          fleetAll: "全部作品 →",
           npmTitle: "開源函式庫",
           npmIntro: "由我哋嘅 app 抽出嚟嘅細小 package，公開畀所有人用。npm 一裝即用。",
           libAuthDesc: "免密碼登入：magic link + 6 位驗證碼 + Google 登入。Edge-safe，零依賴。",
