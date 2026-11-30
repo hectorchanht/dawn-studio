@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>The Open Series · Dawn Studio</title>
+  <meta name="description" content="The Open Series: fifteen Dawn Studio products, each opening one part of life — music, teaching, film, law, health, books and more. Free, public, no walls." />
+  <link rel="canonical" href="https://dawnstudio.app/open" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dawn Studio" />
+  <meta property="og:title" content="The Open Series · Dawn Studio" />
+  <meta property="og:description" content="The Open Series: fifteen Dawn Studio products, each opening one part of life — music, teaching, film, law, health, books and more. Free, public, no walls." />
+  <meta property="og:url" content="https://dawnstudio.app/open" />
+  <meta property="og:image" content="https://dawnstudio.app/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Open Series · Dawn Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Open Series · Dawn Studio" />
+  <meta name="twitter:description" content="The Open Series: fifteen Dawn Studio products, each opening one part of life — music, teaching, film, law, health, books and more. Free, public, no walls." />
+  <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="alternate" type="application/rss+xml" title="Dawn Studio Changelog" href="/changelog/feed.xml" />
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --amber: #f3a23b; --green: #35a66f; --teal: #2e9c95; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --green: #52c28c; --teal: #55bdb5; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
+    main { width: min(100% - 32px, 1180px); margin-inline: auto; padding-block: 48px 80px; }
+    a { color: var(--ink); transition: color .3s var(--ease); }
+    a:hover { color: var(--theme); }
+    :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
+    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    .topnav a:hover { color: var(--theme); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    footer p { margin: 0; color: var(--muted); }
+    footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    footer a:hover { color: var(--theme); }
+
+    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
+    h1 .accent { color: var(--theme); }
+    .lede { color: var(--muted); font-size: 1.075rem; margin: 0; max-width: 640px; text-wrap: pretty; }
+    .counts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font: 500 .78rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    html[lang^="zh"] .counts { text-transform: none; letter-spacing: .04em; }
+    .counts b { color: var(--ink); font-weight: 700; }
+    .counts .dot { color: var(--green); }
+
+    .toolbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search { flex: 1 1 240px; display: flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; min-height: 44px; }
+    .search svg { flex: none; color: var(--muted); }
+    .search input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--ink); font: inherit; font-size: 15.5px; min-height: 44px; }
+    .search input::placeholder { color: var(--muted); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-btn { appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 14.5px; font-weight: 600; border-radius: 999px; padding: 0 18px; min-height: 44px; transition: background .15s, color .15s, border-color .15s; }
+    .chip-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+    .chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .lang-switch button { appearance: none; cursor: pointer; border: none; background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 0 14px; min-height: 44px; }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+    section { margin-top: 40px; }
+    .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+    .sec-head .sec-sub { color: var(--muted); font-size: .9rem; }
+    .sec-head .sec-count { color: var(--muted); font-size: .85rem; margin-left: auto; font-variant-numeric: tabular-nums; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 14px; }
+
+    /* card: fixed geometry — content never stretches the card (NO STRETCH) */
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; height: 254px; display: flex; flex-direction: column; overflow: hidden; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .glyph { width: 46px; height: 46px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 21px; background: var(--bg); color: var(--theme); border: 1px solid var(--line); }
+    .card[data-kind="game"] .glyph { color: var(--teal); }
+    .glyph.latin { font-size: 15px; font-weight: 800; letter-spacing: .02em; }
+    .status { flex: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; line-height: 1.5; white-space: nowrap; }
+    .status.live { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+    .status.trial { background: color-mix(in srgb, var(--amber) 20%, transparent); color: var(--amber); }
+    .status.dev { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); }
+    .card h3 { font-weight: 800; font-size: 19px; line-height: 1.35; letter-spacing: -.01em; margin: 13px 0 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .card h3 .sub { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .domain { font: 500 12.5px/1.5 "IBM Plex Mono", monospace; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0 8px; }
+    .desc { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-foot { margin-top: auto; padding-top: 12px; }
+    .go { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: 14.5px; font-weight: 700; color: #fff; background: var(--theme); border-radius: 9px; padding: 0 16px; min-height: 38px; }
+    .go:hover { color: #fff; filter: brightness(1.08); }
+    .card[data-kind="game"] .go { background: var(--teal); }
+    @media (prefers-color-scheme: dark) { .card[data-kind="game"] .go { color: #07332f; } .card[data-kind="game"] .go:hover { color: #07332f; } }
+    .go svg { flex: none; }
+    .soon { display: inline-flex; align-items: center; font-size: 13.5px; color: var(--muted); border: 1px dashed var(--line); border-radius: 9px; padding: 0 14px; min-height: 38px; }
+
+    .empty { display: none; text-align: center; color: var(--muted); padding: 52px 20px; font-size: 15px; border: 1px dashed var(--line); border-radius: 14px; margin-top: 40px; }
+    .empty.show { display: block; }
+    section.hidden, .card.hidden { display: none; }
+    .colophon { margin-top: 56px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .card { height: 238px; padding: 14px; }
+      .domain { font-size: 11px; }
+      .card h3 { font-size: 16.5px; }
+      .card h3 .sub { font-size: 13px; }
+      .glyph { width: 40px; height: 40px; font-size: 18px; }
+      main { padding-block: 32px 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  
+    .xband { margin-top: 48px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--surface); }
+    .xband h2 { font-size: 1.05rem; margin: 0 0 8px; letter-spacing: -.01em; }
+    .xband p { color: var(--muted); font-size: .92rem; margin: 0 0 12px; }
+    .xband .xrow { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    .xband a { font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; display: inline-flex; min-height: 32px; align-items: center; }
+
+    .world { margin-top: 30px; }
+    .world p { color: var(--muted); max-width: 680px; margin: 0 0 12px; font-size: 1.02rem; text-wrap: pretty; }
+    .world p b { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <a class="back" href="/">← Dawn Studio</a>
+      <nav class="topnav" aria-label="Dawn Studio">
+        <a href="/games">Games</a>
+        <a href="/apps">Apps</a>
+        <a href="/jadefall">JadeFall</a>
+        <a href="/open">Open Series</a>
+        <a href="/examples">Examples</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </div>
+
+    <h1>Dawn Studio <span class="accent" data-i18n="pageTitle">The Open Series</span></h1>
+    <p class="lede" data-i18n="lede">Fifteen products, one promise: open. Every Open* product takes one part of life — music, teaching, film, law, health, books — and opens it to everyone: free, public, no walls.</p>
+    <div class="counts" id="counts"></div>
+
+    <section class="world" aria-labelledby="idea-title">
+      <div class="sec-head">
+        <h2 id="idea-title" data-i18n="ideaTitle">The idea</h2>
+      </div>
+      <p data-i18n="ideaP1">Everyone talks to an AI every day — but almost nobody can turn that talk into a published, working thing. The Open Series is built on the opposite bet: <b>talk, and it ships</b> — a blog in every language, a lesson on anything, a library with the doors off.</p>
+      <p data-i18n="ideaP2">Each product is founded in the open, with its end goal and roadmap public from day one, and each one stays free to use. Open is not a pricing tier here; it is the house rule.</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <label class="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="q" type="search" autocomplete="off" placeholder="Search…" aria-label="Search" />
+        </label>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="sec-open" aria-labelledby="open-title">
+      <div class="sec-head">
+        <h2 id="open-title" data-i18n="openTitle">The Open Series</h2>
+        <span class="sec-sub" data-i18n="openSub">Fifteen doors, all open</span>
+        <span class="sec-count" id="count-open"></span>
+      </div>
+      <div class="grid" id="grid-open"></div>
+    </section>
+
+    <div class="empty" id="empty"><span data-i18n="empty">Nothing matches — try a different keyword.</span></div>
+
+    <div class="xband">
+      <h2 data-i18n="xTitle">Beyond the Open Series</h2>
+      <p data-i18n="xSub">Dawn also builds originals that are not Open* — RealUFO, HuntSteals, Numerology and more — plus the whole JadeFall game fleet.</p>
+      <div class="xrow">
+        <a href="/apps" data-i18n="xApps">All apps &amp; software →</a>
+        <a href="/games" data-i18n="xGames">Games →</a>
+        <a href="/jadefall" data-i18n="xJadefall">The JadeFall universe →</a>
+      </div>
+    </div>
+
+    <p class="colophon" data-i18n="colophon">Dawn Studio — one human + AI, building every piece in the open.</p>
+
+    <footer>
+      <p>© 2026 Dawn Studio</p>
+      <a href="/">Home</a>
+      <a href="/games">Games</a>
+      <a href="/apps">Apps</a>
+      <a href="/jadefall">JadeFall</a>
+      <a href="/open">Open Series</a>
+      <a href="/examples">Examples</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/blog">Blog</a>
+      <a href="/canon">Canon</a>
+      <a href="/privacy.html">Privacy</a>
+    </footer>
+  </main>
+
+  <script>
+    var ITEMS = [
+      { glyph:"OM", en:"OpenMusic", domain:"openmusic.dawnstudio.app", descZh:"免費聽歌、分享音樂嘅平台 — 你同 AI 講想聽咩，歌單就嚟。", descEn:"Free music listening and sharing — tell the AI what you feel like, get the playlist.", status:"live", url:"https://openmusic.dawnstudio.app/", keys:"openmusic 音樂 聽歌 music", family:"open" },
+      { glyph:"OT", en:"OpenTeacher", domain:"openteacher.dawnstudio.app", descZh:"AI 老師：一對一咁教你學任何嘢，唔識問到識。", descEn:"An AI teacher that tutors you one-on-one, on anything, until it clicks.", status:"live", url:"https://openteacher.dawnstudio.app/", keys:"openteacher 老師 學習 teacher learning", family:"open" },
+      { glyph:"OMv", en:"OpenMovies", domain:"openmovies.dawnstudio.app", descZh:"搵戲、睇戲嘅入口：想睇咩戲，一版幫你搵到去到。", descEn:"Your front door to films — find what to watch and get straight to it.", status:"live", url:"https://openmovies.dawnstudio.app/", keys:"openmovies 電影 戲 movies film", family:"open" },
+      { glyph:"OQ", en:"OpenQ", domain:"openq.dawnstudio.app", descZh:"公開提問嘅地方：問問題、等答案，知識唔收埋。", descEn:"Open questions, open answers — ask in public and let the knowledge stay public.", status:"live", url:"https://openq.dawnstudio.app/", keys:"openq 問題 提問 questions qa", family:"open" },
+      { glyph:"OB", en:"OpenBlog", domain:"openblog.dawnstudio.app", descZh:"同 AI 講完嘢，一鍵變成多語言發佈嘅網誌 — 人人都可以出 blog。", descEn:"Talk to an AI, publish a blog in any language — blogging for everyone.", status:"live", url:"https://openblog.dawnstudio.app/", keys:"openblog 網誌 部落格 blog", family:"open" },
+      { glyph:"OP", en:"OpenPaper", domain:"openpaper.dawnstudio.app", descZh:"論文館：論文全文公開放好，一篇篇慢慢睇、慢慢查證。", descEn:"A public paper library — full texts, openly shelved, each one open to checking.", status:"live", url:"https://openpaper.dawnstudio.app/", keys:"openpaper 論文 paper research", family:"open" },
+      { glyph:"OL", en:"OpenLaw", domain:"openlaw.dawnstudio.app", descZh:"法律資訊入口：法律嘅嘢，寫到人人都睇得明。", descEn:"Legal information written so everyone can actually understand it.", status:"live", url:"https://openlaw.dawnstudio.app/", keys:"openlaw 法律 law legal", family:"open" },
+      { glyph:"OH", en:"OpenHealth", domain:"openhealth.dawnstudio.app", descZh:"健康資訊同管理：自己嘅身體，自己睇得清清楚楚。", descEn:"Health information and tracking — your body, made clear to you.", status:"live", url:"https://openhealth.dawnstudio.app/", keys:"openhealth 健康 health", family:"open" },
+      { glyph:"OBi", en:"OpenBible", domain:"openbible.dawnstudio.app", descZh:"聖經研讀：經文公開放好，隨時翻、隨時查。", descEn:"Bible study with the text open to everyone — read and look up anytime.", status:"live", url:"https://openbible.dawnstudio.app/", keys:"openbible 聖經 bible", family:"open" },
+      { glyph:"OLa", en:"OpenLanguage", domain:"openlanguage.dawnstudio.app", descZh:"學語言嘅地方：邊種語言都好，開口學就係。", descEn:"Language learning, open to all — whatever the language, start speaking it.", status:"live", url:"https://openlanguage.dawnstudio.app/", keys:"openlanguage 語言 學習 language", family:"open" },
+      { glyph:"OS", en:"OpenSchool", domain:"openschool.dawnstudio.app", descZh:"開放學校：冇圍牆嘅課室，人人入得嚟學嘢。", descEn:"An open school — a classroom with no walls, everyone can come and learn.", status:"live", url:"https://openschool.dawnstudio.app/", keys:"openschool 學校 課程 school courses", family:"open" },
+      { glyph:"OBk", en:"OpenBook", domain:"openbook.dawnstudio.app", descZh:"開放書庫：書，係攞嚟俾人睇嘅 — 呢度開晒出嚟。", descEn:"An open book collection — books exist to be read, so here they are, open.", status:"live", url:"https://openbook.dawnstudio.app/", keys:"openbook 書 閱讀 book reading", family:"open" },
+      { glyph:"OSt", en:"OpenStory", domain:"openstory.dawnstudio.app", descZh:"故事嘅家：寫故事、睇故事，故事唔應該鎖住。", descEn:"A home for stories — write them, read them; stories shouldn't be locked away.", status:"live", url:"https://openstory.dawnstudio.app/", keys:"openstory 故事 小說 story fiction", family:"open" },
+      { glyph:"ON", en:"OpenNews", domain:"opennews.dawnstudio.app", descZh:"新聞入口：世界發生咩事，一版睇清。", descEn:"News at a glance — what's happening in the world, on one page.", status:"live", url:"https://opennews.dawnstudio.app/", keys:"opennews 新聞 news", family:"open" },
+      { glyph:"OPd", en:"OpenPodcast", domain:"openpodcast.dawnstudio.app", descZh:"播客平台：用耳仔聽嘅節目，想聽就撳。", descEn:"Podcasts — shows for your ears, one tap away.", status:"live", url:"https://openpodcast.dawnstudio.app/", keys:"openpodcast 播客 podcast", family:"open" }
+    ];
+
+    var COPY = {
+      en: {
+        pageTitle: "The Open Series",
+        lede: "Fifteen products, one promise: open. Every Open* product takes one part of life — music, teaching, film, law, health, books — and opens it to everyone: free, public, no walls.",
+        ideaTitle: "The idea",
+        ideaP1: "Everyone talks to an AI every day — but almost nobody can turn that talk into a published, working thing. The Open Series is built on the opposite bet: <b>talk, and it ships</b> — a blog in every language, a lesson on anything, a library with the doors off.",
+        ideaP2: "Each product is founded in the open, with its end goal and roadmap public from day one, and each one stays free to use. Open is not a pricing tier here; it is the house rule.",
+        openTitle: "The Open Series",
+        openSub: "Fifteen doors, all open",
+        searchPh: "Search the Open Series…",
+        empty: "Nothing matches — try a different keyword.",
+        colophon: "Dawn Studio — one human + AI, building every piece in the open.",
+        xTitle: "Beyond the Open Series",
+        xSub: "Dawn also builds originals that are not Open* — RealUFO, HuntSteals, Numerology and more — plus the whole JadeFall game fleet.",
+        xApps: "All apps & software →", xGames: "Games →", xJadefall: "The JadeFall universe →",
+        live: "Live", trial: "Playable preview", dev: "In development",
+        go: "Visit", soon: "In development — stay tuned", shown: "shown",
+        counts: function (a, live) { return "<span><b>" + a + "</b> products</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>free · public · no walls</span>"; }
+      },
+      zh: {
+        pageTitle: "Open 系列",
+        lede: "十五件產品，一個承諾：開放。每件 Open* 產品攞生活嘅一塊 — 音樂、教學、電影、法律、健康、書 — 向所有人打開：免費、公開、冇圍牆。",
+        ideaTitle: "嗰個諗法",
+        ideaP1: "人人每日都同 AI 講嘢 — 但冇幾多人可以將嗰啲對話，變成一件真係發佈到、出到街嘅成品。Open 系列賭嘅係相反嗰邊：<b>講完，就出到街</b> — 一篇多語言網誌、一堂咩都教嘅課、一間拆咗門嘅圖書館。",
+        ideaP2: "每件產品都係公開成立，第一日就公開佢嘅最終目標同路線圖，而且一直免費俾人用。喺呢度，Open 唔係一個價位 — 係屋企嘅規矩。",
+        openTitle: "Open 系列",
+        openSub: "十五道門，全部開住",
+        searchPh: "搜尋 Open 系列…",
+        empty: "搵唔到符合嘅項目 — 試下另一個關鍵字。",
+        colophon: "Dawn Studio — 一個人 ＋ AI，公開地起每一件作品。",
+        xTitle: "Open 系列以外",
+        xSub: "Dawn 仲有唔係 Open* 嘅原創 — RealUFO、HuntSteals、Numerology 等等 — 同成個玉降遊戲艦隊。",
+        xApps: "全部 App ／ 軟件 →", xGames: "遊戲 →", xJadefall: "玉降宇宙 →",
+        live: "已上線", trial: "試玩中", dev: "開發中",
+        go: "前往", soon: "開發中，敬請期待", shown: "項",
+        counts: function (a, live) { return "<span><b>" + a + "</b> 件產品</span><span><span class='dot'>●</span> <b>" + live + "</b> 件已開通</span><span>免費 · 公開 · 冇圍牆</span>"; }
+      }
+    };
+
+    var lang = "en";
+
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function cardHTML(it) {
+      var S = COPY[lang];
+      var desc = lang === "zh" ? it.descZh : it.descEn;
+      var glyphCls = /[一-鿿]/.test(it.glyph) ? "glyph" : "glyph latin";
+      var foot = "<a class='go' href='" + esc(it.url) + "' target='_blank' rel='noopener'>" + S.go + " <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg></a>";
+      return "<article class='card' data-kind='app' data-keys='" + esc((it.keys + " " + it.en + " " + it.domain).toLowerCase()) + "'>" +
+        "<div class='card-top'><div class='" + glyphCls + "'>" + esc(it.glyph) + "</div>" +
+        "<span class='status " + it.status + "'>" + S[it.status] + "</span></div>" +
+        "<h3>" + esc(it.en) + "</h3>" +
+        "<p class='domain'>" + esc(it.domain) + "</p>" +
+        "<p class='desc'>" + esc(desc) + "</p>" +
+        "<div class='card-foot'>" + foot + "</div></article>";
+    }
+
+    function render() {
+      document.getElementById("grid-open").innerHTML = ITEMS.map(cardHTML).join("");
+      var live = ITEMS.filter(function (i) { return !!i.url; }).length;
+      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, live);
+      applyFilter();
+    }
+
+    function applyFilter() {
+      var q = document.getElementById("q").value.trim().toLowerCase();
+      var visible = 0;
+      Array.prototype.forEach.call(document.getElementById("grid-open").children, function (card) {
+        var ok = !q || card.getAttribute("data-keys").indexOf(q) !== -1;
+        card.classList.toggle("hidden", !ok);
+        if (ok) visible++;
+      });
+      document.getElementById("count-open").textContent = visible + " " + COPY[lang].shown;
+      document.getElementById("empty").classList.toggle("show", visible === 0);
+    }
+
+    function setLanguage(next) {
+      lang = next;
+      var strings = COPY[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (strings[key]) el.innerHTML = strings[key];
+      });
+      document.getElementById("q").placeholder = strings.searchPh;
+      document.querySelectorAll("[data-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-lang") === lang ? "true" : "false");
+      });
+      render();
+    }
+
+    document.getElementById("q").addEventListener("input", applyFilter);
+    document.querySelectorAll("[data-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var next = button.getAttribute("data-lang");
+        try { localStorage.setItem("dawn-lang", next); } catch (e) {}
+        setLanguage(next);
+      });
+    });
+
+    var savedLang = null;
+    try { savedLang = localStorage.getItem("dawn-lang"); } catch (e) {}
+    var startLang = savedLang || (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+    if (startLang === "zh") { setLanguage("zh"); } else { render(); }
+  </script>
+</body>
+</html>

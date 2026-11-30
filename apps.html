@@ -4,22 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>All games &amp; apps · Dawn Studio</title>
-  <meta name="description" content="Every JadeFall game and every Dawn Studio app on one page — what is live, what is in preview, and what is in development, each with a straight link to open it." />
+  <title>Apps & software · Dawn Studio</title>
+  <meta name="description" content="The Dawn Studio software shelf — the Open Series and Dawn originals: music, teaching, research, deals, money and more, each live on its own site." />
   <link rel="canonical" href="https://dawnstudio.app/apps" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dawn Studio" />
-  <meta property="og:title" content="All games &amp; apps · Dawn Studio" />
-  <meta property="og:description" content="Every JadeFall game and every Dawn Studio app on one page — what is live, what is in preview, and what is in development, each with a straight link to open it." />
+  <meta property="og:title" content="Apps & software · Dawn Studio" />
+  <meta property="og:description" content="The Dawn Studio software shelf — the Open Series and Dawn originals: music, teaching, research, deals, money and more, each live on its own site." />
   <meta property="og:url" content="https://dawnstudio.app/apps" />
   <meta property="og:image" content="https://dawnstudio.app/og.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="All games &amp; apps · Dawn Studio" />
+  <meta property="og:image:alt" content="Apps & software · Dawn Studio" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="All games &amp; apps · Dawn Studio" />
-  <meta name="twitter:description" content="Every JadeFall game and every Dawn Studio app on one page — what is live, what is in preview, and what is in development, each with a straight link to open it." />
+  <meta name="twitter:title" content="Apps & software · Dawn Studio" />
+  <meta name="twitter:description" content="The Dawn Studio software shelf — the Open Series and Dawn originals: music, teaching, research, deals, money and more, each live on its own site." />
   <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -110,6 +110,12 @@
       main { padding-block: 32px 56px; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  
+    .xband { margin-top: 48px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--surface); }
+    .xband h2 { font-size: 1.05rem; margin: 0 0 8px; letter-spacing: -.01em; }
+    .xband p { color: var(--muted); font-size: .92rem; margin: 0 0 12px; }
+    .xband .xrow { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    .xband a { font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; display: inline-flex; min-height: 32px; align-items: center; }
   </style>
 </head>
 <body>
@@ -117,27 +123,30 @@
     <div class="topbar">
       <a class="back" href="/">← Dawn Studio</a>
       <nav class="topnav" aria-label="Dawn Studio">
-        <a href="/#apps">Apps</a>
+        <a href="/games">Games</a>
+        <a href="/apps">Apps</a>
+        <a href="/jadefall">JadeFall</a>
+        <a href="/open">Open Series</a>
         <a href="/examples">Examples</a>
         <a href="/changelog">Changelog</a>
         <a href="/blog">Blog</a>
       </nav>
     </div>
 
-    <h1>Dawn Studio <span class="accent" data-i18n="pageTitle">Everything, on one page</span></h1>
-    <p class="lede" data-i18n="lede">Every JadeFall game and every Dawn Studio app, listed here. See something you want to play or use — hit Visit and you are there. Anything not open yet is honestly marked In development, never a dead link.</p>
+    <h1>Dawn Studio <span class="accent" data-i18n="pageTitle">Apps &amp; software</span></h1>
+    <p class="lede" data-i18n="lede">Software and services by Dawn Studio — the Open Series plus Dawn originals. The games have moved to their own page; everything here is a tool for real life, live on its own site.</p>
     <div class="counts" id="counts"></div>
 
     <div class="toolbar">
       <div class="toolbar-row">
         <label class="search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="q" type="search" autocomplete="off" placeholder="Search games or apps…" aria-label="Search" />
+          <input id="q" type="search" autocomplete="off" placeholder="Search…" aria-label="Search" />
         </label>
         <div class="filters" role="group" aria-label="Filter">
           <button class="chip-btn" data-filter="all" aria-pressed="true" data-i18n="fAll">All</button>
-          <button class="chip-btn" data-filter="game" aria-pressed="false" data-i18n="fGames">Games</button>
-          <button class="chip-btn" data-filter="app" aria-pressed="false" data-i18n="fApps">Apps</button>
+          <button class="chip-btn" data-filter="open" aria-pressed="false" data-i18n="fOpen">Open Series</button>
+          <button class="chip-btn" data-filter="studio" aria-pressed="false" data-i18n="fStudio">Dawn Originals</button>
         </div>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -145,15 +154,6 @@
         </div>
       </div>
     </div>
-
-    <section id="sec-games" aria-labelledby="games-title">
-      <div class="sec-head">
-        <h2 id="games-title" data-i18n="gamesTitle">Games — The JadeFall Series</h2>
-        <span class="sec-sub" data-i18n="gamesSub">Twelve games in the JadeFall world</span>
-        <span class="sec-count" id="count-games"></span>
-      </div>
-      <div class="grid" id="grid-games"></div>
-    </section>
 
     <section id="sec-apps" aria-labelledby="apps-title">
       <div class="sec-head">
@@ -166,185 +166,89 @@
 
     <div class="empty" id="empty"><span data-i18n="empty">Nothing matches — try a different keyword.</span></div>
 
+    <div class="xband">
+      <h2 data-i18n="xTitle">Looking for the games?</h2>
+      <p data-i18n="xSub">The JadeFall games live on their own pages now — the full game catalogue, and the universe hub behind them.</p>
+      <div class="xrow">
+        <a href="/games" data-i18n="xGames">Games →</a>
+        <a href="/jadefall" data-i18n="xJadefall">The JadeFall universe →</a>
+        <a href="/open" data-i18n="xOpen">The Open Series →</a>
+      </div>
+    </div>
+
     <p class="colophon" data-i18n="colophon">Dawn Studio — one human + AI, building every piece in the open.</p>
 
     <footer>
       <p>© 2026 Dawn Studio</p>
+      <a href="/">Home</a>
+      <a href="/games">Games</a>
+      <a href="/apps">Apps</a>
+      <a href="/jadefall">JadeFall</a>
+      <a href="/open">Open Series</a>
       <a href="/examples">Examples</a>
       <a href="/changelog">Changelog</a>
       <a href="/blog">Blog</a>
       <a href="/canon">Canon</a>
       <a href="/privacy.html">Privacy</a>
-      <a href="/">Home</a>
     </footer>
   </main>
 
   <script>
-    // status: live = 已上線 (URL verified reachable), trial = 試玩中, dev = 開發中 (no link, by design)
     var ITEMS = [
-      // ---------- GAMES · 玉降系列 ----------
-      { kind:"game", glyph:"獵", nameZh:"夜獵", nameEn:"Night Hunt", domain:"nighthunt.dawnstudio.app",
-        descZh:"玉降競技場即時對戰：入夜開獵，喺場上同其他獵手一決高下。",
-        descEn:"Real-time arena battles in the JadeFall world — the hunt opens at nightfall.",
-        status:"live", url:"https://nighthunt.dawnstudio.app/play/", keys:"夜獵 night hunt nighthunt 競技 對戰 arena" },
-      { kind:"game", glyph:"珠", nameZh:"連珠", nameEn:"Orbfall", domain:"orbfall.dawnstudio.app",
-        descZh:"落珠連線解謎：睇準玉珠點落、點連，一線通關。",
-        descEn:"Falling-orb link puzzles — read the drop, chain the jade orbs, clear the line.",
-        status:"trial", url:"https://orbfall.dawnstudio.app/", keys:"連珠 orbfall 連珠 解謎 puzzle orbs" },
-      { kind:"game", glyph:"軍", nameZh:"破軍", nameEn:"STARBREAKER", domain:"starbreaker.dawnstudio.app",
-        descZh:"以破軍星為名嘅硬派戰鬥：正面破陣，星碎敵亡。",
-        descEn:"Hard-edged combat named for the breaker star — smash the line head-on.",
-        status:"live", url:"https://starbreaker.dawnstudio.app/", keys:"破軍 starbreaker 戰鬥 combat" },
-      { kind:"game", glyph:"守", nameZh:"守夜", nameEn:"Night Watcher", domain:"nightwatcher.dawnstudio.app",
-        descZh:"守住漫漫長夜：一波波守到天光，唔俾夜色攻入嚟。",
-        descEn:"Hold the long night — wave after wave of defence until dawn.",
-        status:"live", url:"https://nightwatcher.dawnstudio.app/", keys:"守夜 night watcher nightwatcher 守衛 defence night watch" },
-      { kind:"game", glyph:"契", nameZh:"千契", nameEn:"Pactbound", domain:"pactbound.dawnstudio.app",
-        descZh:"卡牌對戰：簽下千份契約，召喚卡獸上台，用術牌同獸陣決勝。",
-        descEn:"Card battles — sign a thousand pacts, summon beasts to the board, win with spells and formations.",
-        status:"live", url:"https://pactbound.dawnstudio.app/", keys:"千契 pactbound 卡牌 卡獸 card battle" },
-      { kind:"game", glyph:"獸", nameZh:"獸鬥", nameEn:"Beastbrawl", domain:"beastbrawl.dawnstudio.app",
-        descZh:"獸與獸正面對決：養獸、配陣、鬥到最後一隻企得穩。",
-        descEn:"Beast-on-beast duels — raise, arrange and fight until one beast stands.",
-        status:"live", url:"https://beastbrawl.dawnstudio.app/", keys:"獸鬥 beastbrawl 怪獸 對決 beast duel" },
-      { kind:"game", glyph:"日", nameZh:"逐日", nameEn:"Sun Chaser", domain:"sunchaser.dawnstudio.app",
-        descZh:"追住太陽跑嘅冒險：夸父逐日，跑唔停、追到底。",
-        descEn:"An adventure chasing the sun — run like Kuafu, never stop, never let go.",
-        status:"live", url:"https://sunchaser.dawnstudio.app/", keys:"逐日 sun chaser sunchaser 冒險 跑酷 chase sun adventure" },
-      { kind:"game", glyph:"薪", nameZh:"薪火", nameEn:"Fire and Hope", domain:"fireandhope.dawnstudio.app",
-        descZh:"薪火相傳：守住一簇火種，喺寒夜入面傳落去、燒落去。",
-        descEn:"Pass the flame — guard one ember and carry it through the cold night.",
-        status:"live", url:"https://fireandhope.dawnstudio.app/", keys:"薪火 fire and hope fireandhope 火種 生存 flame survival" },
-      { kind:"game", glyph:"營", nameZh:"營火", nameEn:"Emberhaven", domain:"emberhaven.dawnstudio.app",
-        descZh:"圍住營火嘅慢活一作：紮營、圍爐、同夥伴過一晚。",
-        descEn:"A slow evening around the campfire — pitch camp, gather close, spend the night together.",
-        status:"live", url:"https://emberhaven.dawnstudio.app/", keys:"營火 emberhaven 紮營 campfire cozy" },
-      { kind:"game", glyph:"弈", nameZh:"天弈", nameEn:"Gods' Gambit", domain:"godsgambit.dawnstudio.app",
-        descZh:"以天為盤嘅策略對弈：一步定大局，同天對弈。",
-        descEn:"Strategy on a board as wide as the sky — one move shapes the whole game.",
-        status:"live", url:"https://godsgambit.dawnstudio.app/", keys:"天弈 gods gambit godsgambit 棋 策略 strategy board" },
-      { kind:"game", glyph:"案", nameZh:"夜案", nameEn:"Night Detective", domain:"nightdetective.dawnstudio.app",
-        descZh:"夜半查案：喺玉降世界嘅夜色入面，逐條線索破案。",
-        descEn:"Cases after dark — follow every clue through the JadeFall night and crack the case.",
-        status:"live", url:"https://nightdetective.dawnstudio.app/", keys:"夜案 night detective nightdetective 推理 查案 detective mystery" },
-      { kind:"game", glyph:"甲", nameZh:"金縷玉甲", nameEn:"Goldenseam", domain:"goldenseam.dawnstudio.app",
-        descZh:"鑄造傳說中嘅金縷玉甲：一片玉一片金，砌出最強防線。",
-        descEn:"Forge the legendary jade armour sewn with gold thread, plate by plate.",
-        status:"live", url:"https://goldenseam.dawnstudio.app/", keys:"金縷玉甲 goldenseam 裝備 鑄造 armour forge" },
-
-      // ---------- APPS · Dawn 產品 ----------
-      { kind:"app", glyph:"OM", nameZh:"", nameEn:"OpenMusic", domain:"openmusic.dawnstudio.app",
-        descZh:"免費聽歌、分享音樂嘅平台 — 你同 AI 講想聽咩，歌單就嚟。",
-        descEn:"Free music listening and sharing — tell the AI what you feel like, get the playlist.",
-        status:"live", url:"https://openmusic.dawnstudio.app/", keys:"openmusic 音樂 聽歌 music" },
-      { kind:"app", glyph:"OT", nameZh:"", nameEn:"OpenTeacher", domain:"openteacher.dawnstudio.app",
-        descZh:"AI 老師：一對一咁教你學任何嘢，唔識問到識。",
-        descEn:"An AI teacher that tutors you one-on-one, on anything, until it clicks.",
-        status:"live", url:"https://openteacher.dawnstudio.app/", keys:"openteacher 老師 學習 teacher learning" },
-      { kind:"app", glyph:"OMv", nameZh:"", nameEn:"OpenMovies", domain:"openmovies.dawnstudio.app",
-        descZh:"搵戲、睇戲嘅入口：想睇咩戲，一版幫你搵到去到。",
-        descEn:"Your front door to films — find what to watch and get straight to it.",
-        status:"live", url:"https://openmovies.dawnstudio.app/", keys:"openmovies 電影 戲 movies film" },
-      { kind:"app", glyph:"UFO", nameZh:"", nameEn:"RealUFO", domain:"realufo.org",
-        descZh:"UAP／UFO 研究平台：目擊報告、檔案同研究，一手認真整理。",
-        descEn:"A serious UAP / UFO research platform — sightings, files and research, properly organised.",
-        status:"live", url:"https://realufo.org/", keys:"realufo ufo uap 研究 research" },
-      { kind:"app", glyph:"HS", nameZh:"", nameEn:"HuntSteals", domain:"huntsteals.dawnstudio.app",
-        descZh:"筍貨獵人：幫你周圍搵平到笑嘅著數，過咗筍價線即刻話你知。",
-        descEn:"Steal hunting — scans for deals so good they're steals, and pings you past the steal line.",
-        status:"live", url:"https://huntsteals.dawnstudio.app/", keys:"huntsteals 筍貨 平貨 deals steals shopping" },
-      { kind:"app", glyph:"命", nameZh:"", nameEn:"Numerology", domain:"numerology.dawnstudio.app",
-        descZh:"命理數字學：用你嘅出生日期，計出屬於你嘅數字同啟示。",
-        descEn:"Numerology readings from your birth date — your numbers, worked out properly.",
-        status:"live", url:"https://numerology.dawnstudio.app/", keys:"numerology 命理 數字 占卜 numerology" },
-      { kind:"app", glyph:"MR", nameZh:"", nameEn:"MoneyRate", domain:"moneyrate.dawnstudio.app",
-        descZh:"匯率換算：出門旅行、網購掃貨，一撳知兌幾多。",
-        descEn:"Currency conversion — travelling or shopping abroad, know the rate in one tap.",
-        status:"live", url:"https://moneyrate.dawnstudio.app/", keys:"moneyrate 匯率 兌換 currency exchange" },
-      { kind:"app", glyph:"轉", nameZh:"", nameEn:"ZhConvert", domain:"zhconvert.dawnstudio.app",
-        descZh:"繁簡轉換：成篇中文一鍵繁轉簡、簡轉繁，唔再逐字改。",
-        descEn:"Traditional ⇄ Simplified Chinese conversion for whole passages, in one click.",
-        status:"live", url:"https://zhconvert.dawnstudio.app/", keys:"zhconvert 繁簡 轉換 chinese convert" },
-      { kind:"app", glyph:"OQ", nameZh:"", nameEn:"OpenQ", domain:"openq.dawnstudio.app",
-        descZh:"公開提問嘅地方：問問題、等答案，知識唔收埋。",
-        descEn:"Open questions, open answers — ask in public and let the knowledge stay public.",
-        status:"live", url:"https://openq.dawnstudio.app/", keys:"openq 問題 提問 questions qa" },
-      { kind:"app", glyph:"OB", nameZh:"", nameEn:"OpenBlog", domain:"openblog.dawnstudio.app",
-        descZh:"同 AI 講完嘢，一鍵變成多語言發佈嘅網誌 — 人人都可以出 blog。",
-        descEn:"Talk to an AI, publish a blog in any language — blogging for everyone.",
-        status:"live", url:"https://openblog.dawnstudio.app/", keys:"openblog 網誌 部落格 blog" },
-      { kind:"app", glyph:"OP", nameZh:"", nameEn:"OpenPaper", domain:"openpaper.dawnstudio.app",
-        descZh:"論文館：論文全文公開放好，一篇篇慢慢睇、慢慢查證。",
-        descEn:"A public paper library — full texts, openly shelved, each one open to checking.",
-        status:"live", url:"https://openpaper.dawnstudio.app/", keys:"openpaper 論文 paper research" },
-      { kind:"app", glyph:"OL", nameZh:"", nameEn:"OpenLaw", domain:"openlaw.dawnstudio.app",
-        descZh:"法律資訊入口：法律嘅嘢，寫到人人都睇得明。",
-        descEn:"Legal information written so everyone can actually understand it.",
-        status:"live", url:"https://openlaw.dawnstudio.app/", keys:"openlaw 法律 law legal" },
-      { kind:"app", glyph:"OH", nameZh:"", nameEn:"OpenHealth", domain:"openhealth.dawnstudio.app",
-        descZh:"健康資訊同管理：自己嘅身體，自己睇得清清楚楚。",
-        descEn:"Health information and tracking — your body, made clear to you.",
-        status:"live", url:"https://openhealth.dawnstudio.app/", keys:"openhealth 健康 health" },
-      { kind:"app", glyph:"OBi", nameZh:"", nameEn:"OpenBible", domain:"openbible.dawnstudio.app",
-        descZh:"聖經研讀：經文公開放好，隨時翻、隨時查。",
-        descEn:"Bible study with the text open to everyone — read and look up anytime.",
-        status:"live", url:"https://openbible.dawnstudio.app/", keys:"openbible 聖經 bible" },
-      { kind:"app", glyph:"OLa", nameZh:"", nameEn:"OpenLanguage", domain:"openlanguage.dawnstudio.app",
-        descZh:"學語言嘅地方：邊種語言都好，開口學就係。",
-        descEn:"Language learning, open to all — whatever the language, start speaking it.",
-        status:"live", url:"https://openlanguage.dawnstudio.app/", keys:"openlanguage 語言 學習 language" },
-      { kind:"app", glyph:"OS", nameZh:"", nameEn:"OpenSchool", domain:"openschool.dawnstudio.app",
-        descZh:"開放學校：冇圍牆嘅課室，人人入得嚟學嘢。",
-        descEn:"An open school — a classroom with no walls, everyone can come and learn.",
-        status:"live", url:"https://openschool.dawnstudio.app/", keys:"openschool 學校 課程 school courses" },
-      { kind:"app", glyph:"OBk", nameZh:"", nameEn:"OpenBook", domain:"openbook.dawnstudio.app",
-        descZh:"開放書庫：書，係攞嚟俾人睇嘅 — 呢度開晒出嚟。",
-        descEn:"An open book collection — books exist to be read, so here they are, open.",
-        status:"live", url:"https://openbook.dawnstudio.app/", keys:"openbook 書 閱讀 book reading" },
-      { kind:"app", glyph:"OSt", nameZh:"", nameEn:"OpenStory", domain:"openstory.dawnstudio.app",
-        descZh:"故事嘅家：寫故事、睇故事，故事唔應該鎖住。",
-        descEn:"A home for stories — write them, read them; stories shouldn't be locked away.",
-        status:"live", url:"https://openstory.dawnstudio.app/", keys:"openstory 故事 小說 story fiction" },
-      { kind:"app", glyph:"ON", nameZh:"", nameEn:"OpenNews", domain:"opennews.dawnstudio.app",
-        descZh:"新聞入口：世界發生咩事，一版睇清。",
-        descEn:"News at a glance — what's happening in the world, on one page.",
-        status:"live", url:"https://opennews.dawnstudio.app/", keys:"opennews 新聞 news" },
-      { kind:"app", glyph:"OPd", nameZh:"", nameEn:"OpenPodcast", domain:"openpodcast.dawnstudio.app",
-        descZh:"播客平台：用耳仔聽嘅節目，想聽就撳。",
-        descEn:"Podcasts — shows for your ears, one tap away.",
-        status:"live", url:"https://openpodcast.dawnstudio.app/", keys:"openpodcast 播客 podcast" }
+      { glyph:"OM", en:"OpenMusic", domain:"openmusic.dawnstudio.app", descZh:"免費聽歌、分享音樂嘅平台 — 你同 AI 講想聽咩，歌單就嚟。", descEn:"Free music listening and sharing — tell the AI what you feel like, get the playlist.", status:"live", url:"https://openmusic.dawnstudio.app/", keys:"openmusic 音樂 聽歌 music", family:"open" },
+      { glyph:"OT", en:"OpenTeacher", domain:"openteacher.dawnstudio.app", descZh:"AI 老師：一對一咁教你學任何嘢，唔識問到識。", descEn:"An AI teacher that tutors you one-on-one, on anything, until it clicks.", status:"live", url:"https://openteacher.dawnstudio.app/", keys:"openteacher 老師 學習 teacher learning", family:"open" },
+      { glyph:"OMv", en:"OpenMovies", domain:"openmovies.dawnstudio.app", descZh:"搵戲、睇戲嘅入口：想睇咩戲，一版幫你搵到去到。", descEn:"Your front door to films — find what to watch and get straight to it.", status:"live", url:"https://openmovies.dawnstudio.app/", keys:"openmovies 電影 戲 movies film", family:"open" },
+      { glyph:"UFO", en:"RealUFO", domain:"realufo.org", descZh:"UAP／UFO 研究平台：目擊報告、檔案同研究，一手認真整理。", descEn:"A serious UAP / UFO research platform — sightings, files and research, properly organised.", status:"live", url:"https://realufo.org/", keys:"realufo ufo uap 研究 research", family:"studio" },
+      { glyph:"HS", en:"HuntSteals", domain:"huntsteals.dawnstudio.app", descZh:"筍貨獵人：幫你周圍搵平到笑嘅著數，過咗筍價線即刻話你知。", descEn:"Steal hunting — scans for deals so good they're steals, and pings you past the steal line.", status:"live", url:"https://huntsteals.dawnstudio.app/", keys:"huntsteals 筍貨 平貨 deals steals shopping", family:"studio" },
+      { glyph:"命", en:"Numerology", domain:"numerology.dawnstudio.app", descZh:"命理數字學：用你嘅出生日期，計出屬於你嘅數字同啟示。", descEn:"Numerology readings from your birth date — your numbers, worked out properly.", status:"live", url:"https://numerology.dawnstudio.app/", keys:"numerology 命理 數字 占卜", family:"studio" },
+      { glyph:"MR", en:"MoneyRate", domain:"moneyrate.dawnstudio.app", descZh:"匯率換算：出門旅行、網購掃貨，一撳知兌幾多。", descEn:"Currency conversion — travelling or shopping abroad, know the rate in one tap.", status:"live", url:"https://moneyrate.dawnstudio.app/", keys:"moneyrate 匯率 兌換 currency exchange", family:"studio" },
+      { glyph:"轉", en:"ZhConvert", domain:"zhconvert.dawnstudio.app", descZh:"繁簡轉換：成篇中文一鍵繁轉簡、簡轉繁，唔再逐字改。", descEn:"Traditional ⇄ Simplified Chinese conversion for whole passages, in one click.", status:"live", url:"https://zhconvert.dawnstudio.app/", keys:"zhconvert 繁簡 轉換 chinese convert", family:"studio" },
+      { glyph:"OQ", en:"OpenQ", domain:"openq.dawnstudio.app", descZh:"公開提問嘅地方：問問題、等答案，知識唔收埋。", descEn:"Open questions, open answers — ask in public and let the knowledge stay public.", status:"live", url:"https://openq.dawnstudio.app/", keys:"openq 問題 提問 questions qa", family:"open" },
+      { glyph:"OB", en:"OpenBlog", domain:"openblog.dawnstudio.app", descZh:"同 AI 講完嘢，一鍵變成多語言發佈嘅網誌 — 人人都可以出 blog。", descEn:"Talk to an AI, publish a blog in any language — blogging for everyone.", status:"live", url:"https://openblog.dawnstudio.app/", keys:"openblog 網誌 部落格 blog", family:"open" },
+      { glyph:"OP", en:"OpenPaper", domain:"openpaper.dawnstudio.app", descZh:"論文館：論文全文公開放好，一篇篇慢慢睇、慢慢查證。", descEn:"A public paper library — full texts, openly shelved, each one open to checking.", status:"live", url:"https://openpaper.dawnstudio.app/", keys:"openpaper 論文 paper research", family:"open" },
+      { glyph:"OL", en:"OpenLaw", domain:"openlaw.dawnstudio.app", descZh:"法律資訊入口：法律嘅嘢，寫到人人都睇得明。", descEn:"Legal information written so everyone can actually understand it.", status:"live", url:"https://openlaw.dawnstudio.app/", keys:"openlaw 法律 law legal", family:"open" },
+      { glyph:"OH", en:"OpenHealth", domain:"openhealth.dawnstudio.app", descZh:"健康資訊同管理：自己嘅身體，自己睇得清清楚楚。", descEn:"Health information and tracking — your body, made clear to you.", status:"live", url:"https://openhealth.dawnstudio.app/", keys:"openhealth 健康 health", family:"open" },
+      { glyph:"OBi", en:"OpenBible", domain:"openbible.dawnstudio.app", descZh:"聖經研讀：經文公開放好，隨時翻、隨時查。", descEn:"Bible study with the text open to everyone — read and look up anytime.", status:"live", url:"https://openbible.dawnstudio.app/", keys:"openbible 聖經 bible", family:"open" },
+      { glyph:"OLa", en:"OpenLanguage", domain:"openlanguage.dawnstudio.app", descZh:"學語言嘅地方：邊種語言都好，開口學就係。", descEn:"Language learning, open to all — whatever the language, start speaking it.", status:"live", url:"https://openlanguage.dawnstudio.app/", keys:"openlanguage 語言 學習 language", family:"open" },
+      { glyph:"OS", en:"OpenSchool", domain:"openschool.dawnstudio.app", descZh:"開放學校：冇圍牆嘅課室，人人入得嚟學嘢。", descEn:"An open school — a classroom with no walls, everyone can come and learn.", status:"live", url:"https://openschool.dawnstudio.app/", keys:"openschool 學校 課程 school courses", family:"open" },
+      { glyph:"OBk", en:"OpenBook", domain:"openbook.dawnstudio.app", descZh:"開放書庫：書，係攞嚟俾人睇嘅 — 呢度開晒出嚟。", descEn:"An open book collection — books exist to be read, so here they are, open.", status:"live", url:"https://openbook.dawnstudio.app/", keys:"openbook 書 閱讀 book reading", family:"open" },
+      { glyph:"OSt", en:"OpenStory", domain:"openstory.dawnstudio.app", descZh:"故事嘅家：寫故事、睇故事，故事唔應該鎖住。", descEn:"A home for stories — write them, read them; stories shouldn't be locked away.", status:"live", url:"https://openstory.dawnstudio.app/", keys:"openstory 故事 小說 story fiction", family:"open" },
+      { glyph:"ON", en:"OpenNews", domain:"opennews.dawnstudio.app", descZh:"新聞入口：世界發生咩事，一版睇清。", descEn:"News at a glance — what's happening in the world, on one page.", status:"live", url:"https://opennews.dawnstudio.app/", keys:"opennews 新聞 news", family:"open" },
+      { glyph:"OPd", en:"OpenPodcast", domain:"openpodcast.dawnstudio.app", descZh:"播客平台：用耳仔聽嘅節目，想聽就撳。", descEn:"Podcasts — shows for your ears, one tap away.", status:"live", url:"https://openpodcast.dawnstudio.app/", keys:"openpodcast 播客 podcast", family:"open" }
     ];
 
     var COPY = {
       en: {
-        pageTitle: "Everything, on one page",
-        lede: "Every JadeFall game and every Dawn Studio app, listed here. See something you want to play or use — hit Visit and you are there. Anything not open yet is honestly marked In development, never a dead link.",
-        gamesTitle: "Games — The JadeFall Series",
-        gamesSub: "Twelve games in the JadeFall world",
+        pageTitle: "Apps & software",
+        lede: "Software and services by Dawn Studio — the Open Series plus Dawn originals. The games have moved to their own page; everything here is a tool for real life, live on its own site.",
         appsTitle: "Apps & Products",
         appsSub: "Software and services by Dawn Studio",
-        fAll: "All", fGames: "Games", fApps: "Apps",
-        searchPh: "Search games or apps…",
+        fAll: "All", fOpen: "Open Series", fStudio: "Dawn Originals",
+        searchPh: "Search apps…",
         empty: "Nothing matches — try a different keyword.",
         colophon: "Dawn Studio — one human + AI, building every piece in the open.",
+        xTitle: "Looking for the games?",
+        xSub: "The JadeFall games live on their own pages now — the full game catalogue, and the universe hub behind them.",
+        xGames: "Games →", xJadefall: "The JadeFall universe →", xOpen: "The Open Series →",
         live: "Live", trial: "Playable preview", dev: "In development",
         go: "Visit", soon: "In development — stay tuned", shown: "shown",
-        counts: function (g, a, live) { return "<span><b>" + (g + a) + "</b> items</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span><b>" + g + "</b> games · <b>" + a + "</b> apps</span>"; }
+        counts: function (a, live) { return "<span><b>" + a + "</b> apps</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>games live on <b>/games</b></span>"; }
       },
       zh: {
-        pageTitle: "全部作品，一版睇晒",
-        lede: "玉降系列遊戲同 Dawn Studio 旗下 App 全部列喺呢度：見到啱玩啱用嘅，撳「前往」即刻去到。未開通嘅會老實標住開發中，唔會俾死連結你。",
-        gamesTitle: "遊戲 — 玉降系列",
-        gamesSub: "玉降世界旗下十二款遊戲",
+        pageTitle: "App ／ 軟件",
+        lede: "Dawn Studio 旗下軟件與服務 — Open 系列加 Dawn 原創。遊戲已經搬咗去自己嗰頁；呢度全部都係日常生活用得到嘅工具，各自喺自己個站上線。",
         appsTitle: "App ／ 產品",
         appsSub: "Dawn Studio 旗下軟件與服務",
-        fAll: "全部", fGames: "遊戲", fApps: "App",
-        searchPh: "搜尋遊戲或 App 名…",
+        fAll: "全部", fOpen: "Open 系列", fStudio: "Dawn 原創",
+        searchPh: "搜尋 App 名…",
         empty: "搵唔到符合嘅項目 — 試下另一個關鍵字。",
         colophon: "Dawn Studio — 一個人 ＋ AI，公開地起每一件作品。",
+        xTitle: "想搵遊戲？",
+        xSub: "玉降遊戲而家有自己嗰頁 — 完整遊戲目錄，同埋佢哋背後嗰個宇宙 hub。",
+        xGames: "遊戲 →", xJadefall: "玉降宇宙 →", xOpen: "Open 系列 →",
         live: "已上線", trial: "試玩中", dev: "開發中",
         go: "前往", soon: "開發中，敬請期待", shown: "項",
-        counts: function (g, a, live) { return "<span><b>" + (g + a) + "</b> 個項目</span><span><span class='dot'>●</span> <b>" + live + "</b> 個已開通</span><span><b>" + g + "</b> 款遊戲 · <b>" + a + "</b> 個 App</span>"; }
+        counts: function (a, live) { return "<span><b>" + a + "</b> 個 App</span><span><span class='dot'>●</span> <b>" + live + "</b> 個已開通</span><span>遊戲喺 <b>/games</b></span>"; }
       }
     };
 
@@ -355,54 +259,37 @@
 
     function cardHTML(it) {
       var S = COPY[lang];
-      var title, desc;
-      if (lang === "zh") {
-        title = it.nameZh ? esc(it.nameZh) + (it.nameEn ? " <span class='sub'>" + esc(it.nameEn) + "</span>" : "") : esc(it.nameEn);
-        desc = it.descZh;
-      } else {
-        title = it.nameEn ? esc(it.nameEn) + (it.nameZh ? " <span class='sub'>" + esc(it.nameZh) + "</span>" : "") : esc(it.nameZh);
-        desc = it.descEn;
-      }
+      var desc = lang === "zh" ? it.descZh : it.descEn;
       var glyphCls = /[一-鿿]/.test(it.glyph) ? "glyph" : "glyph latin";
       var foot = it.url
-        ? "<a class='go' href='" + esc(it.url) + "' target='_blank' rel='noopener'>" + S.go +
-          " <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg></a>"
+        ? "<a class='go' href='" + esc(it.url) + "' target='_blank' rel='noopener'>" + S.go + " <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg></a>"
         : "<span class='soon'>" + S.soon + "</span>";
-      var domainLine = it.domain ? "<p class='domain'>" + esc(it.domain) + "</p>" : "<p class='domain'>&nbsp;</p>";
-      return "<article class='card' data-kind='" + it.kind + "' data-keys='" + esc((it.keys + " " + it.nameZh + " " + it.nameEn + " " + it.domain).toLowerCase()) + "'>" +
+      return "<article class='card' data-kind='app' data-family='" + it.family + "' data-keys='" + esc((it.keys + " " + it.en + " " + it.domain).toLowerCase()) + "'>" +
         "<div class='card-top'><div class='" + glyphCls + "'>" + esc(it.glyph) + "</div>" +
         "<span class='status " + it.status + "'>" + S[it.status] + "</span></div>" +
-        "<h3>" + title + "</h3>" + domainLine +
+        "<h3>" + esc(it.en) + "</h3>" +
+        "<p class='domain'>" + esc(it.domain) + "</p>" +
         "<p class='desc'>" + esc(desc) + "</p>" +
         "<div class='card-foot'>" + foot + "</div></article>";
     }
 
     function render() {
-      var games = ITEMS.filter(function (i) { return i.kind === "game"; });
-      var apps = ITEMS.filter(function (i) { return i.kind === "app"; });
-      document.getElementById("grid-games").innerHTML = games.map(cardHTML).join("");
-      document.getElementById("grid-apps").innerHTML = apps.map(cardHTML).join("");
+      document.getElementById("grid-apps").innerHTML = ITEMS.map(cardHTML).join("");
       var live = ITEMS.filter(function (i) { return !!i.url; }).length;
-      document.getElementById("counts").innerHTML = COPY[lang].counts(games.length, apps.length, live);
+      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, live);
       applyFilter();
     }
 
     function applyFilter() {
       var q = document.getElementById("q").value.trim().toLowerCase();
-      ["games", "apps"].forEach(function (sec) {
-        var kind = sec === "games" ? "game" : "app";
-        var grid = document.getElementById("grid-" + sec);
-        var visible = 0;
-        Array.prototype.forEach.call(grid.children, function (card) {
-          var ok = (filter === "all" || filter === kind) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
-          card.classList.toggle("hidden", !ok);
-          if (ok) visible++;
-        });
-        document.getElementById("sec-" + sec).classList.toggle("hidden", visible === 0);
-        document.getElementById("count-" + sec).textContent = visible + " " + COPY[lang].shown;
+      var visible = 0;
+      Array.prototype.forEach.call(document.getElementById("grid-apps").children, function (card) {
+        var ok = (filter === "all" || card.getAttribute("data-family") === filter) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
+        card.classList.toggle("hidden", !ok);
+        if (ok) visible++;
       });
-      var anyVisible = document.querySelectorAll(".card:not(.hidden)").length > 0;
-      document.getElementById("empty").classList.toggle("show", !anyVisible);
+      document.getElementById("count-apps").textContent = visible + " " + COPY[lang].shown;
+      document.getElementById("empty").classList.toggle("show", visible === 0);
     }
 
     function setLanguage(next) {

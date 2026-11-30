@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>JadeFall · 玉降 — the universe · Dawn Studio</title>
+  <meta name="description" content="The JadeFall universe hub: the sky cracked, jade fell, and one world opened into twelve games — every line, its verb, and its place in the world." />
+  <link rel="canonical" href="https://dawnstudio.app/jadefall" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dawn Studio" />
+  <meta property="og:title" content="JadeFall · 玉降 — the universe · Dawn Studio" />
+  <meta property="og:description" content="The JadeFall universe hub: the sky cracked, jade fell, and one world opened into twelve games — every line, its verb, and its place in the world." />
+  <meta property="og:url" content="https://dawnstudio.app/jadefall" />
+  <meta property="og:image" content="https://dawnstudio.app/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="JadeFall · 玉降 — the universe · Dawn Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JadeFall · 玉降 — the universe · Dawn Studio" />
+  <meta name="twitter:description" content="The JadeFall universe hub: the sky cracked, jade fell, and one world opened into twelve games — every line, its verb, and its place in the world." />
+  <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="alternate" type="application/rss+xml" title="Dawn Studio Changelog" href="/changelog/feed.xml" />
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --amber: #f3a23b; --green: #35a66f; --teal: #2e9c95; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --green: #52c28c; --teal: #55bdb5; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
+    main { width: min(100% - 32px, 1180px); margin-inline: auto; padding-block: 48px 80px; }
+    a { color: var(--ink); transition: color .3s var(--ease); }
+    a:hover { color: var(--theme); }
+    :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
+    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    .topnav a:hover { color: var(--theme); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    footer p { margin: 0; color: var(--muted); }
+    footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    footer a:hover { color: var(--theme); }
+
+    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
+    h1 .accent { color: var(--theme); }
+    .lede { color: var(--muted); font-size: 1.075rem; margin: 0; max-width: 640px; text-wrap: pretty; }
+    .counts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font: 500 .78rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    html[lang^="zh"] .counts { text-transform: none; letter-spacing: .04em; }
+    .counts b { color: var(--ink); font-weight: 700; }
+    .counts .dot { color: var(--green); }
+
+    .toolbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search { flex: 1 1 240px; display: flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; min-height: 44px; }
+    .search svg { flex: none; color: var(--muted); }
+    .search input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--ink); font: inherit; font-size: 15.5px; min-height: 44px; }
+    .search input::placeholder { color: var(--muted); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-btn { appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 14.5px; font-weight: 600; border-radius: 999px; padding: 0 18px; min-height: 44px; transition: background .15s, color .15s, border-color .15s; }
+    .chip-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+    .chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .lang-switch button { appearance: none; cursor: pointer; border: none; background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 0 14px; min-height: 44px; }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+    section { margin-top: 40px; }
+    .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+    .sec-head .sec-sub { color: var(--muted); font-size: .9rem; }
+    .sec-head .sec-count { color: var(--muted); font-size: .85rem; margin-left: auto; font-variant-numeric: tabular-nums; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 14px; }
+
+    /* card: fixed geometry — content never stretches the card (NO STRETCH) */
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; height: 254px; display: flex; flex-direction: column; overflow: hidden; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .glyph { width: 46px; height: 46px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 21px; background: var(--bg); color: var(--theme); border: 1px solid var(--line); }
+    .card[data-kind="game"] .glyph { color: var(--teal); }
+    .glyph.latin { font-size: 15px; font-weight: 800; letter-spacing: .02em; }
+    .status { flex: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; line-height: 1.5; white-space: nowrap; }
+    .status.live { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+    .status.trial { background: color-mix(in srgb, var(--amber) 20%, transparent); color: var(--amber); }
+    .status.dev { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); }
+    .card h3 { font-weight: 800; font-size: 19px; line-height: 1.35; letter-spacing: -.01em; margin: 13px 0 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .card h3 .sub { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .domain { font: 500 12.5px/1.5 "IBM Plex Mono", monospace; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0 8px; }
+    .desc { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-foot { margin-top: auto; padding-top: 12px; }
+    .go { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: 14.5px; font-weight: 700; color: #fff; background: var(--theme); border-radius: 9px; padding: 0 16px; min-height: 38px; }
+    .go:hover { color: #fff; filter: brightness(1.08); }
+    .card[data-kind="game"] .go { background: var(--teal); }
+    @media (prefers-color-scheme: dark) { .card[data-kind="game"] .go { color: #07332f; } .card[data-kind="game"] .go:hover { color: #07332f; } }
+    .go svg { flex: none; }
+    .soon { display: inline-flex; align-items: center; font-size: 13.5px; color: var(--muted); border: 1px dashed var(--line); border-radius: 9px; padding: 0 14px; min-height: 38px; }
+
+    .empty { display: none; text-align: center; color: var(--muted); padding: 52px 20px; font-size: 15px; border: 1px dashed var(--line); border-radius: 14px; margin-top: 40px; }
+    .empty.show { display: block; }
+    section.hidden, .card.hidden { display: none; }
+    .colophon { margin-top: 56px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .card { height: 238px; padding: 14px; }
+      .domain { font-size: 11px; }
+      .card h3 { font-size: 16.5px; }
+      .card h3 .sub { font-size: 13px; }
+      .glyph { width: 40px; height: 40px; font-size: 18px; }
+      main { padding-block: 32px 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  
+    .xband { margin-top: 48px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--surface); }
+    .xband h2 { font-size: 1.05rem; margin: 0 0 8px; letter-spacing: -.01em; }
+    .xband p { color: var(--muted); font-size: .92rem; margin: 0 0 12px; }
+    .xband .xrow { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    .xband a { font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; display: inline-flex; min-height: 32px; align-items: center; }
+
+    .world { margin-top: 30px; }
+    .world p { color: var(--muted); max-width: 680px; margin: 0 0 12px; font-size: 1.02rem; text-wrap: pretty; }
+    .world p b { color: var(--ink); }
+    .line { display: flex; gap: 18px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 14px; }
+    .line .verb { width: 54px; height: 54px; flex: none; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; }
+    .line-body { min-width: 0; flex: 1; }
+    .line-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .line h3 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.35; }
+    .line h3 .sub { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .line .role { color: var(--muted); font-size: 14.5px; margin: 6px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-links { display: flex; gap: 12px 20px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+    .line-links .cat { font-size: 13.5px; font-weight: 700; color: var(--muted); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+    .line-links .cat:hover { color: var(--theme); }
+    .toolbar-note { color: var(--muted); font-size: .92rem; margin-top: 22px; }
+    @media (max-width: 560px) { .line { padding: 16px; gap: 14px; } .line .verb { width: 46px; height: 46px; font-size: 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <a class="back" href="/">← Dawn Studio</a>
+      <nav class="topnav" aria-label="Dawn Studio">
+        <a href="/games">Games</a>
+        <a href="/apps">Apps</a>
+        <a href="/jadefall">JadeFall</a>
+        <a href="/open">Open Series</a>
+        <a href="/examples">Examples</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </div>
+
+    <h1><span data-i18n="pageTitleA">玉降</span> <span class="accent" data-i18n="pageTitle">JadeFall</span></h1>
+    <p class="lede" data-i18n="lede">One world, twelve doors. The sky cracked and jade fell — and every JadeFall game is a different way back into the same world: same monsters, same jade, same laws, told from a different line.</p>
+    <div class="counts" id="counts"></div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="world" aria-labelledby="world-title">
+      <div class="sec-head">
+        <h2 id="world-title" data-i18n="worldTitle">The world — 天漏, the Sky-Leak</h2>
+      </div>
+      <p data-i18n="worldP1">In the age after the <b>天漏</b> — the night the sky tore open — shards of heaven-jade rained across the world. Empires fell; beasts changed; the jade itself kept falling, and with it, power that erodes whoever holds it toward godhood.</p>
+      <p data-i18n="worldP2">Humankind answered by severing heaven from earth, and by learning to mend what fell: the menders of <b>織天</b> sew the world's wounds into armour, hunters sign pacts with the fallen beasts, and watchers hold the night line until dawn. No single account is the truth — only viewpoints, and angles.</p>
+      <p data-i18n="worldP3">Every game below is one <b>line</b> of that world — named for its verb. The lines share one universe and one data core, so a beast you meet in one game is the same beast in all of them.</p>
+    </section>
+
+    <section aria-labelledby="lines-title">
+      <div class="sec-head">
+        <h2 id="lines-title" data-i18n="linesTitle">The twelve lines</h2>
+        <span class="sec-sub" data-i18n="linesSub">Each line, its verb, and its place in the world</span>
+        <span class="sec-count" id="count-lines"></span>
+      </div>
+      <div id="lines"></div>
+    </section>
+
+    <div class="xband">
+      <h2 data-i18n="xTitle">Start playing, or keep exploring</h2>
+      <p data-i18n="xSub">The full game catalogue lists every line with its genre and status; Dawn's software shelf is the other half of the studio.</p>
+      <div class="xrow">
+        <a href="/games" data-i18n="xGames">All games →</a>
+        <a href="/apps" data-i18n="xApps">Apps &amp; software →</a>
+        <a href="/open" data-i18n="xOpen">The Open Series →</a>
+      </div>
+    </div>
+
+    <p class="colophon" data-i18n="colophon">Dawn Studio — one human + AI, building every piece in the open.</p>
+
+    <footer>
+      <p>© 2026 Dawn Studio</p>
+      <a href="/">Home</a>
+      <a href="/games">Games</a>
+      <a href="/apps">Apps</a>
+      <a href="/jadefall">JadeFall</a>
+      <a href="/open">Open Series</a>
+      <a href="/examples">Examples</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/blog">Blog</a>
+      <a href="/canon">Canon</a>
+      <a href="/privacy.html">Privacy</a>
+    </footer>
+  </main>
+
+  <script>
+    var LINES = [
+      { verb:"獵", zh:"夜獵", en:"Night Hunt", anchor:"night-hunt", domain:"nighthunt.dawnstudio.app", status:"live", url:"https://nighthunt.dawnstudio.app/play/", roleZh:"競技之線：天漏之後，獵手喺夜場上以實力講話 — 玉降世界嘅正面戰場。", roleEn:"The arena line. After the sky cracked, hunters settle things in the open — the JadeFall world's front-line battlefield." },
+      { verb:"珠", zh:"連珠", en:"Orbfall", anchor:"orbfall", domain:"orbfall.dawnstudio.app", status:"trial", url:"https://orbfall.dawnstudio.app/", roleZh:"玉珠之線：跌落嚟嘅玉凝成珠，連珠成線 — 世界嘅碎片，喺指尖重新排好。", roleEn:"The orb line. Fallen jade condensed into orbs; chain them back into lines — the world's shards, re-ordered at your fingertips." },
+      { verb:"破", zh:"破軍", en:"STARBREAKER", anchor:"starbreaker", domain:"starbreaker.dawnstudio.app", status:"live", url:"https://starbreaker.dawnstudio.app/", roleZh:"破陣之線：破軍星臨陣，Doom 之形正面碾過去 — 最硬嗰條戰線。", roleEn:"The breaker line. The doom-star takes the field and goes straight through — the hardest front of all." },
+      { verb:"守", zh:"守夜", en:"Night Watcher", anchor:"night-watcher", domain:"nightwatcher.dawnstudio.app", status:"live", url:"https://nightwatcher.dawnstudio.app/", roleZh:"守夜之線：夜色會攻城，守夜人守住最後一線燈火，等到天光。", roleEn:"The watch line. The night itself lays siege; the watchers hold the last line of lamplight until dawn." },
+      { verb:"簽", zh:"千契", en:"Pactbound", anchor:"pactbound", domain:"pactbound.dawnstudio.app", status:"live", url:"https://pactbound.dawnstudio.app/", roleZh:"契約之線：同裂空落下嘅獸簽契 — 一千份契約，一千種並肩作戰嘅方法。", roleEn:"The pact line. Sign contracts with the beasts that fell through the crack — a thousand pacts, a thousand ways to fight side by side." },
+      { verb:"鬥", zh:"獸鬥", en:"Beastbrawl", anchor:"beastbrawl", domain:"beastbrawl.dawnstudio.app", status:"live", url:"https://beastbrawl.dawnstudio.app/", roleZh:"獸鬥之線：獸有獸嘅擂台 — 養佢、配佢、睇佢為你企到最後。", roleEn:"The brawl line. Beasts have their own arena — raise them, arrange them, watch them stand last for you." },
+      { verb:"逐", zh:"逐日", en:"Sun Chaser", anchor:"sun-chaser", domain:"sunchaser.dawnstudio.app", status:"live", url:"https://sunchaser.dawnstudio.app/", roleZh:"逐日之線：夸父嗰場跑，喺玉降世界繼續 — 追嘅唔只係太陽，係跌落嚟之前嘅世界。", roleEn:"The chase line. Kuafu's run continues in the JadeFall world — chasing not just the sun, but the world as it was before the fall." },
+      { verb:"傳", zh:"薪火", en:"Fire and Hope", anchor:"fire-and-hope", domain:"fireandhope.dawnstudio.app", status:"live", url:"https://fireandhope.dawnstudio.app/", roleZh:"傳承之線：文明熄剩一簇火 — 你守住佢、傳落去，城就一座座起返嚟。", roleEn:"The ember line. Civilisation is down to one flame — guard it, pass it on, and the cities rise again one by one." },
+      { verb:"棲", zh:"營火", en:"Emberhaven", anchor:"emberhaven", domain:"emberhaven.dawnstudio.app", status:"live", url:"https://emberhaven.dawnstudio.app/", roleZh:"棲居之線：打完仗要返屋企 — 營火邊嗰晚，係玉降世界最暖嗰一格。", roleEn:"The haven line. After the fighting, home — one night by the campfire, the warmest square of the JadeFall world." },
+      { verb:"弈", zh:"天弈", en:"Gods' Gambit", anchor:"gods-gambit", domain:"godsgambit.dawnstudio.app", status:"live", url:"https://godsgambit.dawnstudio.app/", roleZh:"對弈之線：天裂之後，棋盤大到成個天 — 你同天對弈，落子無悔。", roleEn:"The gambit line. Since the crack, the board is the whole sky — you play against heaven, and no move is taken back." },
+      { verb:"查", zh:"夜案", en:"Night Detective", anchor:"night-detective", domain:"nightdetective.dawnstudio.app", status:"live", url:"https://nightdetective.dawnstudio.app/", roleZh:"夜案之線：世界跌落嚟嗰晚發生過咩事，總要有人查 — 夜案就係嗰份卷宗。", roleEn:"The case line. Someone has to investigate what really happened the night the world fell — these are those case files." },
+      { verb:"縫", zh:"金縷玉甲", en:"Goldenseam", anchor:"goldenseam", domain:"goldenseam.dawnstudio.app", status:"live", url:"https://goldenseam.dawnstudio.app/", roleZh:"縫補之線：織天匠人將世界嘅裂口縫成甲 — 一片玉、一條金線，一場決鬥。", roleEn:"The seam line. Sky-menders sew the world's wounds into armour — one jade plate, one gold thread, one duel at a time." }
+    ];
+
+    var COPY = {
+      en: {
+        pageTitleA: "玉降", pageTitle: "JadeFall",
+        lede: "One world, twelve doors. The sky cracked and jade fell — and every JadeFall game is a different way back into the same world: same monsters, same jade, same laws, told from a different line.",
+        worldTitle: "The world — 天漏, the Sky-Leak",
+        worldP1: "In the age after the <b>天漏</b> — the night the sky tore open — shards of heaven-jade rained across the world. Empires fell; beasts changed; the jade itself kept falling, and with it, power that erodes whoever holds it toward godhood.",
+        worldP2: "Humankind answered by severing heaven from earth, and by learning to mend what fell: the menders of <b>織天</b> sew the world's wounds into armour, hunters sign pacts with the fallen beasts, and watchers hold the night line until dawn. No single account is the truth — only viewpoints, and angles.",
+        worldP3: "Every game below is one <b>line</b> of that world — named for its verb. The lines share one universe and one data core, so a beast you meet in one game is the same beast in all of them.",
+        linesTitle: "The twelve lines",
+        linesSub: "Each line, its verb, and its place in the world",
+        xTitle: "Start playing, or keep exploring",
+        xSub: "The full game catalogue lists every line with its genre and status; Dawn's software shelf is the other half of the studio.",
+        xGames: "All games →", xApps: "Apps & software →", xOpen: "The Open Series →",
+        colophon: "Dawn Studio — one human + AI, building every piece in the open.",
+        live: "Live", trial: "Playable preview", dev: "In development",
+        go: "Play", onGames: "On the games page", shown: "lines",
+        counts: function (n, live) { return "<span><b>" + n + "</b> lines</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>one universe · one data core</span>"; }
+      },
+      zh: {
+        pageTitleA: "玉降", pageTitle: "JadeFall",
+        lede: "一個世界，十二道門。天裂咗，玉跌落嚟 — 玉降每一款遊戲，都係用唔同方法返入同一個世界：同一批怪獸、同一種玉、同一套法則，只係換咗一條線去睇。",
+        worldTitle: "個世界 — 天漏",
+        worldP1: "喺<b>天漏</b>之後嘅時代 — 天空撕裂嗰一晚 — 天玉碎片落滿成個世界。帝國倒下，獸變異，玉仲係咁跌落嚟；跌落嚟嘅，仲有會將持有者侵蝕向神性嘅力量。",
+        worldP2: "人類嘅回應，係將天同地斬斷，同埋學識縫補跌落嚟嘅嘢：<b>織天</b>嘅匠人將世界嘅傷口縫成甲，獵手同落難嘅獸簽契，守夜人守住夜線直到天光。冇一個講法係真相 — 只有觀點，同角度。",
+        worldP3: "下面每一款遊戲，都係嗰個世界嘅一條<b>線</b> — 以佢嘅動詞命名。啲線共用同一個宇宙、同一個數據核心，所以你喺一款遊戲遇見嘅獸，喺邊一款都係同一隻。",
+        linesTitle: "十二條線",
+        linesSub: "每條線、佢嘅動詞、同佢喺世界入面嘅位置",
+        xTitle: "即刻開玩，或者繼續行",
+        xSub: "完整遊戲目錄逐隻列明種類同狀態；Dawn 嘅軟件嗰邊，係 studio 嘅另一半。",
+        xGames: "全部遊戲 →", xApps: "App ／ 軟件 →", xOpen: "Open 系列 →",
+        colophon: "Dawn Studio — 一個人 ＋ AI，公開地起每一件作品。",
+        live: "已上線", trial: "試玩中", dev: "開發中",
+        go: "開玩", onGames: "喺遊戲頁睇", shown: "條線",
+        counts: function (n, live) { return "<span><b>" + n + "</b> 條線</span><span><span class='dot'>●</span> <b>" + live + "</b> 條已開通</span><span>一個宇宙 · 一個數據核心</span>"; }
+      }
+    };
+
+    var lang = "en";
+
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function lineHTML(l) {
+      var S = COPY[lang];
+      var title = lang === "zh" ? esc(l.zh) + " <span class='sub'>" + esc(l.en) + "</span>" : esc(l.en) + " <span class='sub'>" + esc(l.zh) + "</span>";
+      var role = lang === "zh" ? l.roleZh : l.roleEn;
+      return "<article class='line' id='" + l.anchor + "'>" +
+        "<div class='verb'>" + esc(l.verb) + "</div>" +
+        "<div class='line-body'>" +
+          "<div class='line-top'><h3>" + title + "</h3><span class='status " + l.status + "'>" + S[l.status] + "</span></div>" +
+          "<p class='domain'>" + esc(l.domain) + "</p>" +
+          "<p class='role'>" + esc(role) + "</p>" +
+          "<div class='line-links'>" +
+            "<a class='go' href='" + esc(l.url) + "' target='_blank' rel='noopener'>" + S.go + " <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg></a>" +
+            "<a class='cat' href='/games'>" + S.onGames + "</a>" +
+          "</div>" +
+        "</div></article>";
+    }
+
+    function render() {
+      document.getElementById("lines").innerHTML = LINES.map(lineHTML).join("");
+      var live = LINES.filter(function (l) { return !!l.url; }).length;
+      document.getElementById("counts").innerHTML = COPY[lang].counts(LINES.length, live);
+      document.getElementById("count-lines").textContent = LINES.length + " " + COPY[lang].shown;
+    }
+
+    function setLanguage(next) {
+      lang = next;
+      var strings = COPY[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (strings[key]) el.innerHTML = strings[key];
+      });
+      document.querySelectorAll("[data-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-lang") === lang ? "true" : "false");
+      });
+      render();
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var next = button.getAttribute("data-lang");
+        try { localStorage.setItem("dawn-lang", next); } catch (e) {}
+        setLanguage(next);
+      });
+    });
+
+    var savedLang = null;
+    try { savedLang = localStorage.getItem("dawn-lang"); } catch (e) {}
+    var startLang = savedLang || (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+    if (startLang === "zh") { setLanguage("zh"); } else { render(); }
+  </script>
+</body>
+</html>

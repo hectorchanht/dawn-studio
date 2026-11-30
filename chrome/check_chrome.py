@@ -5,7 +5,7 @@ root = pathlib.Path(__file__).parent.parent
 def norm(s): return re.sub(r"\s+", " ", s or "").strip()
 canon_nav = norm((root/"chrome/header.html").read_text(encoding="utf-8"))
 canon_foot = norm((root/"chrome/footer.html").read_text(encoding="utf-8"))
-pages = ["index.html","apps.html","blog.html","changelog.html","examples.html","canon.html","privacy.html","404.html"] + \
+pages = ["index.html","apps.html","games.html","jadefall.html","open.html","blog.html","changelog.html","examples.html","canon.html","privacy.html","404.html"] + \
         [str(p.relative_to(root)) for p in sorted((root/"blog").glob("*.html"))]
 bad = 0
 for pg in pages:

@@ -1132,7 +1132,7 @@
     html[lang^="zh"] .fleet-status { text-transform: none; letter-spacing: .08em; }
     .fleet-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
     .fleet-chip[data-status="live"] .fleet-status::before { background: var(--green); }
-    .fleet-all { margin-top: 30px; }
+    .fleet-all { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 6px 28px; }
     .fleet-all a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
     @media (max-width: 620px) {
       .fleet-chip { height: 40px; padding: 0 12px; }
@@ -1154,7 +1154,10 @@
       </div>
     </header>
     <nav class="topnav" aria-label="Dawn Studio">
-        <a href="/#apps">Apps</a>
+        <a href="/games">Games</a>
+        <a href="/apps">Apps</a>
+        <a href="/jadefall">JadeFall</a>
+        <a href="/open">Open Series</a>
         <a href="/examples">Examples</a>
         <a href="/changelog">Changelog</a>
         <a href="/blog">Blog</a>
@@ -1477,7 +1480,7 @@
           <h3><span id="fleet-landing-label">Initialized — goals + roadmap published</span><span class="fleet-group-count" id="fleet-landing-count">30</span></h3>
           <div class="fleet-grid" id="fleet-landing-grid"></div>
         </div>
-        <p class="fleet-all"><a href="/apps" data-i18n="fleetAll">All games &amp; apps →</a></p>
+        <p class="fleet-all"><a href="/games" data-i18n="fleetGames">Games →</a><a href="/jadefall" data-i18n="fleetJadefall">The JadeFall universe →</a><a href="/apps" data-i18n="fleetApps">Apps &amp; software →</a><a href="/open" data-i18n="fleetOpen">The Open Series →</a></p>
       </section>
 
       <section class="product-page" id="product-page" aria-labelledby="product-title" hidden>
@@ -1508,12 +1511,16 @@
     <p class="sr-only" id="copy-status" aria-live="polite"></p>
     <footer>
       <p>© 2026 Dawn Studio</p>
+      <a href="/">Home</a>
+      <a href="/games">Games</a>
+      <a href="/apps">Apps</a>
+      <a href="/jadefall">JadeFall</a>
+      <a href="/open">Open Series</a>
       <a href="/examples">Examples</a>
       <a href="/changelog">Changelog</a>
       <a href="/blog">Blog</a>
       <a href="/canon">Canon</a>
       <a href="/privacy.html">Privacy</a>
-      <a href="/">Home</a>
     </footer>
   </div>
 
@@ -1541,6 +1548,10 @@
           fleetTitle: "Built in the open \u2014 one human, real time",
           fleetIntro: "Every Dawn project \u2014 shipped or still a seed \u2014 has a public home from day one: its end goal, its roadmap, and where it stands right now. Nothing hidden; this is the whole fleet, building in real time.",
           fleetAll: "All games & apps →",
+          fleetGames: "Games →",
+          fleetJadefall: "The JadeFall universe →",
+          fleetApps: "Apps & software →",
+          fleetOpen: "The Open Series →",
           npmTitle: "Open-source libraries",
           npmIntro: "Small packages extracted from our apps, published for everyone. Install any of them with npm.",
           libAuthDesc: "Passwordless auth: magic link + 6-digit code + Google sign-in. Edge-safe, zero dependencies.",
@@ -1603,6 +1614,10 @@
           fleetTitle: "公開建造中 — 一個人，即時進行",
           fleetIntro: "每一個 Dawn 項目 — 不論已經出街，定係仍然係一粒種子 — 由第一日就有一個公開嘅家：佢嘅最終目標、佢嘅路線圖，同埋佢而家行到邊。冇嘢收埋 — 成個艦隊，即時建造中。",
           fleetAll: "全部作品 →",
+          fleetGames: "遊戲 →",
+          fleetJadefall: "玉降宇宙 →",
+          fleetApps: "App ／ 軟件 →",
+          fleetOpen: "Open 系列 →",
           npmTitle: "開源函式庫",
           npmIntro: "由我哋嘅 app 抽出嚟嘅細小 package，公開畀所有人用。npm 一裝即用。",
           libAuthDesc: "免密碼登入：magic link + 6 位驗證碼 + Google 登入。Edge-safe，零依賴。",

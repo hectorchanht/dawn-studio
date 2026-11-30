@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Games · Dawn Studio</title>
+  <meta name="description" content="Every game in the JadeFall world — Night Hunt, STARBREAKER, Pactbound and the rest of the twelve lines, each one live on its own site, one click to play." />
+  <link rel="canonical" href="https://dawnstudio.app/games" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dawn Studio" />
+  <meta property="og:title" content="Games · Dawn Studio" />
+  <meta property="og:description" content="Every game in the JadeFall world — Night Hunt, STARBREAKER, Pactbound and the rest of the twelve lines, each one live on its own site, one click to play." />
+  <meta property="og:url" content="https://dawnstudio.app/games" />
+  <meta property="og:image" content="https://dawnstudio.app/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Games · Dawn Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Games · Dawn Studio" />
+  <meta name="twitter:description" content="Every game in the JadeFall world — Night Hunt, STARBREAKER, Pactbound and the rest of the twelve lines, each one live on its own site, one click to play." />
+  <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="alternate" type="application/rss+xml" title="Dawn Studio Changelog" href="/changelog/feed.xml" />
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --amber: #f3a23b; --green: #35a66f; --teal: #2e9c95; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --green: #52c28c; --teal: #55bdb5; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
+    main { width: min(100% - 32px, 1180px); margin-inline: auto; padding-block: 48px 80px; }
+    a { color: var(--ink); transition: color .3s var(--ease); }
+    a:hover { color: var(--theme); }
+    :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
+    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    .topnav a:hover { color: var(--theme); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    footer p { margin: 0; color: var(--muted); }
+    footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    footer a:hover { color: var(--theme); }
+
+    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
+    h1 .accent { color: var(--theme); }
+    .lede { color: var(--muted); font-size: 1.075rem; margin: 0; max-width: 640px; text-wrap: pretty; }
+    .counts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font: 500 .78rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    html[lang^="zh"] .counts { text-transform: none; letter-spacing: .04em; }
+    .counts b { color: var(--ink); font-weight: 700; }
+    .counts .dot { color: var(--green); }
+
+    .toolbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search { flex: 1 1 240px; display: flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; min-height: 44px; }
+    .search svg { flex: none; color: var(--muted); }
+    .search input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--ink); font: inherit; font-size: 15.5px; min-height: 44px; }
+    .search input::placeholder { color: var(--muted); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-btn { appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 14.5px; font-weight: 600; border-radius: 999px; padding: 0 18px; min-height: 44px; transition: background .15s, color .15s, border-color .15s; }
+    .chip-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+    .chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .lang-switch button { appearance: none; cursor: pointer; border: none; background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 0 14px; min-height: 44px; }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+    section { margin-top: 40px; }
+    .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+    .sec-head .sec-sub { color: var(--muted); font-size: .9rem; }
+    .sec-head .sec-count { color: var(--muted); font-size: .85rem; margin-left: auto; font-variant-numeric: tabular-nums; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 14px; }
+
+    /* card: fixed geometry — content never stretches the card (NO STRETCH) */
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; height: 254px; display: flex; flex-direction: column; overflow: hidden; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .glyph { width: 46px; height: 46px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 21px; background: var(--bg); color: var(--theme); border: 1px solid var(--line); }
+    .card[data-kind="game"] .glyph { color: var(--teal); }
+    .glyph.latin { font-size: 15px; font-weight: 800; letter-spacing: .02em; }
+    .status { flex: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; line-height: 1.5; white-space: nowrap; }
+    .status.live { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+    .status.trial { background: color-mix(in srgb, var(--amber) 20%, transparent); color: var(--amber); }
+    .status.dev { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); }
+    .card h3 { font-weight: 800; font-size: 19px; line-height: 1.35; letter-spacing: -.01em; margin: 13px 0 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .card h3 .sub { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .domain { font: 500 12.5px/1.5 "IBM Plex Mono", monospace; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0 8px; }
+    .desc { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-foot { margin-top: auto; padding-top: 12px; }
+    .go { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: 14.5px; font-weight: 700; color: #fff; background: var(--theme); border-radius: 9px; padding: 0 16px; min-height: 38px; }
+    .go:hover { color: #fff; filter: brightness(1.08); }
+    .card[data-kind="game"] .go { background: var(--teal); }
+    @media (prefers-color-scheme: dark) { .card[data-kind="game"] .go { color: #07332f; } .card[data-kind="game"] .go:hover { color: #07332f; } }
+    .go svg { flex: none; }
+    .soon { display: inline-flex; align-items: center; font-size: 13.5px; color: var(--muted); border: 1px dashed var(--line); border-radius: 9px; padding: 0 14px; min-height: 38px; }
+
+    .empty { display: none; text-align: center; color: var(--muted); padding: 52px 20px; font-size: 15px; border: 1px dashed var(--line); border-radius: 14px; margin-top: 40px; }
+    .empty.show { display: block; }
+    section.hidden, .card.hidden { display: none; }
+    .colophon { margin-top: 56px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .card { height: 238px; padding: 14px; }
+      .domain { font-size: 11px; }
+      .card h3 { font-size: 16.5px; }
+      .card h3 .sub { font-size: 13px; }
+      .glyph { width: 40px; height: 40px; font-size: 18px; }
+      main { padding-block: 32px 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  
+    .xband { margin-top: 48px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--surface); }
+    .xband h2 { font-size: 1.05rem; margin: 0 0 8px; letter-spacing: -.01em; }
+    .xband p { color: var(--muted); font-size: .92rem; margin: 0 0 12px; }
+    .xband .xrow { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    .xband a { font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; display: inline-flex; min-height: 32px; align-items: center; }
+
+    .card { height: 278px; }
+    .genre { font-size: 12.5px; font-weight: 700; color: var(--teal); letter-spacing: .05em; margin: 0 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html[lang^="zh"] .genre { letter-spacing: .12em; }
+    .card-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hub { font-size: 13.5px; font-weight: 700; color: var(--muted); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; white-space: nowrap; }
+    .hub:hover { color: var(--theme); }
+    @media (max-width: 560px) { .card { height: 260px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <a class="back" href="/">← Dawn Studio</a>
+      <nav class="topnav" aria-label="Dawn Studio">
+        <a href="/games">Games</a>
+        <a href="/apps">Apps</a>
+        <a href="/jadefall">JadeFall</a>
+        <a href="/open">Open Series</a>
+        <a href="/examples">Examples</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </div>
+
+    <h1>Dawn Studio <span class="accent" data-i18n="pageTitle">Games</span></h1>
+    <p class="lede" data-i18n="lede">Twelve games, one world. Every JadeFall line is live on its own site — pick a door and you are playing. Each card also links into the JadeFall universe hub, where the line's place in the world is written down.</p>
+    <div class="counts" id="counts"></div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <label class="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="q" type="search" autocomplete="off" placeholder="Search…" aria-label="Search" />
+        </label>
+        <div class="filters" role="group" aria-label="Filter">
+          <button class="chip-btn" data-filter="all" aria-pressed="true" data-i18n="fAll">All</button>
+          <button class="chip-btn" data-filter="live" aria-pressed="false" data-i18n="fLive">Live</button>
+          <button class="chip-btn" data-filter="trial" aria-pressed="false" data-i18n="fTrial">Preview</button>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="sec-games" aria-labelledby="games-title">
+      <div class="sec-head">
+        <h2 id="games-title" data-i18n="gamesTitle">Games — The JadeFall Series</h2>
+        <span class="sec-sub" data-i18n="gamesSub">Twelve games in the JadeFall world</span>
+        <span class="sec-count" id="count-games"></span>
+      </div>
+      <div class="grid" id="grid-games"></div>
+    </section>
+
+    <div class="empty" id="empty"><span data-i18n="empty">Nothing matches — try a different keyword.</span></div>
+
+    <div class="xband">
+      <h2 data-i18n="xTitle">One world, more doors</h2>
+      <p data-i18n="xSub">The games are one face of Dawn Studio. The world behind them — and the software shelf — are one click away.</p>
+      <div class="xrow">
+        <a href="/jadefall" data-i18n="xJadefall">The JadeFall universe →</a>
+        <a href="/apps" data-i18n="xApps">Apps &amp; software →</a>
+        <a href="/open" data-i18n="xOpen">The Open Series →</a>
+      </div>
+    </div>
+
+    <p class="colophon" data-i18n="colophon">Dawn Studio — one human + AI, building every piece in the open.</p>
+
+    <footer>
+      <p>© 2026 Dawn Studio</p>
+      <a href="/">Home</a>
+      <a href="/games">Games</a>
+      <a href="/apps">Apps</a>
+      <a href="/jadefall">JadeFall</a>
+      <a href="/open">Open Series</a>
+      <a href="/examples">Examples</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/blog">Blog</a>
+      <a href="/canon">Canon</a>
+      <a href="/privacy.html">Privacy</a>
+    </footer>
+  </main>
+
+  <script>
+    var ITEMS = [
+      { glyph:"獵", zh:"夜獵", en:"Night Hunt", domain:"nighthunt.dawnstudio.app", anchor:"night-hunt", genreZh:"即時競技場", genreEn:"Real-time arena", descZh:"玉降競技場即時對戰：入夜開獵，喺場上同其他獵手一決高下。", descEn:"Real-time arena battles in the JadeFall world — the hunt opens at nightfall.", status:"live", url:"https://nighthunt.dawnstudio.app/play/", keys:"夜獵 night hunt nighthunt 競技 對戰 arena" },
+      { glyph:"珠", zh:"連珠", en:"Orbfall", domain:"orbfall.dawnstudio.app", anchor:"orbfall", genreZh:"落珠解謎", genreEn:"Orb-link puzzle", descZh:"落珠連線解謎：睇準玉珠點落、點連，一線通關。", descEn:"Falling-orb link puzzles — read the drop, chain the jade orbs, clear the line.", status:"trial", url:"https://orbfall.dawnstudio.app/", keys:"連珠 orbfall 解謎 puzzle orbs" },
+      { glyph:"軍", zh:"破軍", en:"STARBREAKER", domain:"starbreaker.dawnstudio.app", anchor:"starbreaker", genreZh:"無雙戰鬥", genreEn:"Musou horde combat", descZh:"以破軍星為名嘅硬派戰鬥：正面破陣，星碎敵亡。", descEn:"Hard-edged combat named for the breaker star — smash the line head-on.", status:"live", url:"https://starbreaker.dawnstudio.app/", keys:"破軍 starbreaker 戰鬥 combat" },
+      { glyph:"守", zh:"守夜", en:"Night Watcher", domain:"nightwatcher.dawnstudio.app", anchor:"night-watcher", genreZh:"塔防守夜", genreEn:"Tower defence", descZh:"守住漫漫長夜：一波波守到天光，唔俾夜色攻入嚟。", descEn:"Hold the long night — wave after wave of defence until dawn.", status:"live", url:"https://nightwatcher.dawnstudio.app/", keys:"守夜 night watcher nightwatcher 守衛 defence night watch" },
+      { glyph:"契", zh:"千契", en:"Pactbound", domain:"pactbound.dawnstudio.app", anchor:"pactbound", genreZh:"卡牌對戰", genreEn:"Card battler", descZh:"卡牌對戰：簽下千份契約，召喚卡獸上台，用術牌同獸陣決勝。", descEn:"Card battles — sign a thousand pacts, summon beasts to the board, win with spells and formations.", status:"live", url:"https://pactbound.dawnstudio.app/", keys:"千契 pactbound 卡牌 卡獸 card battle" },
+      { glyph:"獸", zh:"獸鬥", en:"Beastbrawl", domain:"beastbrawl.dawnstudio.app", anchor:"beastbrawl", genreZh:"怪獸對決", genreEn:"Pet auto-battler", descZh:"獸與獸正面對決：養獸、配陣、鬥到最後一隻企得穩。", descEn:"Beast-on-beast duels — raise, arrange and fight until one beast stands.", status:"live", url:"https://beastbrawl.dawnstudio.app/", keys:"獸鬥 beastbrawl 怪獸 對決 beast duel" },
+      { glyph:"日", zh:"逐日", en:"Sun Chaser", domain:"sunchaser.dawnstudio.app", anchor:"sun-chaser", genreZh:"追逐冒險", genreEn:"Endless chaser", descZh:"追住太陽跑嘅冒險：夸父逐日，跑唔停、追到底。", descEn:"An adventure chasing the sun — run like Kuafu, never stop, never let go.", status:"live", url:"https://sunchaser.dawnstudio.app/", keys:"逐日 sun chaser sunchaser 冒險 跑酷 chase sun adventure" },
+      { glyph:"薪", zh:"薪火", en:"Fire and Hope", domain:"fireandhope.dawnstudio.app", anchor:"fire-and-hope", genreZh:"放置文明", genreEn:"Idle civilisation", descZh:"薪火相傳：守住一簇火種，喺寒夜入面傳落去、燒落去。", descEn:"Pass the flame — guard one ember and carry it through the cold night.", status:"live", url:"https://fireandhope.dawnstudio.app/", keys:"薪火 fire and hope fireandhope 火種 文明 flame civilisation" },
+      { glyph:"營", zh:"營火", en:"Emberhaven", domain:"emberhaven.dawnstudio.app", anchor:"emberhaven", genreZh:"療癒生活", genreEn:"Cozy life", descZh:"圍住營火嘅慢活一作：紮營、圍爐、同夥伴過一晚。", descEn:"A slow evening around the campfire — pitch camp, gather close, spend the night together.", status:"live", url:"https://emberhaven.dawnstudio.app/", keys:"營火 emberhaven 紮營 campfire cozy" },
+      { glyph:"弈", zh:"天弈", en:"Gods' Gambit", domain:"godsgambit.dawnstudio.app", anchor:"gods-gambit", genreZh:"戰棋策略", genreEn:"Tactics", descZh:"以天為盤嘅策略對弈：一步定大局，同天對弈。", descEn:"Strategy on a board as wide as the sky — one move shapes the whole game.", status:"live", url:"https://godsgambit.dawnstudio.app/", keys:"天弈 gods gambit godsgambit 棋 策略 strategy board" },
+      { glyph:"案", zh:"夜案", en:"Night Detective", domain:"nightdetective.dawnstudio.app", anchor:"night-detective", genreZh:"推理查案", genreEn:"Deduction mystery", descZh:"夜半查案：喺玉降世界嘅夜色入面，逐條線索破案。", descEn:"Cases after dark — follow every clue through the JadeFall night and crack the case.", status:"live", url:"https://nightdetective.dawnstudio.app/", keys:"夜案 night detective nightdetective 推理 查案 detective mystery" },
+      { glyph:"甲", zh:"金縷玉甲", en:"Goldenseam", domain:"goldenseam.dawnstudio.app", anchor:"goldenseam", genreZh:"機甲決鬥", genreEn:"Mech-armour duels", descZh:"鑄造傳說中嘅金縷玉甲：一片玉一片金，砌出最強防線。", descEn:"Forge the legendary jade armour sewn with gold thread, plate by plate.", status:"live", url:"https://goldenseam.dawnstudio.app/", keys:"金縷玉甲 goldenseam 裝備 鑄造 armour forge" }
+    ];
+
+    var COPY = {
+      en: {
+        pageTitle: "Games",
+        lede: "Twelve games, one world. Every JadeFall line is live on its own site — pick a door and you are playing. Each card also links into the JadeFall universe hub, where the line's place in the world is written down.",
+        gamesTitle: "Games — The JadeFall Series",
+        gamesSub: "Twelve games in the JadeFall world",
+        fAll: "All", fLive: "Live", fTrial: "Preview",
+        searchPh: "Search games…",
+        empty: "Nothing matches — try a different keyword.",
+        colophon: "Dawn Studio — one human + AI, building every piece in the open.",
+        xTitle: "One world, more doors",
+        xSub: "The games are one face of Dawn Studio. The world behind them — and the software shelf — are one click away.",
+        xJadefall: "The JadeFall universe →", xApps: "Apps & software →", xOpen: "The Open Series →",
+        live: "Live", trial: "Playable preview", dev: "In development",
+        go: "Play", hub: "Universe line", shown: "shown",
+        counts: function (g, live) { return "<span><b>" + g + "</b> games</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>one world · <b>玉降 JadeFall</b></span>"; }
+      },
+      zh: {
+        pageTitle: "遊戲",
+        lede: "十二款遊戲，一個世界。玉降每一條線都喺自己個站上線 — 揀一道門，入去就玩得。每張卡仲連去玉降宇宙 hub，寫明嗰條線喺世界入面嘅位置。",
+        gamesTitle: "遊戲 — 玉降系列",
+        gamesSub: "玉降世界旗下十二款遊戲",
+        fAll: "全部", fLive: "已上線", fTrial: "試玩中",
+        searchPh: "搜尋遊戲名…",
+        empty: "搵唔到符合嘅項目 — 試下另一個關鍵字。",
+        colophon: "Dawn Studio — 一個人 ＋ AI，公開地起每一件作品。",
+        xTitle: "一個世界，更多道門",
+        xSub: "遊戲係 Dawn Studio 嘅一面；佢哋背後嗰個世界，同埋軟件嗰邊，一撳就到。",
+        xJadefall: "玉降宇宙 →", xApps: "App ／ 軟件 →", xOpen: "Open 系列 →",
+        live: "已上線", trial: "試玩中", dev: "開發中",
+        go: "開玩", hub: "宇宙線", shown: "項",
+        counts: function (g, live) { return "<span><b>" + g + "</b> 款遊戲</span><span><span class='dot'>●</span> <b>" + live + "</b> 款已開通</span><span>一個世界 · <b>玉降 JadeFall</b></span>"; }
+      }
+    };
+
+    var lang = "en";
+    var filter = "all";
+
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function cardHTML(it) {
+      var S = COPY[lang];
+      var title, desc, genre;
+      if (lang === "zh") {
+        title = esc(it.zh) + " <span class='sub'>" + esc(it.en) + "</span>";
+        desc = it.descZh; genre = it.genreZh;
+      } else {
+        title = esc(it.en) + " <span class='sub'>" + esc(it.zh) + "</span>";
+        desc = it.descEn; genre = it.genreEn;
+      }
+      var foot = "<a class='go' href='" + esc(it.url) + "' target='_blank' rel='noopener'>" + S.go + " <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg></a>" +
+        "<a class='hub' href='/jadefall#" + it.anchor + "'>" + S.hub + "</a>";
+      return "<article class='card' data-kind='game' data-status='" + it.status + "' data-keys='" + esc((it.keys + " " + it.zh + " " + it.en + " " + it.domain).toLowerCase()) + "'>" +
+        "<div class='card-top'><div class='glyph'>" + esc(it.glyph) + "</div>" +
+        "<span class='status " + it.status + "'>" + S[it.status] + "</span></div>" +
+        "<h3>" + title + "</h3>" +
+        "<p class='genre'>" + esc(genre) + "</p>" +
+        "<p class='domain'>" + esc(it.domain) + "</p>" +
+        "<p class='desc'>" + esc(desc) + "</p>" +
+        "<div class='card-foot'>" + foot + "</div></article>";
+    }
+
+    function render() {
+      document.getElementById("grid-games").innerHTML = ITEMS.map(cardHTML).join("");
+      var live = ITEMS.filter(function (i) { return !!i.url; }).length;
+      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, live);
+      applyFilter();
+    }
+
+    function applyFilter() {
+      var q = document.getElementById("q").value.trim().toLowerCase();
+      var visible = 0;
+      Array.prototype.forEach.call(document.getElementById("grid-games").children, function (card) {
+        var ok = (filter === "all" || card.getAttribute("data-status") === filter) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
+        card.classList.toggle("hidden", !ok);
+        if (ok) visible++;
+      });
+      document.getElementById("count-games").textContent = visible + " " + COPY[lang].shown;
+      document.getElementById("empty").classList.toggle("show", visible === 0);
+    }
+
+    function setLanguage(next) {
+      lang = next;
+      var strings = COPY[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (strings[key]) el.textContent = strings[key];
+      });
+      document.getElementById("q").placeholder = strings.searchPh;
+      document.querySelectorAll("[data-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-lang") === lang ? "true" : "false");
+      });
+      render();
+    }
+
+    document.getElementById("q").addEventListener("input", applyFilter);
+    Array.prototype.forEach.call(document.querySelectorAll(".chip-btn"), function (btn) {
+      btn.addEventListener("click", function () {
+        filter = btn.getAttribute("data-filter");
+        Array.prototype.forEach.call(document.querySelectorAll(".chip-btn"), function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        applyFilter();
+      });
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var next = button.getAttribute("data-lang");
+        try { localStorage.setItem("dawn-lang", next); } catch (e) {}
+        setLanguage(next);
+      });
+    });
+
+    var savedLang = null;
+    try { savedLang = localStorage.getItem("dawn-lang"); } catch (e) {}
+    var startLang = savedLang || (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+    if (startLang === "zh") { setLanguage("zh"); } else { render(); }
+  </script>
+</body>
+</html>
