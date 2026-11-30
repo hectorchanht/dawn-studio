@@ -21,3 +21,5 @@ Deployed to Cloudflare Pages (project `dawn-studio`) by direct upload — pushin
 This software is licensed under the PolyForm Noncommercial License 1.0.0 - see [LICENSE](LICENSE).
 
 Commercial or business use of this software requires the prior written acknowledgement of Dawn Studio.
+
+Deploys: Cloudflare Pages builds and deploys this site automatically from this repo on every push to `main` (git-connected, verified 2026-11-30).
