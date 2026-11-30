@@ -136,7 +136,7 @@ Tapping a song now keeps your queue by default (or rebuilds the Up Next tail, yo
 
 dawnstudio.app now has a plain-language privacy page — no accounts, no cookies, cookieless analytics only — and unknown addresses return a proper 404 instead of the homepage.
 
-[Read the privacy page](https://dawnstudio.app/privacy.html)
+[Read the privacy page](https://dawnstudio.app/privacy)
 
 ## 2026-10-25 — New official releases publish themselves
 
