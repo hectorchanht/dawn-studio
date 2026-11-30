@@ -13,7 +13,14 @@ import os
 import sys
 
 # Per-repo configuration (baked in when this file was installed).
-EXTRA_ALLOWED_MD = []
+# APPROVED PUBLIC DOCUMENT: changelog.md (repo root) is not internal
+# content - it is the markdown face of the public progress journal
+# (Playbook Family K: changelog.html / changelog/feed.xml / changelog.md
+# are generated from one source; the .md face is served live at
+# dawnstudio.app/changelog.md for subscribers). It is approved here so
+# public product documents and internal markdown stay separate classes;
+# the ban on every other non-README markdown is unchanged.
+EXTRA_ALLOWED_MD = ["changelog.md"]
 KEEP_PREFIXES = []
 EXTRA_ALLOWED_DOTDIRS = []
 
