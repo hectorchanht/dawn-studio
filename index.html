@@ -440,6 +440,28 @@
     .hm-year-label { font-weight: 700; font-size: 1rem; letter-spacing: -.01em; }
     .hm-year-count { color: var(--muted); font-size: .82rem; }
     .hm-year-scroll { margin-top: 0; }
+    .activity-years {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .hm-year-pill {
+      font: 600 .82rem/1 "IBM Plex Mono", monospace;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .hm-year-pill:hover { color: var(--ink); border-color: var(--line-strong); }
+    .hm-year-pill[aria-selected="true"] {
+      background: var(--theme);
+      border-color: var(--theme);
+      color: #fff;
+    }
+    .hm-year-pill:focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
     @media (prefers-color-scheme: dark) {
       .hm-cell.l1 { background: #8a4d16; }
       .hm-cell.l2 { background: #c05f10; }
@@ -1225,7 +1247,8 @@
               <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
-          <div id="activity-graph" role="img" aria-label="GitHub contribution heatmap, all years since 2020"></div>
+          <div class="activity-years" id="activity-years" role="tablist" aria-label="Year"></div>
+          <div id="activity-graph" role="img" aria-label="GitHub contribution heatmap"></div>
           <div class="activity-foot">
             <span class="activity-note" id="activity-note"></span>
             <span class="activity-legend"><span data-i18n="activityLess">Less</span><span class="hm-cell"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l3"></span><span class="hm-cell l4"></span><span data-i18n="activityMore">More</span></span>
@@ -2049,12 +2072,16 @@
   })();
 </script>
 <script>
-  /* Live GitHub activity heatmap (2026-11-18; ALL YEARS since 2026-11-24,
-     per Hector's design call): fetches Hector's public contributions at
-     page load (github-contributions-api.jogruber.de, CORS *) and draws
-     one GitHub-style calendar per year — every year from 2020 (the
-     account's first) to the current year, sun-orange ramp. The year set
-     comes from the API payload itself, so new years appear on their own.
+  /* Live GitHub activity heatmap (2026-11-18; ALL YEARS fetched since
+     2026-11-24, ONE YEAR SHOWN at a time since 2026-11-30, per Hector's
+     design calls): fetches Hector's public contributions at page load
+     (github-contributions-api.jogruber.de, CORS *) and draws one
+     GitHub-style calendar for the selected year — every year from 2020
+     (the account's first) to the current year is one pill away in the
+     year selector above the graph, sun-orange ramp. The shown year
+     lives in the URL (?y=YYYY; absent = latest year), so links,
+     refresh and Back/Forward all restore it. The year set comes from
+     the API payload itself, so new years appear on their own.
      Fallbacks, in order: localStorage last-good cache, then the
      build-time snapshot embedded below (real data fetched 2026-11-24).
      A non-live render is labelled as a snapshot in both languages —
@@ -2089,7 +2116,9 @@
           var d = STR.en.date(dt);
           return n === 0 ? "No contributions on " + d : n + (n === 1 ? " contribution on " : " contributions on ") + d;
         },
-        aria: function (n, firstYear) { return "GitHub contribution heatmap, all years: " + n.toLocaleString("en-US") + " contributions since " + firstYear; }
+        aria: function (n, firstYear) { return "GitHub contribution heatmap, all years: " + n.toLocaleString("en-US") + " contributions since " + firstYear; },
+        yearLabel: "Year",
+        ariaYear: function (y, n) { return "GitHub contribution heatmap, " + y + ": " + n.toLocaleString("en-US") + (n === 1 ? " contribution" : " contributions"); }
       },
       zh: {
         loading: "載入活動中…",
@@ -2102,7 +2131,9 @@
           var d = STR.zh.date(dt);
           return n === 0 ? d + "：無貢獻" : d + "：" + n + " 次貢獻";
         },
-        aria: function (n, firstYear) { return "GitHub 貢獻熱力圖（全部年份）：自 " + firstYear + " 年起共 " + n.toLocaleString("en-US") + " 次貢獻"; }
+        aria: function (n, firstYear) { return "GitHub 貢獻熱力圖（全部年份）：自 " + firstYear + " 年起共 " + n.toLocaleString("en-US") + " 次貢獻"; },
+        yearLabel: "年份",
+        ariaYear: function (y, n) { return "GitHub 貢獻熱力圖，" + y + " 年：" + n.toLocaleString("en-US") + " 次貢獻"; }
       }
     };
 
@@ -2171,7 +2202,28 @@
     }
 
     var state = null; // { data, live, snapDate }
-    var scrolledOnce = false;
+    var yearsEl = document.getElementById("activity-years");
+    var selectedYear = null; // null until data arrives; then a year number
+
+    /* URL = STATE: the shown year lives in ?y=YYYY. Absent or invalid
+       means the latest year, so the bare link always opens on the
+       freshest calendar. */
+    function yearFromURL(years) {
+      var m = /[?&]y=(\d{4})(?=&|#|$)/.exec(window.location.search || "");
+      if (m) {
+        var y = parseInt(m[1], 10);
+        for (var i = 0; i < years.length; i++) if (years[i].year === y) return y;
+      }
+      return years[years.length - 1].year;
+    }
+    function writeYearURL(y, replace) {
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set("y", String(y));
+        if (replace) history.replaceState(null, "", url);
+        else history.pushState(null, "", url);
+      } catch (e) {}
+    }
 
     function renderYear(S, yr) {
       var days = yr.days;
@@ -2197,22 +2249,65 @@
       return html;
     }
 
+    function currentYearBlock() {
+      var years = state.data.years;
+      for (var i = 0; i < years.length; i++) if (years[i].year === selectedYear) return years[i];
+      return years[years.length - 1];
+    }
+
+    function renderYearPills(S) {
+      if (!yearsEl) return;
+      yearsEl.setAttribute("aria-label", S.yearLabel);
+      var html = "";
+      for (var i = 0; i < state.data.years.length; i++) {
+        var y = state.data.years[i].year;
+        html += '<button type="button" class="hm-year-pill" role="tab" data-year="' + y +
+          '" aria-selected="' + (y === selectedYear ? "true" : "false") + '">' + y + "</button>";
+      }
+      yearsEl.innerHTML = html;
+    }
+
     function render() {
       if (!state) { totalEl.textContent = STR[lang()].loading; return; }
       var S = STR[lang()];
       totalEl.innerHTML = S.total(state.data.total, state.data.firstYear);
       noteEl.textContent = state.live ? "" : S.snapshot(S.date(state.snapDate));
-      graphEl.setAttribute("aria-label", S.aria(state.data.total, state.data.firstYear));
+      if (selectedYear === null) {
+        selectedYear = yearFromURL(state.data.years);
+        writeYearURL(selectedYear, true);
+      }
+      var yr = currentYearBlock();
+      selectedYear = yr.year;
+      graphEl.setAttribute("aria-label", S.ariaYear(yr.year, yr.total));
+      renderYearPills(S);
+      graphEl.innerHTML = renderYear(S, yr);
+      var scroller = graphEl.querySelector(".hm-year-scroll");
+      if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+    }
 
-      var html = "";
-      for (var i = 0; i < state.data.years.length; i++) html += renderYear(S, state.data.years[i]);
-      graphEl.innerHTML = html;
-      if (!scrolledOnce) {
-        var scrollers = graphEl.querySelectorAll(".hm-year-scroll");
-        for (var j = 0; j < scrollers.length; j++) scrollers[j].scrollLeft = scrollers[j].scrollWidth;
-        scrolledOnce = true;
+    function selectYear(y, push) {
+      if (!state || y === selectedYear) return;
+      for (var i = 0; i < state.data.years.length; i++) {
+        if (state.data.years[i].year === y) {
+          selectedYear = y;
+          if (push) writeYearURL(y, false);
+          render();
+          return;
+        }
       }
     }
+
+    if (yearsEl) {
+      yearsEl.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-year]") : null;
+        if (btn) selectYear(parseInt(btn.getAttribute("data-year"), 10), true);
+      });
+    }
+    window.addEventListener("popstate", function () {
+      if (!state) return;
+      selectedYear = yearFromURL(state.data.years);
+      render();
+    });
 
     function useFallback() {
       try {
@@ -2244,7 +2339,6 @@
         if (!data) throw new Error("bad payload");
         try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), payload: raw })); } catch (e) {}
         state = { data: data, live: true, snapDate: null };
-        scrolledOnce = false;
         render();
       }).catch(function () { useFallback(); });
     }
