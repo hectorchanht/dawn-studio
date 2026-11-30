@@ -4,36 +4,34 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>Changelog · Dawn Studio</title>
-  <meta name="description" content="What shipped at Dawn Studio: new apps, features and fixes, dated and in plain language." />
+  <title>Progress Journal · Dawn Studio</title>
+  <meta name="description" content="Dawn Studio's progress journal — every shipped game, app and upgrade as a dated card with a real picture and a door to the product itself. One person + AI, building in the open." />
   <link rel="canonical" href="https://dawnstudio.app/changelog" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dawn Studio" />
-  <meta property="og:title" content="Changelog · Dawn Studio" />
-  <meta property="og:description" content="What shipped at Dawn Studio: new apps, features and fixes, dated and in plain language." />
+  <meta property="og:title" content="Progress Journal · Dawn Studio" />
+  <meta property="og:description" content="Dawn Studio's progress journal — every shipped game, app and upgrade as a dated card with a real picture and a door to the product itself. One person + AI, building in the open." />
   <meta property="og:url" content="https://dawnstudio.app/changelog" />
   <meta property="og:image" content="https://dawnstudio.app/og.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Changelog · Dawn Studio" />
+  <meta property="og:image:alt" content="Progress Journal · Dawn Studio" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Changelog · Dawn Studio" />
-  <meta name="twitter:description" content="What shipped at Dawn Studio: new apps, features and fixes, dated and in plain language." />
+  <meta name="twitter:title" content="Progress Journal · Dawn Studio" />
+  <meta name="twitter:description" content="Dawn Studio's progress journal — every shipped game, app and upgrade as a dated card with a real picture and a door to the product itself. One person + AI, building in the open." />
   <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="alternate" type="application/rss+xml" title="Dawn Studio Changelog" href="/changelog/feed.xml" />
   <style>
-    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --theme: #E8590C; --tag: #B34700; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --tag: #FF9A52; } }
+    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --amber: #b97d10; --teal: #2e9c95; --tag: #B34700; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --teal: #55bdb5; --tag: #FF9A52; } }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
-    main { width: min(100% - 32px, 860px); margin-inline: auto; padding-block: 48px 80px; }
-    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1; letter-spacing: -.05em; margin: 0 0 14px; text-wrap: balance; }
-    .lede { color: var(--muted); font-size: 1.075rem; margin: 0 0 8px; max-width: 620px; text-wrap: pretty; }
+    main { width: min(100% - 32px, 1180px); margin-inline: auto; padding-block: 48px 80px; }
     a { color: var(--ink); transition: color .3s var(--ease); }
     a:hover { color: var(--theme); }
     :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
@@ -47,15 +45,67 @@
     footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
     footer a:hover { color: var(--theme); }
 
-    .entry { padding-block: 28px; border-bottom: 1px solid var(--line); }
-    .entry:first-of-type { padding-top: 8px; }
-    .entry time { font: 500 .78rem/1.3 "IBM Plex Mono", monospace; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
-    .entry h2 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.02em; margin: 8px 0 8px; text-wrap: balance; }
-    .entry p { color: var(--muted); margin: 0; max-width: 680px; text-wrap: pretty; }
-    .app-tag { display: inline-block; width: fit-content; max-width: 100%; font: 600 .72rem/1.2 "IBM Plex Mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--tag); border: 1px solid currentColor; border-radius: 999px; padding: 3px 9px; margin-left: 10px; vertical-align: 2px; white-space: nowrap; }
-    .open-link { display: inline-block; margin-top: 10px; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
+    h1 .accent { color: var(--theme); }
+    .lede { color: var(--muted); font-size: 1.075rem; margin: 0; max-width: 680px; text-wrap: pretty; }
+    .mdline { margin-top: 10px; color: var(--muted); font-size: .92rem; }
+    .mdline a { font-weight: 600; }
+    .counts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font: 500 .78rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    html[lang^="zh"] .counts { text-transform: none; letter-spacing: .04em; }
+    .counts b { color: var(--ink); font-weight: 700; }
+    .counts .dot { color: var(--teal); }
+
+    .toolbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-btn { appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 14.5px; font-weight: 600; border-radius: 999px; padding: 0 18px; min-height: 44px; transition: background .15s, color .15s, border-color .15s; }
+    .chip-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+    .chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .lang-switch button { appearance: none; cursor: pointer; border: none; background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 0 14px; min-height: 44px; }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+    /* card: fixed geometry — content never stretches the card (NO STRETCH) */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; margin-top: 26px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; height: 396px; display: flex; flex-direction: column; overflow: hidden; }
+    .card.hidden { display: none; }
+    .media { position: relative; flex: none; aspect-ratio: 1200 / 630; background: #101114; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media.contain img { object-fit: contain; padding: 16px; }
+    .card-body { padding: 14px 18px 16px; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .meta { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0; }
+    .meta time { font: 500 .74rem/1.3 "IBM Plex Mono", monospace; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+    html[lang^="zh"] .meta time { text-transform: none; }
+    .pill { flex: none; font: 600 .68rem/1.2 "IBM Plex Mono", monospace; letter-spacing: .05em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+    html[lang^="zh"] .pill { text-transform: none; }
+    .pill.cat-games { color: var(--teal); }
+    .pill.cat-apps { color: var(--theme); }
+    .pill.cat-infra { color: var(--amber); }
+    .pill.tag { color: var(--tag); max-width: 46%; overflow: hidden; text-overflow: ellipsis; }
+    .card h3 { font-size: 1.13rem; font-weight: 800; line-height: 1.32; letter-spacing: -.01em; margin: 10px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .desc { color: var(--muted); font-size: .94rem; line-height: 1.55; margin: 7px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-wrap: pretty; }
+    .card-foot { margin-top: auto; padding-top: 12px; }
+    .go { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: .92rem; text-decoration: none; max-width: 100%; }
+    .go span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .go:hover { background: var(--theme); color: #fff; }
+    .empty { display: none; padding: 40px 0; color: var(--muted); }
+    .empty.show { display: block; }
+
+    .xband { margin-top: 56px; border: 1px solid var(--line); border-radius: 14px; padding: 26px; background: var(--surface); }
+    .xband h2 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -.02em; }
+    .xband p { color: var(--muted); margin: 0 0 16px; max-width: 640px; }
+    .xlinks { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+    .xlinks a { font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+
+    @media (max-width: 1024px) { .card { height: 384px; } }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { height: 400px; }
+      .card h3 { font-size: 1.06rem; }
+    }
   </style>
 </head>
+<body>
   <main>
     <div class="topbar">
       <a class="back" href="/">← Dawn Studio</a>
@@ -70,65 +120,41 @@
         <a href="/blog">Blog</a>
       </nav>
     </div>
-    <h1>Changelog</h1>
-    <p class="lede">What shipped, when it shipped. New apps, features and fixes across Dawn Studio — newest first, in plain language, no marketing versions.</p>
-    <article class="entry">
-      <time datetime="2026-11-16">Nov 16, 2026</time><span class="app-tag">Dawn Studio</span>
-      <h2>Changelog and Examples pages</h2>
-      <p>This site gains the two pages it was missing: a public changelog, so what shipped is visible instead of buried, and an Examples page that shows each app doing a real job, step by step. The changelog is also available as <a href="/changelog.md">Markdown</a> and an <a href="/changelog/feed.xml">RSS feed</a>.</p>
-    </article>
-    <article class="entry">
-      <time datetime="2026-11-07">Nov 7, 2026</time><span class="app-tag">Dawn Studio</span>
-      <h2>Every www and stray subdomain now lands on the main site</h2>
-      <p>App subdomains keep serving their app, while www.&lt;app&gt; and any other extra subdomain 301-redirect to the main Dawn Studio site, keeping the path and query intact.</p>
-    </article>
-    <article class="entry">
-      <time datetime="2026-11-05">Nov 5, 2026</time><span class="app-tag">RealUFO</span>
-      <h2>Disclosure hub and a homepage that follows the latest release</h2>
-      <p>A new <a href="https://realufo.org/disclosure">/disclosure hub</a> gathers the key milestones of the official UFO release programme with an FAQ, and the homepage now surfaces the latest release dynamically as new files land in the archive.</p>
-      <a class="open-link" href="https://realufo.org" target="_blank" rel="noopener">Open RealUFO →</a>
-    </article>
-    <article class="entry">
-      <time datetime="2026-11-03">Nov 3, 2026</time><span class="app-tag">OpenMusic</span>
-      <h2>Smarter queue, bilingual search, original artists first</h2>
-      <p>Tapping a song now keeps your queue by default (or rebuilds the Up Next tail, your choice in Settings). Bilingual titles are searched by their Chinese part, so songs resolve far more often, and automatic playback always prefers the original song by the original artist — never a cover in disguise.</p>
-      <a class="open-link" href="https://openmusic.dawnstudio.app" target="_blank" rel="noopener">Open OpenMusic →</a>
-    </article>
-    <article class="entry">
-      <time datetime="2026-10-29">Oct 29, 2026</time><span class="app-tag">Dawn Studio</span>
-      <h2>Privacy page and a real 404</h2>
-      <p>dawnstudio.app now has a plain-language <a href="/privacy.html">privacy page</a> — no accounts, no cookies, cookieless analytics only — and unknown addresses return a proper 404 instead of the homepage.</p>
-    </article>
-    <article class="entry">
-      <time datetime="2026-10-25">Oct 25, 2026</time><span class="app-tag">RealUFO</span>
-      <h2>New official releases publish themselves</h2>
-      <p>When a new batch of declassified files appears on the official source, it is archived and published on RealUFO automatically, and every figure on the site is computed live from the archive database.</p>
-      <a class="open-link" href="https://realufo.org" target="_blank" rel="noopener">Open RealUFO →</a>
-    </article>
-    <article class="entry">
-      <time datetime="2026-10-24">Oct 24, 2026</time><span class="app-tag">OpenMusic</span>
-      <h2>Public Supporters wall</h2>
-      <p>Supporters who tip OpenMusic can now appear on a public <a href="https://openmusic.dawnstudio.app/supporters">Supporters wall</a> — or stay hidden; the choice is theirs at verify time. Per-song downloads stay free for everyone.</p>
-      <a class="open-link" href="https://openmusic.dawnstudio.app" target="_blank" rel="noopener">Open OpenMusic →</a>
-    </article>
-    <article class="entry">
-      <time datetime="2026-10-23">Oct 23, 2026</time><span class="app-tag">Numerology</span>
-      <h2>Academy lessons and FAQ, in three scripts</h2>
-      <p>The numerology site now carries its academy lessons and a plain-language FAQ in Traditional Chinese, Simplified Chinese and English, with tap-to-read classical references behind the key terms.</p>
-      <a class="open-link" href="https://numerology.dawnstudio.app" target="_blank" rel="noopener">Open Numerology →</a>
-    </article>
-    <article class="entry">
-      <time datetime="2026-10-23">Oct 23, 2026</time><span class="app-tag">Dawn Studio</span>
-      <h2>ZhConvert joins the shelf; libraries go public on npm</h2>
-      <p>ZhConvert — Simplified ↔ Traditional conversion for text, Markdown, subtitles and JSON — joins the app shelf, and the small libraries extracted from our apps (@dawn-studio/auth, zh-convert, pronounce, ai-cache, drag-scroll, theme) are published on npm for anyone to use.</p>
-      <a class="open-link" href="https://zhconvert.dawnstudio.app" target="_blank" rel="noopener">Open Dawn Studio →</a>
-    </article>
-    <article class="entry">
-      <time datetime="2026-10-20">Oct 20, 2026</time><span class="app-tag">ClipBin</span>
-      <h2>ClipBin sends its own mail now</h2>
-      <p>ClipBin's sign-in mail now comes from ClipBin's own domain, the same rule every Dawn Studio app follows: each app speaks with its own voice.</p>
-      <a class="open-link" href="https://clipbin.dawnstudio.app" target="_blank" rel="noopener">Open ClipBin →</a>
-    </article>
+
+    <h1 data-i18n="pageTitle">Progress Journal</h1>
+    <p class="lede" data-i18n="lede">What shipped, when it shipped — as cards, not commit hashes. Every entry carries a real picture of the thing itself and a door straight to it. Newest first.</p>
+    <p class="mdline" id="mdline"></p>
+    <div class="counts" id="counts"></div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="filters" role="group" aria-label="Filter">
+          <button class="chip-btn" data-filter="all" aria-pressed="true" data-i18n="fAll">All</button>
+          <button class="chip-btn" data-filter="games" aria-pressed="false" data-i18n="fGames">Games</button>
+          <button class="chip-btn" data-filter="apps" aria-pressed="false" data-i18n="fApps">Apps</button>
+          <button class="chip-btn" data-filter="infra" aria-pressed="false" data-i18n="fInfra">Infrastructure</button>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="empty" id="empty"></p>
+
+    <section class="xband">
+      <h2 data-i18n="xTitle">Keep exploring</h2>
+      <p data-i18n="xSub">The journal is the record. The things themselves are one click away.</p>
+      <div class="xlinks">
+        <a href="/games" data-i18n="xGames">The twelve games →</a>
+        <a href="/apps" data-i18n="xApps">Apps &amp; software →</a>
+        <a href="/jadefall" data-i18n="xJadefall">The JadeFall universe →</a>
+        <a href="/treasures" data-i18n="xTreasures">The Treasures →</a>
+      </div>
+    </section>
+
     <footer>
       <p>© 2026 Dawn Studio</p>
       <a href="/">Home</a>
@@ -144,6 +170,478 @@
       <a href="/privacy.html">Privacy</a>
     </footer>
   </main>
+
+  <script>
+    var ENTRIES = [
+ {
+  "d": "2026-11-30",
+  "cat": "infra",
+  "tag": "Dawn Studio",
+  "slug": "progress-journal",
+  "tEn": "This changelog is now a progress journal",
+  "tZh": "更新日誌升級做《進步誌》",
+  "xEn": "Every shipped thing now gets a card: a plain-language title, a real picture of the product itself, and a door straight to it. From today, shipping and journaling are one action — if it is not in the journal, it did not ship.",
+  "xZh": "每件出貨嘅嘢都有一張卡：人話標題、產品自己嘅真圖、一條直達連結。由今日起，出貨同入誌係同一個動作 — 冇入誌，當冇出貨。",
+  "img": "https://dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://dawnstudio.app/",
+  "lEn": "Visit Dawn Studio",
+  "lZh": "去主頁"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "games",
+  "tag": "JadeFall 玉降",
+  "slug": "ten-games-live",
+  "tEn": "Ten JadeFall games go live in one day",
+  "tZh": "玉降十隻遊戲同日上線",
+  "xEn": "STARBREAKER, Night Watcher, Pactbound, Beastbrawl, Sun Chaser, Fire and Hope, Emberhaven, Gods' Gambit, Night Detective and Goldenseam — ten games, each on its own site, in four languages, playable the moment the page opens. With Night Hunt and Orbfall, the JadeFall world now has twelve doors.",
+  "xZh": "破軍、守夜、千契、獸鬥、逐日、薪火、營火、天弈、夜案、金縷玉甲 — 十隻遊戲，各自有自己個站、四種語言、開頁即玩。連埋夜獵同連珠，玉降世界而家有十二道門。",
+  "img": "https://starbreaker.dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://dawnstudio.app/games",
+  "lEn": "Browse all twelve games",
+  "lZh": "睇晒十二隻遊戲"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "games",
+  "tag": "Night Hunt 夜獵",
+  "slug": "nighthunt-waves",
+  "tEn": "Night Hunt: five content waves in a day",
+  "tZh": "夜獵：一日連出五波內容",
+  "xEn": "The arena now grows on an hourly content train. In one day it gained the Fullness wave, a camera rework, the Takamagahara Rift (Myth Wave A), beast-tide layers and time-condensing — and Wave 4, Soul Resonance, with tiered parries and a resonance gauge shared with your beast. Every wave passes a seeded test gate before it lands.",
+  "xZh": "競技場而家有每小時一波嘅內容列車。一日之內連出五波：Fullness、鏡頭改革、高天原裂境（神話 Wave A）、獸潮層同凝時 — 最新一波係 Wave 4 靈魂共鳴（同夥伴共享嘅共鳴值＋分階見切）。每一波都要過種子測試閘先上線。",
+  "img": "https://nighthunt.dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://nighthunt.dawnstudio.app/play/",
+  "lEn": "Play Night Hunt",
+  "lZh": "即刻玩夜獵"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "infra",
+  "tag": "Fleet 全艦",
+  "slug": "fleet-logos",
+  "tEn": "Every game gets its final logo",
+  "tZh": "十一隻遊戲 Logo 全部定款",
+  "xEn": "Eleven marks, locked: one glyph each, jade, bronze and stone on black, still readable at 16 pixels. Goldenseam's shield was redrawn in a cartoon hand with a big faceted jade core at its heart. Every game site now carries the full set — master, favicons, PWA icons and the OG lockup.",
+  "xZh": "十一個標誌全部定款：一隻一個 glyph、玉銅石黑底、縮到 16px 都認得出。金縷玉甲嗰面盾仲按卡通手感重畫，中央一粒大刻面玉核做主角。每個遊戲站而家都齊全套 — master、favicon、PWA icon 同 OG lockup。",
+  "img": "https://goldenseam.dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://goldenseam.dawnstudio.app/",
+  "lEn": "See it live on Goldenseam",
+  "lZh": "去金縷玉甲睇真款"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "infra",
+  "tag": "Dawn Studio",
+  "slug": "treasures-published",
+  "tEn": "The Treasures, published",
+  "tZh": "《法寶總冊》公開",
+  "xEn": "How can one person ship this much, at this quality? The methods are now written down in public: the flywheels that turn research into product, the probe that turns every bug into a permanent test, the gates nothing ships without passing. None of it lives only in a chat room any more.",
+  "xZh": "一個人點解可以做到咁多嘢、咁高質素？方法而家公開寫明：將研究變產品嘅飛輪、將每隻蟲變永久測試嘅探針、冇過閘就唔出貨嘅質素閘。呢啲法寶唔再只係留喺某個聊天室。",
+  "img": "https://dawnstudio.app/logo.png",
+  "fit": "contain",
+  "url": "https://dawnstudio.app/treasures",
+  "lEn": "Read the Treasures",
+  "lZh": "睇法寶總冊"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "infra",
+  "tag": "Fleet 全艦",
+  "slug": "auto-deploy",
+  "tEn": "Push a commit — the site is live",
+  "tZh": "推一個 commit，網站即刻上線",
+  "xEn": "48 of Dawn's 76 sites are now git-connected: code pushed is code deployed, automatically, with the live bytes verified identical before and after each conversion. The hand-upload ritual is retired — what you see in the repo is what the world sees.",
+  "xZh": "76 個站入面 48 個已接通 Git：推上去嘅 code 就係上咗線嘅 code，全自動，每次轉換前後都逐 byte 驗證一致。人手 upload 嗰套正式退役 — repo 入面係乜，世界見到就係乜。",
+  "img": "https://dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://github.com/hectorchanht/dawn-studio",
+  "lEn": "See the repo",
+  "lZh": "睇 GitHub repo"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "infra",
+  "tag": "Fleet 全艦",
+  "slug": "analytics-pilots",
+  "tEn": "Player data, done honestly",
+  "tZh": "玩家數據基建：匿名、可關閉",
+  "xEn": "One shared event standard and one analytics pipeline for every game and app: anonymous IDs only, no personal data, no session recording, and an opt-out switch in every settings page. Night Hunt and Pactbound are live as the first pilots, with the receiving endpoints verified.",
+  "xZh": "全艦共用一套事件標準、一條數據管線：只有匿名 ID、零個人資料、唔錄影，每隻遊戲設定頁都有 opt-out 開關。夜獵同千契做首批試點已上線，接收端點驗證收得到。",
+  "img": "https://pactbound.dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://pactbound.dawnstudio.app/",
+  "lEn": "Open Pactbound",
+  "lZh": "開千契"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "games",
+  "tag": "Pactbound 千契",
+  "slug": "starter-pack",
+  "tEn": "The $0.99 starter pack becomes fleet law",
+  "tZh": "$0.99 新手禮包成為全艦標準",
+  "xEn": "Every Dawn game now gets a one-time starter pack: contents printed in full, worth five to ten times its price by the game's own printed prices, zero randomness, no power for sale. Pactbound's is live today — 300 pact-coins, 100 jade shards and one named spirit beast.",
+  "xZh": "每隻 Dawn 遊戲都會有一個一次性新手禮包：內容全印明、按遊戲自己印出嘅價格值售價五至十倍、零隨機、唔賣戰力。千契嗰個今日上線 — 契金 300、玉屑 100，加一隻指定靈契「化貓連爪」。",
+  "img": "https://pactbound.dawnstudio.app/logo.png",
+  "fit": "contain",
+  "url": "https://pactbound.dawnstudio.app/",
+  "lEn": "Open Pactbound",
+  "lZh": "開千契"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "infra",
+  "tag": "Quality 質素",
+  "slug": "quality-gate-1",
+  "tEn": "First fleet quality gate — and nobody passed",
+  "tZh": "質素閘首輪：冇一隻全過",
+  "xEn": "All twelve games were graded against the S1–S9 quality gate borrowed from Supercell's discipline. None passed everything: Sun Chaser and STARBREAKER scored best, Night Hunt worst — its camp page buries the one button that matters. Every failure has a named fix; two games were fixed on the spot.",
+  "xZh": "十二隻遊戲全部行 Supercell 嗰套 S1–S9 質素閘。結果：冇一隻全過 — 逐日同破軍最好，夜獵最差（營地頁將最重要嗰粒掣埋咗）。每個死因都有名有修法，其中兩隻即場修好上線。",
+  "img": "https://sunchaser.dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://sunchaser.dawnstudio.app/",
+  "lEn": "Play Sun Chaser",
+  "lZh": "玩逐日"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "infra",
+  "tag": "Fleet 全艦",
+  "slug": "backfill-day",
+  "tEn": "Backfill day: no grandfathering",
+  "tZh": "補做日：舊產品冇祖父豁免",
+  "xEn": "Every existing product was re-checked, cell by cell, against every shared standard — about 120 registry cells re-marked with evidence. Orbfall got its missing analytics beacon, its full media card and its real logo wiring, live the same day. The remaining app-side gaps are now counted honestly instead of guessed.",
+  "xZh": "所有現有產品逐格對住每條共用標準重查 — 登記簿約 120 格重新標狀態，全部要有證據。連珠即日補返欠缺嘅數據 beacon、完整 media card 同真 logo 接線並上線。App 嗰邊剩低嘅缺口而家係數出嚟，唔係估出嚟。",
+  "img": "https://orbfall.dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://orbfall.dawnstudio.app/",
+  "lEn": "Open Orbfall",
+  "lZh": "開連珠"
+ },
+ {
+  "d": "2026-11-30",
+  "cat": "infra",
+  "tag": "Dawn Studio",
+  "slug": "four-doors",
+  "tEn": "One shelf, four doors",
+  "tZh": "網站改版：一架四道門",
+  "xEn": "dawnstudio.app is reorganised around what visitors actually look for: /games for the twelve games, /apps for pure software, /jadefall for the universe hub and /open for the Open Series — every page cross-linked, with a full sitemap in the footer.",
+  "xZh": "dawnstudio.app 按訪客真正想搵嘅嘢重組：/games 放十二隻遊戲、/apps 放純軟件、/jadefall 做宇宙 hub、/open 放 Open 系列 — 每頁互相連結，頁尾有完整站內地圖。",
+  "img": "https://nightwatcher.dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://dawnstudio.app/games",
+  "lEn": "See the games shelf",
+  "lZh": "睇遊戲架"
+ },
+ {
+  "d": "2026-11-29",
+  "cat": "games",
+  "tag": "Night Hunt 夜獵",
+  "slug": "nighthunt-born",
+  "tEn": "Night Hunt is born",
+  "tZh": "夜獵誕生",
+  "xEn": "A real-time arena in the JadeFall world, built from zero to a live, installable PWA in a single day: 55+ monsters from the shared monster-core library, nine professions, four languages, one screen — and a test harness that has to be green before any of it ships.",
+  "xZh": "玉降世界嘅即時競技場，一日之內由零起好、上線、仲可以安裝做 PWA：55+ 隻怪嚟自共用怪物核心庫、九個職業、四種語言、一個畫面 — 而所有嘢出貨之前，測試閘要全綠先得。",
+  "img": "https://nighthunt.dawnstudio.app/logo.png",
+  "fit": "contain",
+  "url": "https://nighthunt.dawnstudio.app/",
+  "lEn": "Open Night Hunt",
+  "lZh": "開夜獵"
+ },
+ {
+  "d": "2026-11-16",
+  "cat": "infra",
+  "tag": "Dawn Studio",
+  "slug": "changelog-examples",
+  "tEn": "Changelog and Examples pages",
+  "tZh": "Changelog 同 Examples 頁面",
+  "xEn": "This site gains the two pages it was missing: a public changelog, so what shipped is visible instead of buried, and an Examples page that shows each app doing a real job, step by step. The changelog is also available as Markdown and an RSS feed.",
+  "xZh": "本站補返欠缺嘅兩頁：公開 changelog，令出咗嘅嘢睇得見，唔使掘；Examples 頁逐步示範每隻 app 做一件真工作。Changelog 另有 Markdown 版同 RSS feed。",
+  "img": "https://dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://dawnstudio.app/examples",
+  "lEn": "See Examples",
+  "lZh": "睇 Examples"
+ },
+ {
+  "d": "2026-11-07",
+  "cat": "infra",
+  "tag": "Dawn Studio",
+  "slug": "subdomains",
+  "tEn": "Every www and stray subdomain now lands on the main site",
+  "tZh": "所有 www 同多餘子域名一律去主站",
+  "xEn": "App subdomains keep serving their app, while www.<app> and any other extra subdomain 301-redirect to the main Dawn Studio site, keeping the path and query intact.",
+  "xZh": "App 子域名照常出自己嘅 app；www.<app> 同其他多餘子域名一律 301 去主站，路徑同 query 原封保留。",
+  "img": "https://dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://dawnstudio.app/",
+  "lEn": "Visit Dawn Studio",
+  "lZh": "去主頁"
+ },
+ {
+  "d": "2026-11-05",
+  "cat": "apps",
+  "tag": "RealUFO",
+  "slug": "disclosure-hub",
+  "tEn": "Disclosure hub and a homepage that follows the latest release",
+  "tZh": "Disclosure 中心上線，主頁跟住最新解密走",
+  "xEn": "A new /disclosure hub gathers the key milestones of the official UFO release programme with an FAQ, and the homepage now surfaces the latest release dynamically as new files land in the archive.",
+  "xZh": "新嘅 /disclosure 中心集合官方 UFO 解密計劃嘅關鍵里程碑同 FAQ；主頁會隨住新檔案入庫，自動將最新一批解密推上首頁。",
+  "img": "https://realufo.org/og.png",
+  "fit": "cover",
+  "url": "https://realufo.org",
+  "lEn": "Open RealUFO",
+  "lZh": "開 RealUFO"
+ },
+ {
+  "d": "2026-11-03",
+  "cat": "apps",
+  "tag": "OpenMusic",
+  "slug": "queue-search",
+  "tEn": "Smarter queue, bilingual search, original artists first",
+  "tZh": "更醒目嘅隊列、雙語搜尋、原唱優先",
+  "xEn": "Tapping a song now keeps your queue by default (or rebuilds the Up Next tail, your choice in Settings). Bilingual titles are searched by their Chinese part, so songs resolve far more often, and automatic playback always prefers the original song by the original artist — never a cover in disguise.",
+  "xZh": "撳一首歌而家預設保留你嘅隊列（或者喺設定揀重建 Up Next 尾段）。雙語歌名按中文部分搜尋，搵中率大升；自動播放永遠優先原唱原作 — 唔會俾翻唱扮原唱呃到。",
+  "img": "https://openmusic.dawnstudio.app/og.jpg",
+  "fit": "cover",
+  "url": "https://openmusic.dawnstudio.app",
+  "lEn": "Open OpenMusic",
+  "lZh": "開 OpenMusic"
+ },
+ {
+  "d": "2026-10-29",
+  "cat": "infra",
+  "tag": "Dawn Studio",
+  "slug": "privacy-404",
+  "tEn": "Privacy page and a real 404",
+  "tZh": "私隱頁同真 404",
+  "xEn": "dawnstudio.app now has a plain-language privacy page — no accounts, no cookies, cookieless analytics only — and unknown addresses return a proper 404 instead of the homepage.",
+  "xZh": "dawnstudio.app 有咗人話版私隱頁 — 冇帳戶、冇 cookie、只用無 cookie 嘅分析；唔存在嘅地址會正正經經回 404，唔再扮主頁。",
+  "img": "https://dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://dawnstudio.app/privacy.html",
+  "lEn": "Read the privacy page",
+  "lZh": "睇私隱頁"
+ },
+ {
+  "d": "2026-10-25",
+  "cat": "apps",
+  "tag": "RealUFO",
+  "slug": "auto-publish",
+  "tEn": "New official releases publish themselves",
+  "tZh": "新解密檔案自動出版",
+  "xEn": "When a new batch of declassified files appears on the official source, it is archived and published on RealUFO automatically, and every figure on the site is computed live from the archive database.",
+  "xZh": "官方來源一有新一批解密檔案，RealUFO 就自動入庫兼出版；站上面每個數字都係由檔案庫即時計出嚟。",
+  "img": "https://dawnstudio.app/appshots/realufo.webp",
+  "fit": "cover",
+  "url": "https://realufo.org",
+  "lEn": "Open RealUFO",
+  "lZh": "開 RealUFO"
+ },
+ {
+  "d": "2026-10-24",
+  "cat": "apps",
+  "tag": "OpenMusic",
+  "slug": "supporters-wall",
+  "tEn": "Public Supporters wall",
+  "tZh": "公開 Supporters 牆",
+  "xEn": "Supporters who tip OpenMusic can now appear on a public Supporters wall — or stay hidden; the choice is theirs at verify time. Per-song downloads stay free for everyone.",
+  "xZh": "打賞 OpenMusic 嘅支持者而家可以上公開 Supporters 牆 — 或者隱藏，驗證嗰陣自己揀。每首歌逐首下載繼續人人免費。",
+  "img": "https://dawnstudio.app/appshots/openmusic.webp",
+  "fit": "cover",
+  "url": "https://openmusic.dawnstudio.app/supporters",
+  "lEn": "See the Supporters wall",
+  "lZh": "睇 Supporters 牆"
+ },
+ {
+  "d": "2026-10-23",
+  "cat": "apps",
+  "tag": "Numerology",
+  "slug": "academy-faq",
+  "tEn": "Academy lessons and FAQ, in three scripts",
+  "tZh": "學院課程同 FAQ，三種文字齊",
+  "xEn": "The numerology site now carries its academy lessons and a plain-language FAQ in Traditional Chinese, Simplified Chinese and English, with tap-to-read classical references behind the key terms.",
+  "xZh": "命理站而家有齊學院課程同人話 FAQ：繁體、簡體、英文三種文字，關鍵術語後面仲有得撳開嚟睇嘅古典出處。",
+  "img": "https://numerology.dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://numerology.dawnstudio.app",
+  "lEn": "Open Numerology",
+  "lZh": "開 Numerology"
+ },
+ {
+  "d": "2026-10-23",
+  "cat": "apps",
+  "tag": "ZhConvert",
+  "slug": "zhconvert-npm",
+  "tEn": "ZhConvert joins the shelf; libraries go public on npm",
+  "tZh": "ZhConvert 上架；函式庫上 npm 公開",
+  "xEn": "ZhConvert — Simplified ↔ Traditional conversion for text, Markdown, subtitles and JSON — joins the app shelf, and the small libraries extracted from our apps (@dawn-studio/auth, zh-convert, pronounce, ai-cache, drag-scroll, theme) are published on npm for anyone to use.",
+  "xZh": "ZhConvert（簡繁轉換：文字、Markdown、字幕、JSON）正式上架；由各 app 抽出嚟嘅細函式庫（@dawn-studio/auth、zh-convert、pronounce、ai-cache、drag-scroll、theme）亦上咗 npm，任何人可用。",
+  "img": "https://dawnstudio.app/appshots/zhconvert.webp",
+  "fit": "cover",
+  "url": "https://zhconvert.dawnstudio.app",
+  "lEn": "Open ZhConvert",
+  "lZh": "開 ZhConvert"
+ },
+ {
+  "d": "2026-10-20",
+  "cat": "apps",
+  "tag": "ClipBin",
+  "slug": "clipbin-mail",
+  "tEn": "ClipBin sends its own mail now",
+  "tZh": "ClipBin 用自己域名寄信",
+  "xEn": "ClipBin's sign-in mail now comes from ClipBin's own domain, the same rule every Dawn Studio app follows: each app speaks with its own voice.",
+  "xZh": "ClipBin 嘅登入郵件而家由 ClipBin 自己嘅域名寄出 — 呢個係每隻 Dawn Studio app 都跟嘅規矩：每隻 app 用自己把聲講嘢。",
+  "img": "https://clipbin.dawnstudio.app/og.png",
+  "fit": "cover",
+  "url": "https://clipbin.dawnstudio.app",
+  "lEn": "Open ClipBin",
+  "lZh": "開 ClipBin"
+ }
+];
+
+    var COPY = {
+      en: {
+        docTitle: "Progress Journal · Dawn Studio",
+        pageTitle: "Progress Journal",
+        lede: "What shipped, when it shipped — as cards, not commit hashes. Every entry carries a real picture of the thing itself and a door straight to it. Newest first.",
+        fAll: "All", fGames: "Games", fApps: "Apps", fInfra: "Infrastructure",
+        empty: "Nothing in this section yet.",
+        mdLine: "Also available as <a href=\"/changelog.md\">Markdown</a> and an <a href=\"/changelog/feed.xml\">RSS feed</a>.",
+        xTitle: "Keep exploring",
+        xSub: "The journal is the record. The things themselves are one click away.",
+        xGames: "The twelve games →", xApps: "Apps & software →", xJadefall: "The JadeFall universe →", xTreasures: "The Treasures →",
+        cats: { games: "Games", apps: "Apps", infra: "Infrastructure" },
+        counts: function (n, shown, isFiltered) {
+          return "<span><b>" + n + "</b> entries</span><span><span class='dot'>●</span> newest first</span>" + (isFiltered ? "<span><b>" + shown + "</b> shown</span>" : "");
+        },
+        fmtDate: function (iso) {
+          var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+          var p = iso.split("-");
+          return M[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10) + ", " + p[0];
+        }
+      },
+      zh: {
+        docTitle: "進步誌 · Dawn Studio",
+        pageTitle: "進步誌",
+        lede: "出咗咩、幾時出 — 唔係 commit 流水帳，係一張張卡：每條都有產品自己嘅真圖，同一直達產品嘅門口。最新喺最前。",
+        fAll: "全部", fGames: "遊戲", fApps: "軟件", fInfra: "基建",
+        empty: "呢一類暫時未有條目。",
+        mdLine: "另有 <a href=\"/changelog.md\">Markdown 版</a>同 <a href=\"/changelog/feed.xml\">RSS feed</a>。",
+        xTitle: "繼續探索",
+        xSub: "進步誌係紀錄；啲嘢本身，一撳就到。",
+        xGames: "十二隻遊戲 →", xApps: "App ／ 軟件 →", xJadefall: "玉降宇宙 →", xTreasures: "法寶總冊 →",
+        cats: { games: "遊戲", apps: "軟件", infra: "基建" },
+        counts: function (n, shown, isFiltered) {
+          return "<span>共 <b>" + n + "</b> 條</span><span><span class='dot'>●</span> 最新喺前</span>" + (isFiltered ? "<span>顯示 <b>" + shown + "</b> 條</span>" : "");
+        },
+        fmtDate: function (iso) {
+          var p = iso.split("-");
+          return p[0] + " 年 " + parseInt(p[1], 10) + " 月 " + parseInt(p[2], 10) + " 日";
+        }
+      }
+    };
+
+    var lang = "en";
+    var filter = "all";
+
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function cardHTML(it) {
+      var S = COPY[lang];
+      var title = lang === "zh" ? it.tZh : it.tEn;
+      var desc = lang === "zh" ? it.xZh : it.xEn;
+      var link = lang === "zh" ? it.lZh : it.lEn;
+      var ext = /^https:\/\/dawnstudio\.app/.test(it.url) ? "" : " target='_blank' rel='noopener'";
+      return "<article class='card' data-cat='" + it.cat + "'>" +
+        "<div class='media " + it.fit + "'><img src='" + esc(it.img) + "' alt='" + esc(title) + "' loading='lazy' /></div>" +
+        "<div class='card-body'>" +
+          "<div class='meta'><time datetime='" + it.d + "'>" + S.fmtDate(it.d) + "</time>" +
+          "<span class='pill cat-" + it.cat + "'>" + S.cats[it.cat] + "</span>" +
+          "<span class='pill tag'>" + esc(it.tag) + "</span></div>" +
+          "<h3>" + esc(title) + "</h3>" +
+          "<p class='desc'>" + esc(desc) + "</p>" +
+          "<div class='card-foot'><a class='go' href='" + esc(it.url) + "'" + ext + " data-cta='journal-" + it.slug + "'><span>" + esc(link) + "</span><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg></a></div>" +
+        "</div></article>";
+    }
+
+    function render() {
+      document.getElementById("grid").innerHTML = ENTRIES.map(cardHTML).join("");
+      applyFilter();
+    }
+
+    function applyFilter() {
+      var visible = 0;
+      Array.prototype.forEach.call(document.getElementById("grid").children, function (card) {
+        var ok = filter === "all" || card.getAttribute("data-cat") === filter;
+        card.classList.toggle("hidden", !ok);
+        if (ok) visible++;
+      });
+      document.getElementById("empty").textContent = COPY[lang].empty;
+      document.getElementById("empty").classList.toggle("show", visible === 0);
+      document.getElementById("counts").innerHTML = COPY[lang].counts(ENTRIES.length, visible, filter !== "all");
+    }
+
+    function setFilter(next, pushUrl) {
+      filter = next;
+      Array.prototype.forEach.call(document.querySelectorAll(".chip-btn"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-filter") === filter ? "true" : "false");
+      });
+      if (pushUrl) {
+        try {
+          var u = new URL(location.href);
+          if (filter === "all") { u.searchParams.delete("cat"); } else { u.searchParams.set("cat", filter); }
+          history.replaceState(null, "", u.toString());
+        } catch (e) {}
+      }
+      applyFilter();
+    }
+
+    function setLanguage(next) {
+      lang = next;
+      var strings = COPY[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.title = strings.docTitle;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (strings[key]) el.textContent = strings[key];
+      });
+      document.getElementById("mdline").innerHTML = strings.mdLine;
+      document.querySelectorAll("[data-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-lang") === lang ? "true" : "false");
+      });
+      render();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll(".chip-btn"), function (btn) {
+      btn.addEventListener("click", function () { setFilter(btn.getAttribute("data-filter"), true); });
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var next = button.getAttribute("data-lang");
+        try { localStorage.setItem("dawn-lang", next); } catch (e) {}
+        setLanguage(next);
+      });
+    });
+
+    var startFilter = "all";
+    try {
+      var catParam = new URLSearchParams(location.search).get("cat");
+      if (catParam === "games" || catParam === "apps" || catParam === "infra") startFilter = catParam;
+    } catch (e) {}
+    if (startFilter !== "all") setFilter(startFilter, false);
+
+    var savedLang = null;
+    try { savedLang = localStorage.getItem("dawn-lang"); } catch (e) {}
+    var startLang = savedLang || (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+    if (startLang === "zh") { setLanguage("zh"); } else { setLanguage("en"); }
+  </script>
+
 <!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->
 <script>
 /* Dawn Game Analytics — shared fleet module (SINGLE SOURCE, do not fork per game).

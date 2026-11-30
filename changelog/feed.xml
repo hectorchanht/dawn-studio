@@ -6,6 +6,90 @@
     <description>What shipped at Dawn Studio: new apps, features and fixes.</description>
     <language>en</language>
     <item>
+      <title>Dawn: This changelog is now a progress journal</title>
+      <link>https://dawnstudio.app/</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-progress-journal</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>Every shipped thing now gets a card: a plain-language title, a real picture of the product itself, and a door straight to it. From today, shipping and journaling are one action — if it is not in the journal, it did not ship.</description>
+    </item>
+    <item>
+      <title>JadeFall: Ten JadeFall games go live in one day</title>
+      <link>https://dawnstudio.app/games</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-ten-games-live</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>STARBREAKER, Night Watcher, Pactbound, Beastbrawl, Sun Chaser, Fire and Hope, Emberhaven, Gods' Gambit, Night Detective and Goldenseam — ten games, each on its own site, in four languages, playable the moment the page opens. With Night Hunt and Orbfall, the JadeFall world now has twelve doors.</description>
+    </item>
+    <item>
+      <title>Night: Night Hunt: five content waves in a day</title>
+      <link>https://nighthunt.dawnstudio.app/play/</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-nighthunt-waves</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>The arena now grows on an hourly content train. In one day it gained the Fullness wave, a camera rework, the Takamagahara Rift (Myth Wave A), beast-tide layers and time-condensing — and Wave 4, Soul Resonance, with tiered parries and a resonance gauge shared with your beast. Every wave passes a seeded test gate before it lands.</description>
+    </item>
+    <item>
+      <title>Fleet: Every game gets its final logo</title>
+      <link>https://goldenseam.dawnstudio.app/</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-fleet-logos</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>Eleven marks, locked: one glyph each, jade, bronze and stone on black, still readable at 16 pixels. Goldenseam's shield was redrawn in a cartoon hand with a big faceted jade core at its heart. Every game site now carries the full set — master, favicons, PWA icons and the OG lockup.</description>
+    </item>
+    <item>
+      <title>Dawn: The Treasures, published</title>
+      <link>https://dawnstudio.app/treasures</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-treasures-published</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>How can one person ship this much, at this quality? The methods are now written down in public: the flywheels that turn research into product, the probe that turns every bug into a permanent test, the gates nothing ships without passing. None of it lives only in a chat room any more.</description>
+    </item>
+    <item>
+      <title>Fleet: Push a commit — the site is live</title>
+      <link>https://github.com/hectorchanht/dawn-studio</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-auto-deploy</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>48 of Dawn's 76 sites are now git-connected: code pushed is code deployed, automatically, with the live bytes verified identical before and after each conversion. The hand-upload ritual is retired — what you see in the repo is what the world sees.</description>
+    </item>
+    <item>
+      <title>Fleet: Player data, done honestly</title>
+      <link>https://pactbound.dawnstudio.app/</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-analytics-pilots</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>One shared event standard and one analytics pipeline for every game and app: anonymous IDs only, no personal data, no session recording, and an opt-out switch in every settings page. Night Hunt and Pactbound are live as the first pilots, with the receiving endpoints verified.</description>
+    </item>
+    <item>
+      <title>Pactbound: The $0.99 starter pack becomes fleet law</title>
+      <link>https://pactbound.dawnstudio.app/</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-starter-pack</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>Every Dawn game now gets a one-time starter pack: contents printed in full, worth five to ten times its price by the game's own printed prices, zero randomness, no power for sale. Pactbound's is live today — 300 pact-coins, 100 jade shards and one named spirit beast.</description>
+    </item>
+    <item>
+      <title>Quality: First fleet quality gate — and nobody passed</title>
+      <link>https://sunchaser.dawnstudio.app/</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-quality-gate-1</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>All twelve games were graded against the S1–S9 quality gate borrowed from Supercell's discipline. None passed everything: Sun Chaser and STARBREAKER scored best, Night Hunt worst — its camp page buries the one button that matters. Every failure has a named fix; two games were fixed on the spot.</description>
+    </item>
+    <item>
+      <title>Fleet: Backfill day: no grandfathering</title>
+      <link>https://orbfall.dawnstudio.app/</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-backfill-day</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>Every existing product was re-checked, cell by cell, against every shared standard — about 120 registry cells re-marked with evidence. Orbfall got its missing analytics beacon, its full media card and its real logo wiring, live the same day. The remaining app-side gaps are now counted honestly instead of guessed.</description>
+    </item>
+    <item>
+      <title>Dawn: One shelf, four doors</title>
+      <link>https://dawnstudio.app/games</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-30-four-doors</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 -0000</pubDate>
+      <description>dawnstudio.app is reorganised around what visitors actually look for: /games for the twelve games, /apps for pure software, /jadefall for the universe hub and /open for the Open Series — every page cross-linked, with a full sitemap in the footer.</description>
+    </item>
+    <item>
+      <title>Night: Night Hunt is born</title>
+      <link>https://nighthunt.dawnstudio.app/</link>
+      <guid isPermaLink="false">dawn-changelog-2026-11-29-nighthunt-born</guid>
+      <pubDate>Sun, 29 Nov 2026 16:00:00 -0000</pubDate>
+      <description>A real-time arena in the JadeFall world, built from zero to a live, installable PWA in a single day: 55+ monsters from the shared monster-core library, nine professions, four languages, one screen — and a test harness that has to be green before any of it ships.</description>
+    </item>
+    <item>
       <title>Dawn Studio: Changelog and Examples pages</title>
       <link>https://dawnstudio.app/changelog</link>
       <guid isPermaLink="false">dawn-changelog-2026-11-16-dawnstudio</guid>
