@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Treasures · Dawn Studio</title>
+  <meta name="description" content="The treasures of Dawn Studio — the flywheels, probes, gates and shared libraries that let one human + AI ship a company's worth of software, at quality. Named, public, in daily use." />
+  <link rel="canonical" href="https://dawnstudio.app/treasures" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dawn Studio" />
+  <meta property="og:title" content="Treasures · Dawn Studio" />
+  <meta property="og:description" content="The treasures of Dawn Studio — the flywheels, probes, gates and shared libraries that let one human + AI ship a company's worth of software, at quality. Named, public, in daily use." />
+  <meta property="og:url" content="https://dawnstudio.app/treasures" />
+  <meta property="og:image" content="https://dawnstudio.app/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Treasures · Dawn Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Treasures · Dawn Studio" />
+  <meta name="twitter:description" content="The treasures of Dawn Studio — the flywheels, probes, gates and shared libraries that let one human + AI ship a company's worth of software, at quality. Named, public, in daily use." />
+  <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="alternate" type="application/rss+xml" title="Dawn Studio Changelog" href="/changelog/feed.xml" />
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --amber: #f3a23b; --green: #35a66f; --teal: #2e9c95; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --green: #52c28c; --teal: #55bdb5; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
+    main { width: min(100% - 32px, 1180px); margin-inline: auto; padding-block: 48px 80px; }
+    a { color: var(--ink); transition: color .3s var(--ease); }
+    a:hover { color: var(--theme); }
+    :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
+    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    .topnav a:hover { color: var(--theme); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    footer p { margin: 0; color: var(--muted); }
+    footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    footer a:hover { color: var(--theme); }
+
+    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
+    h1 .accent { color: var(--theme); }
+    .lede { color: var(--muted); font-size: 1.075rem; margin: 0; max-width: 680px; text-wrap: pretty; }
+    .counts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font: 500 .78rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    html[lang^="zh"] .counts { text-transform: none; letter-spacing: .04em; }
+    .counts b { color: var(--ink); font-weight: 700; }
+    .counts .dot { color: var(--green); }
+
+    .toolbar { display: flex; justify-content: flex-end; padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
+    .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .lang-switch button { appearance: none; cursor: pointer; border: none; background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 0 14px; min-height: 44px; }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+    section { margin-top: 40px; }
+    .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+    .sec-head .sec-sub { color: var(--muted); font-size: .9rem; }
+    .sec-head .sec-count { color: var(--muted); font-size: .85rem; margin-left: auto; font-variant-numeric: tabular-nums; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 14px; }
+
+    /* card: fixed geometry — content never stretches the card (NO STRETCH) */
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; height: 302px; display: flex; flex-direction: column; overflow: hidden; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .glyph { width: 46px; height: 46px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 21px; background: var(--bg); color: var(--theme); border: 1px solid var(--line); }
+    .card h3 { font-weight: 800; font-size: 18.5px; line-height: 1.35; letter-spacing: -.01em; margin: 13px 0 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card h3 .sub { font-size: 14.5px; font-weight: 600; color: var(--muted); }
+    .desc { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-foot { margin-top: auto; padding-top: 12px; }
+    .ev { font: 500 12px/1.5 "IBM Plex Mono", monospace; color: var(--teal); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    html[lang^="zh"] .ev { font-family: "Noto Sans TC", sans-serif; font-weight: 600; }
+
+    .xband { margin-top: 48px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--surface); }
+    .xband h2 { font-size: 1.05rem; margin: 0 0 8px; letter-spacing: -.01em; }
+    .xband p { color: var(--muted); font-size: .92rem; margin: 0 0 12px; }
+    .xband .xrow { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    .xband a { font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; display: inline-flex; min-height: 32px; align-items: center; }
+    .colophon { margin-top: 56px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .card { height: 292px; padding: 14px; }
+      .card h3 { font-size: 16px; }
+      .card h3 .sub { font-size: 12.5px; }
+      .desc { -webkit-line-clamp: 6; font-size: 13px; }
+      .glyph { width: 40px; height: 40px; font-size: 18px; }
+      main { padding-block: 32px 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <a class="back" href="/">← Dawn Studio</a>
+      <nav class="topnav" aria-label="Dawn Studio">
+        <a href="/games">Games</a>
+        <a href="/apps">Apps</a>
+        <a href="/jadefall">JadeFall</a>
+        <a href="/open">Open Series</a>
+        <a href="/treasures">Treasures</a>
+        <a href="/examples">Examples</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </div>
+
+    <h1>Dawn Studio <span class="accent" data-i18n="pageTitle">Treasures</span></h1>
+    <p class="lede" data-i18n="lede">Dawn Studio is one human and an AI. This page is how that is possible: the machinery we call our treasures （法寶） — flywheels that compound what we learn, probes and gates that guard quality, and shared libraries that mean nothing is ever built twice. Every treasure is named, public, and in daily use.</p>
+    <div class="counts" id="counts"></div>
+
+    <div class="toolbar">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+      </div>
+    </div>
+
+    <div id="sections"></div>
+
+    <div class="xband">
+      <h2 data-i18n="xTitle">See what the treasures build</h2>
+      <p data-i18n="xSub">The machinery is only interesting because of what comes out of it — twelve games in one world, and a shelf of software, all live.</p>
+      <div class="xrow">
+        <a href="/games" data-i18n="xGames">The games →</a>
+        <a href="/apps" data-i18n="xApps">Apps &amp; software →</a>
+        <a href="/jadefall" data-i18n="xJadefall">The JadeFall universe →</a>
+        <a href="/open" data-i18n="xOpen">The Open Series →</a>
+      </div>
+    </div>
+
+    <p class="colophon" data-i18n="colophon">Dawn Studio — one human + AI, building every piece in the open.</p>
+
+    <footer>
+      <p>© 2026 Dawn Studio</p>
+      <a href="/">Home</a>
+      <a href="/games">Games</a>
+      <a href="/apps">Apps</a>
+      <a href="/jadefall">JadeFall</a>
+      <a href="/open">Open Series</a>
+      <a href="/treasures">Treasures</a>
+      <a href="/examples">Examples</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/blog">Blog</a>
+      <a href="/canon">Canon</a>
+      <a href="/privacy.html">Privacy</a>
+    </footer>
+  </main>
+
+  <script>
+    var GROUPS = [
+      { id: "flywheels", en: "The Flywheels", zh: "飛輪系", subEn: "Systems that compound — assets that birth assets", subZh: "令資產自己生資產" },
+      { id: "quality", en: "The Quality Machinery", zh: "品質系", subEn: "Quality guarded by machines, not by eyeballs", subZh: "質素唔靠人眼守" },
+      { id: "production", en: "Build Once, Use Everywhere", zh: "生產系", subEn: "Nothing is ever built twice", subZh: "每件嘢只起一次" },
+      { id: "giants", en: "On Giants' Shoulders", zh: "借力與心法", subEn: "Learn from the best — ship our own version", subZh: "企喺巨人肩上，企出自己個樣" }
+    ];
+
+    var ITEMS = [
+      { g:"flywheels", glyph:"輪", en:"The Reharvest Flywheel", zh:"收穫飛輪",
+        descEn:"Every week, new research and rulings are harvested into one arsenal — each entry tagged with where it applies and what triggers it. Nothing learned is ever left behind in a chat window.",
+        descZh:"每週將新研究、新裁決收割入同一本武器庫，逐條標明適用範圍同觸發條件。學過嘅嘢，永遠唔會遺留喺某個聊天室。",
+        evEn:"In production — one census day added ~180 entries", evZh:"行緊 — 一次普查日入庫約 180 條" },
+      { g:"flywheels", glyph:"撞", en:"The Collision Engine", zh:"Canon 碰撞引擎",
+        descEn:"Settled ideas are deliberately collided with new ones on a schedule. Rules that seem to contradict get separated by scope; systems that touch spark third ideas. Only sparks that pass a quality gate become new assets.",
+        descZh:"定時將既有資產同新裁決交叉碰撞：表面打架嘅規則分清邊個管邊種情況，黐埋嘅系統撞出第三樣嘢。過到品質閘嘅火花，先變成新資產。",
+        evEn:"Round one: 5 collisions, 3 sparks shipped", evZh:"第一輪：撞 5 對，3 個火花落地" },
+      { g:"flywheels", glyph:"擴", en:"Fleet Auto-Expansion", zh:"全艦自動擴展法",
+        descEn:"Anything proven useful in one product spreads to every product it fits — by default, automatically. Older products get one backfill pass (no grandfathering), new ones inherit from birth, and a public registry tracks honest coverage, cell by cell.",
+        descZh:"一處證明有用嘅嘢，預設自動擴展去全部適用產品。舊產品補做一次（冇祖父豁免），新產品出世即繼承，登記簿逐格誠實記錄覆蓋狀態。",
+        evEn:"33 products × 12 shared assets, tracked", evZh:"33 個產品 × 12 項資產，逐格追蹤" },
+      { g:"flywheels", glyph:"庫", en:"The Arsenal", zh:"武器庫",
+        descEn:"One register for every lesson ever bought: what it is, where it came from, where it applies, whether it is live. A study that never enters the arsenal counts as never learned.",
+        descZh:"所有學費嘅單一登記處：係咩、邊度嚟、用喺邊、行咗未。冇入庫嘅研究，等於冇學過。",
+        evEn:"500+ entries, fed by 700+ research documents", evZh:"500+ 條目，源頭係 700+ 份研究" },
+      { g:"flywheels", glyph:"車", en:"The Content Flywheels", zh:"內容飛輪",
+        descEn:"Games grow on a schedule, not on memory: a new content wave every hour for our arena game — deployed only when it passes the test gate — and an eight-week season train for our card game, with special content that is never discontinued.",
+        descZh:"內容跟節奏生長，唔靠記性：競技場遊戲每小時一波新內容（過測試閘先上線），卡牌遊戲行 8 週一季嘅內容列車，特殊內容永不絕版。",
+        evEn:"Hourly waves live; season one roster published", evZh:"鐘頭波行緊；第一季清單已出" },
+
+      { g:"quality", glyph:"探", en:"The Bug Probe", zh:"除蟲探針",
+        descEn:"Every game is driven through its real state transitions — opening, core loop, win, loss, save-and-reload, language switch — and must produce evidence, cell by cell. Every bug a player ever catches becomes a permanent probe case.",
+        descZh:"逐隻遊戲實驅晒成套狀態轉換 — 開局、核心循環、勝負、存檔重載、切語言 — 逐格攞證據。玩家捉到嘅每隻 bug，都變成探針嘅永久案例。",
+        evEn:"Full passes green; a dozen+ real bugs caught & fixed", evZh:"多隻全程過關；捉到並修好十幾隻真 bug" },
+      { g:"quality", glyph:"閘", en:"The Ratchet Gate", zh:"Ratchet 測試閘",
+        descEn:"Each game keeps a permanent regression suite that may only grow, never shrink. No change ships unless the whole suite is green — and a gate that cannot be reached is reported UNVERIFIED in red, never quietly passed.",
+        descZh:"每隻遊戲有永久迴歸測試套件，只准加唔准減；任何改動出貨前全套要綠。到唔到嘅閘，老實紅字列 UNVERIFIED，永不靜靜 pass。",
+        evEn:"Has blocked finished builds that missed the bar", evZh:"試過擋住達唔到標嘅完成 build" },
+      { g:"quality", glyph:"質", en:"The Quality Gate S1–S9", zh:"Supercell 質素閘",
+        descEn:"Nine checks before anything may be called a flagship: silhouettes readable at 48px, understood in 3 seconds, one primary action, a strict colour grammar, a timed first-run, the ten-year-old test, and a community-sentiment pre-check.",
+        descZh:"叫得做代表作之前要過九關：48px 剪影認得出、3 秒理解、一主動作、色彩文法、FTUE 計時、十歲測試、民情預檢……",
+        evEn:"Checklist law; first full fleet pass scheduled", evZh:"檢查表已立法；首次全艦全行已排期" },
+      { g:"quality", glyph:"鏡", en:"Dual-Lens Balance", zh:"平衡雙鏡法",
+        descEn:"Every balance call is examined through two lenses — the designer's intent and the players' lived data — and disagreements are typed before they are judged. Averages alone never swing the hammer.",
+        descZh:"每個平衡決定過兩面鏡 — 設計意圖同玩家實感數據；分歧先分型，後對證。齋睇平均數，永不落鎚。",
+        evEn:"Applied same-day to three live balance fixes", evZh:"立法同日已用喺三項平衡修復" },
+      { g:"quality", glyph:"印", en:"Printed = Computed", zh:"印明 = 計算",
+        descEn:"Every number a game prints — odds, drop rates, prices, values — is generated from the engine's own constants. If the printed number and the computed number ever disagree, that is a bug, full stop.",
+        descZh:"遊戲印出嘅每個數字 — 機率、掉率、價格 — 都由引擎常數計出嚟印。印嘅同計嘅唔一致，就係 bug，冇第二個講法。",
+        evEn:"Verified by a 40,000-pack simulation", evZh:"40,000 包實測對版驗證" },
+      { g:"quality", glyph:"驗", en:"Rendered, Not 200", zh:"200 ≠ Live 驗證紀律",
+        descEn:"A deploy is not done when the server says 200. It is done when the rendered page is measured filled, and the live bytes match the source byte for byte — after the cache purge, on the real domain.",
+        descZh:"部署完成唔係 server 俾 200，係渲染出嚟嘅頁面實測有內容、live bytes 同源碼逐字相同 — purge 之後、喺真域名上面驗。",
+        evEn:"Born the day 10 blank pages passed a 200 check", evZh:"源自 10 頁空白頁呃過 200 嗰日" },
+      { g:"quality", glyph:"癒", en:"Self-Heal", zh:"自癒目錄",
+        descEn:"Systems heal first and shout second: dead links evict themselves, downloads reconcile and re-fetch, quality steps down before it breaks — and anything that cannot heal alerts loudly instead of failing in silence.",
+        descZh:"系統壞咗先自己醫：死連結自我淘汰、下載對賬重抓、質素自動降級；醫唔到嘅大聲警報，永不靜靜失敗。",
+        evEn:"12 patterns, battle-tested in our music app", evZh:"12 式，喺音樂 app 實戰驗證" },
+
+      { g:"production", glyph:"核", en:"The Shared Core", zh:"共用 Lib ＋ 怪物核心",
+        descEn:"One library shelf for everything: our own packages for auth, conversion, pronunciation and more; one shared monster core every game imports and none may fork — audited continuously for zero divergence.",
+        descZh:"全艦一座圖書館：自家套件處理登入、轉換、發音等共通工；怪物核心全遊戲共用 import、永不 fork，恆常審計零分叉。",
+        evEn:"Fix once — the whole fleet inherits", evZh:"修一次 — 全艦受惠" },
+      { g:"production", glyph:"發", en:"Push = Live", zh:"自動部署",
+        descEn:"Every site deploys itself from a git commit. A setup where pushing code does not update the live site is classified as a defect and converted — shipping has near-zero friction.",
+        descZh:"每個站都由 git commit 自動部署。push 咗唔等於上線嘅設定，一律定性為缺陷並轉走 — 出貨摩擦趨近零。",
+        evEn:"48 of 76 projects converted & verified live", evZh:"76 個項目已轉 48 個，逐一驗證" },
+      { g:"production", glyph:"源", en:"Single Source of Truth", zh:"單一來源",
+        descEn:"Every shared document and rule exists exactly once, in one canonical home. Everything else points at it — never copies it. A nightly sweep hunts for forks and stale copies.",
+        descZh:"每份共通文件同規則只有一個正本，其他地方只准引用、唔准複製。每晚有掃描專捉分叉同過期副本。",
+        evEn:"One canon, zero forked copies tolerated", evZh:"一個正本，零分叉容忍" },
+      { g:"production", glyph:"備", en:"Three-Home Backup", zh:"MD 三地備份",
+        descEn:"The knowledge base itself — research, canon, registers, memory — syncs automatically every day to three separate homes, checksummed file by file. The asset that makes everything faster can never be lost with one machine.",
+        descZh:"知識庫本身 — 研究、canon、登記簿、記憶 — 每日自動同步去三個唔同嘅家，逐檔對賬。令一切加速嗰件資產，唔會跟一部機一齊唔見。",
+        evEn:"Daily sync; latest round 8/8 files, three homes", evZh:"每日同步；最近一輪 8/8 檔三地全成" },
+      { g:"production", glyph:"陣", en:"The Agent Formation", zh:"分身劍陣",
+        descEn:"Work is split into self-contained missions and run in parallel by a formation of AI agents — one coordinator, many hands — on machines that never sleep. One person's day becomes a team's day.",
+        descZh:"工作拆成自足任務，俾一隊 AI 分身平行執行 — 一個協調、多隻手、機器唔瞓覺。一個人嘅一日，變成一隊人嘅一日。",
+        evEn:"A dozen work lines ran in parallel today", evZh:"今日十幾條線平行完成" },
+      { g:"production", glyph:"決", en:"Decide-by-Three", zh:"三選一自決",
+        descEn:"For design and naming, we generate three candidates, pick the best one ourselves, and ship it — refinement comes after, in the open. Decisions stop being the bottleneck; taste is kept by the discipline of three.",
+        descZh:"設計同命名類決定：出三個候選、自己揀最好、出貨，之後先喺公開過程入面優化。決定唔再塞住流水線，品味靠三揀一紀律保住。",
+        evEn:"11 game logos decided & shipped in a day", evZh:"11 隻遊戲 logo 一日定款上線" },
+      { g:"production", glyph:"令", en:"Self-Automatic", zh:"指令自動完成",
+        descEn:"A one-line instruction is treated as an instance of a class: the system generalises it, saves it, spreads it everywhere it applies, and executes — reporting back, never asking twice. The human's time is spent on direction and taste only.",
+        descZh:"一句指令當一個 instance 處理：系統自己認出成個 class、一般化、保存、擴展、執行，只報告，唔問第二次。人嘅時間，只花喺方向同品味。",
+        evEn:"One sentence today became a fleet-wide system", evZh:"今日一句說話變咗全艦系統" },
+
+      { g:"giants", glyph:"巨", en:"Standing on Giants", zh:"巨人化",
+        descEn:"We deep-study the best in the world — Supercell, Hearthstone, Path of Exile, Balatro — take their lessons apart with evidence grades, and rebuild them as our own version. Every study also names what we refuse to copy, and why.",
+        descZh:"系統性深研世界最強 — Supercell、爐石、PoE、Balatro — 逐招拆解、標證據級、平衡成自己嘅版本先用；每份研究同時寫明唔學咩、同點解。",
+        evEn:"~30 deep studies, each ending in shipped changes", evZh:"約 30 份深研，每份都落到出貨改動" },
+      { g:"giants", glyph:"名", en:"Names Are Translations", zh:"命名翻譯法",
+        descEn:"A product's name is never a transliteration. Chinese, English and Japanese each get a name with local flavour that fits sound, meaning and logic — because the name, the logo and three screenshots are the first impression, and the first impression is free advertising.",
+        descZh:"產品名永不用拼音當翻譯 — 中英日各有本地感覺嘅名，合音、合義、合邏輯。名 + logo + 幾張畫面就係第一印象，第一印象係免費廣告。",
+        evEn:"Ten game names re-cast in a day; pinyin retired", evZh:"十隻遊戲名一日全改；拼音全數退場" },
+      { g:"giants", glyph:"教", en:"Teach Before Test", zh:"先教後考",
+        descEn:"Every mechanic is taught inside the screen the first time it appears, before it can cost the player anything. Needing a guide is a design defect. The bar: a ten-year-old learns the core loop from one round.",
+        descZh:"每個機制第一次出現，就喺畫面入面教識，先准考。要睇攻略先識玩，係設計缺陷。標準：十歲細路玩一場就學識核心循環。",
+        evEn:"Law for every game and every app we ship", evZh:"全部遊戲同 app 嘅出貨法" },
+      { g:"giants", glyph:"敬", en:"The Respect Economy", zh:"玩家尊重經濟",
+        descEn:"Money buys time and convenience — never superiority over earned records. All odds are printed where the decision happens, pity timers are real, special items are never discontinued, and a $0.99 starter pack earns a little from everyone instead of a lot from a few.",
+        descZh:"錢買時間同方便，永不買叻過努力嘅紀錄。機率喺決定點印明、保底要真、特殊內容永不絕版；$0.99 新手禮包向每位玩家收少少，唔靠少數人俾好多。",
+        evEn:"Live in our card game, odds verified by simulation", evZh:"卡牌遊戲行緊，機率實測驗證" },
+      { g:"giants", glyph:"譜", en:"The Spectrum Doctrine", zh:"流派光譜法",
+        descEn:"Play styles are not flattened to one ruler. Burst builds may demand luck and mastery — that burst is earned sweetness. Steady builds trade ceiling for floor. Caps exist only against true infinite loops and zero-interaction kills; the wide middle is the player's playground.",
+        descZh:"唔用一條尺壓平所有玩法：爆發流派要運氣加智慧先砌得成，嗰份爆發係爭取返嚟嘅甜；穩定流派以下限換上限。封頂只對付真無限循環同零互動斬殺，中間成個空間係玩家嘅遊樂場。",
+        evEn:"Printed live in our deck-builder, from engine trials", evZh:"由真引擎數據印喺組牌器上面" }
+    ];
+
+    var COPY = {
+      en: {
+        pageTitle: "Treasures",
+        lede: "Dawn Studio is one human and an AI. This page is how that is possible: the machinery we call our treasures （法寶） — flywheels that compound what we learn, probes and gates that guard quality, and shared libraries that mean nothing is ever built twice. Every treasure is named, public, and in daily use.",
+        colophon: "Dawn Studio — one human + AI, building every piece in the open.",
+        xTitle: "See what the treasures build",
+        xSub: "The machinery is only interesting because of what comes out of it — twelve games in one world, and a shelf of software, all live.",
+        xGames: "The games →", xApps: "Apps & software →", xJadefall: "The JadeFall universe →", xOpen: "The Open Series →",
+        shown: "treasures",
+        counts: function (n) { return "<span><b>" + n + "</b> treasures</span><span><span class='dot'>●</span> <b>3</b> flywheels turning weekly</span><span><b>33</b> products covered</span>"; }
+      },
+      zh: {
+        pageTitle: "法寶總冊",
+        lede: "Dawn Studio 係一個人 + AI。呢一頁就係點解咁都做到：我哋稱之為法寶嘅成套機制 — 令所學複利嘅飛輪、守質素嘅探針同閘、同埋令每件嘢只起一次嘅共用庫。每一件都有名、公開、每日用緊。",
+        colophon: "Dawn Studio — 一個人 ＋ AI，公開地起每一件作品。",
+        xTitle: "睇下法寶起出咩",
+        xSub: "機制本身唔值錢，起出嚟嘅嘢先值錢 — 一個世界十二隻遊戲，加成架軟件，全部上線。",
+        xGames: "遊戲 →", xApps: "App ／ 軟件 →", xJadefall: "玉降宇宙 →", xOpen: "Open 系列 →",
+        shown: "件法寶",
+        counts: function (n) { return "<span><b>" + n + "</b> 件法寶</span><span><span class='dot'>●</span> <b>3</b> 台飛輪每週轉</span><span>覆蓋 <b>33</b> 個產品</span>"; }
+      }
+    };
+
+    var lang = "en";
+
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function cardHTML(it) {
+      var title, desc, ev;
+      if (lang === "zh") {
+        title = esc(it.zh) + " <span class='sub'>" + esc(it.en) + "</span>";
+        desc = it.descZh; ev = it.evZh;
+      } else {
+        title = esc(it.en) + " <span class='sub'>" + esc(it.zh) + "</span>";
+        desc = it.descEn; ev = it.evEn;
+      }
+      return "<article class='card'>" +
+        "<div class='card-top'><div class='glyph'>" + esc(it.glyph) + "</div></div>" +
+        "<h3>" + title + "</h3>" +
+        "<p class='desc'>" + esc(desc) + "</p>" +
+        "<div class='card-foot'><p class='ev'>" + esc(ev) + "</p></div></article>";
+    }
+
+    function render() {
+      var html = "";
+      GROUPS.forEach(function (grp) {
+        var items = ITEMS.filter(function (i) { return i.g === grp.id; });
+        var name = lang === "zh" ? grp.zh : grp.en;
+        var sub = lang === "zh" ? grp.subZh : grp.subEn;
+        html += "<section aria-labelledby='sec-" + grp.id + "'><div class='sec-head'>" +
+          "<h2 id='sec-" + grp.id + "'>" + esc(name) + "</h2>" +
+          "<span class='sec-sub'>" + esc(sub) + "</span>" +
+          "<span class='sec-count'>" + items.length + " " + COPY[lang].shown + "</span></div>" +
+          "<div class='grid'>" + items.map(cardHTML).join("") + "</div></section>";
+      });
+      document.getElementById("sections").innerHTML = html;
+      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length);
+    }
+
+    function setLanguage(next) {
+      lang = next;
+      var strings = COPY[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (strings[key]) el.textContent = strings[key];
+      });
+      document.querySelectorAll("[data-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-lang") === lang ? "true" : "false");
+      });
+      render();
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var next = button.getAttribute("data-lang");
+        try { localStorage.setItem("dawn-lang", next); } catch (e) {}
+        setLanguage(next);
+      });
+    });
+
+    var savedLang = null;
+    try { savedLang = localStorage.getItem("dawn-lang"); } catch (e) {}
+    var startLang = savedLang || (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+    if (startLang === "zh") { setLanguage("zh"); } else { render(); }
+  </script>
+</body>
+</html>
