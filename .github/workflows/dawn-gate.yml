@@ -20,3 +20,5 @@ jobs:
         run: python3 check-blog.py
       - name: Link media card check (homepage)
         run: python3 check-media-card.py
+      - name: Toast accent border check (all pages)
+        run: python3 check-toast-accent.py
