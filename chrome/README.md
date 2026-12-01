@@ -4,7 +4,7 @@
 CANONICAL chrome for dawnstudio.app. Every page of the site embeds a copy of
 these exact blocks:
 
-- header: index.html, apps.html, games.html, jadefall.html, open.html, treasures.html, blog.html,
+- header: index.html, apps.html, games.html, jadefall.html, open.html, treasures.html, thorn.html, blog.html,
   blog/*.html, changelog.html, examples.html, canon.html, privacy.html, 404.html
 - footer: same list
 - EXCLUDED: gateway.html (Dawn Free Port is a separate product surface with

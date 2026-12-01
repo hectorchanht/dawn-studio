@@ -1,0 +1,27 @@
+# Thorn Studio (dawnstudio.app/thorn) - Rust crate tests + browser-seam check.
+# Fails if the crate's tests break, or if thorn.html, thorn/thorn-lrc.js and the
+# shipped thorn/thorn_lrc.wasm drift apart (the committed .wasm is what Pages serves).
+name: thorn
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  thorn:
+    name: thorn
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
+      - name: Crate unit tests
+        working-directory: thorn/thorn-lrc
+        run: cargo test
+      - name: Build wasm from source
+        working-directory: thorn/thorn-lrc
+        run: cargo build --release --target wasm32-unknown-unknown
+      - name: Seam check - shipped wasm
+        run: node thorn/check-thorn.js
+      - name: Seam check - freshly built wasm (source and shipped binary agree on behaviour)
+        run: node thorn/check-thorn.js thorn/thorn-lrc/target/wasm32-unknown-unknown/release/thorn_lrc.wasm

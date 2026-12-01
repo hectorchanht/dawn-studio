@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Thorn Studio · Dawn Studio</title>
+  <meta name="description" content="Thorn Studio is Dawn Studio's Rust line: small, tested Rust crates for the hot paths of Dawn products, running natively and in the browser. Founded 2026-12-01 — end goal, roadmap and honest status, plus crate one running live." />
+  <link rel="canonical" href="https://dawnstudio.app/thorn" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dawn Studio" />
+  <meta property="og:title" content="Thorn Studio · Dawn Studio" />
+  <meta property="og:description" content="Thorn Studio is Dawn Studio's Rust line: small, tested Rust crates for the hot paths of Dawn products, running natively and in the browser. Founded 2026-12-01 — end goal, roadmap and honest status, plus crate one running live." />
+  <meta property="og:url" content="https://dawnstudio.app/thorn" />
+  <meta property="og:image" content="https://dawnstudio.app/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Thorn Studio · Dawn Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Thorn Studio · Dawn Studio" />
+  <meta name="twitter:description" content="Thorn Studio is Dawn Studio's Rust line: small, tested Rust crates for the hot paths of Dawn products, running natively and in the browser. Founded 2026-12-01 — end goal, roadmap and honest status, plus crate one running live." />
+  <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="alternate" type="application/rss+xml" title="Dawn Studio Changelog" href="/changelog/feed.xml" />
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --amber: #f3a23b; --green: #35a66f; --teal: #2e9c95; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --green: #52c28c; --teal: #55bdb5; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
+    main { width: min(100% - 32px, 1180px); margin-inline: auto; padding-block: 48px 80px; }
+    a { color: var(--ink); transition: color .3s var(--ease); }
+    a:hover { color: var(--theme); }
+    :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
+    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    .topnav a:hover { color: var(--theme); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    footer p { margin: 0; color: var(--muted); }
+    footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    footer a:hover { color: var(--theme); }
+
+    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
+    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
+    h1 .accent { color: var(--theme); }
+    .lede { color: var(--muted); font-size: 1.075rem; margin: 0; max-width: 680px; text-wrap: pretty; }
+    .counts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font: 500 .78rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    html[lang^="zh"] .counts { text-transform: none; letter-spacing: .04em; }
+    .counts b { color: var(--ink); font-weight: 700; }
+    .counts .dot { color: var(--green); }
+    .toolbar { display: flex; justify-content: flex-end; padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
+    .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .lang-switch button { appearance: none; cursor: pointer; border: none; background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 0 14px; min-height: 44px; }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    section { margin-top: 40px; }
+    section h2 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 12px; }
+    section > p { color: var(--muted); max-width: 720px; margin: 0 0 12px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    textarea { width: 100%; min-height: 230px; resize: vertical; font: 13px/1.6 "IBM Plex Mono", monospace; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .lines { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; }
+    .lines li { display: flex; gap: 12px; padding: 6px 8px; border-radius: 8px; color: var(--muted); }
+    .lines li.on { background: var(--bg); color: var(--ink); font-weight: 700; box-shadow: inset 3px 0 0 var(--theme); }
+    .lines time { font: 500 12px/1.9 "IBM Plex Mono", monospace; color: var(--teal); flex: none; }
+    .ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+    .ctrl input[type=range] { flex: 1 1 200px; accent-color: var(--theme); }
+    .ctrl button { appearance: none; cursor: pointer; border: 1px solid var(--line-strong); background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; border-radius: 10px; padding: 0 16px; min-height: 44px; }
+    .clock { font: 500 13px "IBM Plex Mono", monospace; min-width: 7ch; }
+    .engine { margin: 12px 0 0; font: 500 12px/1.5 "IBM Plex Mono", monospace; color: var(--teal); }
+    .engine.err { color: var(--theme); font-weight: 700; }
+    .road { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .road li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .road b { display: block; }
+    .road span { color: var(--muted); font-size: .94rem; }
+    .tag { display: inline-block; font: 600 11px/1 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 6px; padding: 4px 6px; margin-right: 8px; vertical-align: 2px; }
+    .tag.done { color: var(--green); } .tag.next { color: var(--amber); } .tag.later { color: var(--muted); }
+    .facts { margin: 0; padding-left: 20px; color: var(--muted); max-width: 760px; }
+    .facts li { margin: 6px 0; }
+    .facts b { color: var(--ink); }
+    .xband { margin-top: 48px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--surface); }
+    .xband h2 { font-size: 1.05rem; margin: 0 0 8px; letter-spacing: -.01em; }
+    .xband p { color: var(--muted); font-size: .92rem; margin: 0 0 12px; }
+    .xband .xrow { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    .xband a { font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; display: inline-flex; min-height: 32px; align-items: center; }
+    .colophon { margin-top: 56px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 720px) { .demo { grid-template-columns: 1fr; } main { padding-block: 32px 56px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <a class="back" href="/">← Dawn Studio</a>
+      <nav class="topnav" aria-label="Dawn Studio">
+        <a href="/games">Games</a>
+        <a href="/apps">Apps</a>
+        <a href="/jadefall">JadeFall</a>
+        <a href="/open">Open Series</a>
+        <a href="/treasures">Treasures</a>
+        <a href="/examples">Examples</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </div>
+
+    <h1><span class="accent">Thorn</span> Studio</h1>
+    <p class="lede" data-i18n="lede">Thorn Studio is Dawn Studio's Rust line. The hot paths of Dawn products get rewritten as small Rust crates: each one tested, fast, and able to run both natively and in your browser through WebAssembly. One crate is written once and then used by many products.</p>
+    <div class="counts" id="counts"></div>
+
+    <div class="toolbar">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+      </div>
+    </div>
+
+    <section aria-labelledby="h-demo">
+      <h2 id="h-demo" data-i18n="demoTitle">Crate one, running in this page</h2>
+      <p data-i18n="demoSub">thorn-lrc reads timed lyrics (LRC) and tells you which line is playing at any moment. It is the job behind a line-by-line lyric view. Edit the lyrics or drag the time: Rust compiled to WebAssembly is doing the work, not JavaScript.</p>
+      <div class="panel">
+        <div class="demo">
+          <textarea id="lrc" spellcheck="false" aria-label="LRC lyrics">[ti:Thorn — a test song]
+[ar:Dawn Studio]
+[00:00.00]Dawn breaks over the water
+[00:04.20]一行一行咁唱
+[00:08.50]Loop one line until it sings
+[00:12.80][00:25.60]Thorn and rose, one stem
+[00:17.10]Small, tested, fast
+[00:21.30]Running in your browser now</textarea>
+          <ol class="lines" id="lines" aria-live="polite"></ol>
+        </div>
+        <div class="ctrl">
+          <button type="button" id="play" data-i18n="play">Play</button>
+          <input type="range" id="t" min="0" max="30000" step="10" value="0" aria-label="Time" />
+          <span class="clock" id="clock">00:00.00</span>
+        </div>
+        <p class="engine" id="engine" data-i18n="loading">Loading the Rust engine…</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-goal">
+      <h2 id="h-goal" data-i18n="goalTitle">End goal</h2>
+      <p data-i18n="goal1">The parts of Dawn products that most need to be fast or exactly right, such as lyric timing, audio and file handling, and search, become one shelf of Rust crates. Each crate is written once, has its own tests, and is shared by every product that needs it. The same crate runs as WebAssembly in the browser and as native code on servers and phones.</p>
+      <p data-i18n="goal2">A crate earns its place only when a real product uses it and the switch is measured against the code it replaces.</p>
+    </section>
+
+    <section aria-labelledby="h-road">
+      <h2 id="h-road" data-i18n="roadTitle">Roadmap</h2>
+      <ol class="road" id="road"></ol>
+    </section>
+
+    <section aria-labelledby="h-status">
+      <h2 id="h-status" data-i18n="statusTitle">Honest status · 2026-12-01</h2>
+      <ul class="facts" id="facts"></ul>
+    </section>
+
+    <div class="xband">
+      <h2 data-i18n="xTitle">Where Thorn plugs in</h2>
+      <p data-i18n="xSub">Crate one was chosen because two Dawn products already need it: OpenLanguage, where you loop one line until you can sing it, and the OpenMusic lyric pane.</p>
+      <div class="xrow">
+        <a href="https://openlanguage.dawnstudio.app/">OpenLanguage →</a>
+        <a href="https://openmusic.dawnstudio.app/">OpenMusic →</a>
+        <a href="/treasures" data-i18n="xTreasures">The Treasures →</a>
+        <a href="https://github.com/hectorchanht/dawn-studio/tree/main/thorn/thorn-lrc" data-i18n="xSource">Source code →</a>
+      </div>
+    </div>
+
+    <p class="colophon" data-i18n="colophon">Thorn Studio, a Dawn Studio line. One human + AI, building in the open.</p>
+
+    <footer>
+      <p>© 2026 Dawn Studio</p>
+      <a href="/">Home</a>
+      <a href="/games">Games</a>
+      <a href="/apps">Apps</a>
+      <a href="/jadefall">JadeFall</a>
+      <a href="/open">Open Series</a>
+      <a href="/treasures">Treasures</a>
+      <a href="/examples">Examples</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/blog">Blog</a>
+      <a href="/canon">Canon</a>
+      <a href="/privacy.html">Privacy</a>
+    </footer>
+  </main>
+
+  <script src="/thorn/thorn-lrc.js"></script>
+  <script>
+    var COPY = {
+      en: {
+        lede: "Thorn Studio is Dawn Studio's Rust line. The hot paths of Dawn products get rewritten as small Rust crates: each one tested, fast, and able to run both natively and in your browser through WebAssembly. One crate is written once and then used by many products.",
+        demoTitle: "Crate one, running in this page",
+        demoSub: "thorn-lrc reads timed lyrics (LRC) and tells you which line is playing at any moment. It is the job behind a line-by-line lyric view. Edit the lyrics or drag the time: Rust compiled to WebAssembly is doing the work, not JavaScript.",
+        play: "Play", pause: "Pause", loading: "Loading the Rust engine…",
+        engineOk: function (n, ms) { return "Parsed by Rust (thorn-lrc 0.1.0, WebAssembly): " + n + " lines in " + ms + " ms"; },
+        engineErr: "The Rust engine did not load, so this demo is NOT running. Nothing on this page is faked in JavaScript. Error: ",
+        goalTitle: "End goal",
+        goal1: "The parts of Dawn products that most need to be fast or exactly right, such as lyric timing, audio and file handling, and search, become one shelf of Rust crates. Each crate is written once, has its own tests, and is shared by every product that needs it. The same crate runs as WebAssembly in the browser and as native code on servers and phones.",
+        goal2: "A crate earns its place only when a real product uses it and the switch is measured against the code it replaces.",
+        roadTitle: "Roadmap", statusTitle: "Honest status · 2026-12-01",
+        xTitle: "Where Thorn plugs in",
+        xSub: "Crate one was chosen because two Dawn products already need it: OpenLanguage, where you loop one line until you can sing it, and the OpenMusic lyric pane.",
+        xTreasures: "The Treasures →", xSource: "Source code →",
+        colophon: "Thorn Studio, a Dawn Studio line. One human + AI, building in the open.",
+        counts: "<span><span class='dot'>●</span> Founded <b>2026-12-01</b></span><span><b>1</b> crate</span><span><b>6</b> unit tests + 1 browser-seam check</span><span><b>0</b> products using it yet</span>",
+        done: "done", next: "next", later: "later"
+      },
+      zh: {
+        lede: "Thorn Studio 係 Dawn Studio 嘅 Rust 線。Dawn 產品入面最需要快、最需要準嘅部分，會改寫成細細件嘅 Rust crate：每件都有測試、夠快，可以原生行，亦可以經 WebAssembly 喺你個瀏覽器度行。一件 crate 寫一次，俾好多個產品共用。",
+        demoTitle: "第一件 crate，就喺呢一頁行緊",
+        demoSub: "thorn-lrc 讀時間軸歌詞（LRC），話你知任何一刻應該唱緊邊一行，即係逐行歌詞畫面背後嗰份工。改下歌詞或者拉下時間：做嘢嘅係編譯成 WebAssembly 嘅 Rust，唔係 JavaScript。",
+        play: "播放", pause: "暫停", loading: "載入緊 Rust 引擎…",
+        engineOk: function (n, ms) { return "由 Rust 解析（thorn-lrc 0.1.0，WebAssembly）：" + n + " 行，用咗 " + ms + " 毫秒"; },
+        engineErr: "Rust 引擎載入唔到，所以呢個示範冇行緊。呢頁冇任何嘢係用 JavaScript 扮出嚟。錯誤：",
+        goalTitle: "終極目標",
+        goal1: "Dawn 產品入面最需要快、最需要準嘅部分，例如歌詞計時、音訊同檔案處理、搜尋，會變成同一架 Rust crate。每件 crate 寫一次、有自己嘅測試，俾所有需要佢嘅產品共用。同一件 crate 喺瀏覽器以 WebAssembly 行，喺伺服器同手機以原生程式行。",
+        goal2: "一件 crate 要真係有產品用緊，而且換上去之後同被取代嘅程式實測對比過，先算站得住。",
+        roadTitle: "路線圖", statusTitle: "老實狀態 · 2026-12-01",
+        xTitle: "Thorn 會接去邊度",
+        xSub: "揀佢做第一件 crate，係因為已經有兩個 Dawn 產品需要佢：OpenLanguage（一行歌詞重複播到你識唱為止），同 OpenMusic 嘅歌詞欄。",
+        xTreasures: "法寶總冊 →", xSource: "原始碼 →",
+        colophon: "Thorn Studio，Dawn Studio 旗下一條線。一個人 ＋ AI，公開地起。",
+        counts: "<span><span class='dot'>●</span> <b>2026-12-01</b> 創立</span><span><b>1</b> 件 crate</span><span><b>6</b> 個單元測試 + 1 個瀏覽器接縫檢查</span><span>暫時 <b>0</b> 個產品用緊</span>",
+        done: "已完成", next: "下一步", later: "之後"
+      }
+    };
+    var ROAD = [
+      { s: "done", en: ["T0 · Founding", "This page, crate one (thorn-lrc) compiled to WebAssembly and running here, unit tests, and a seam check that fails CI if the page, the loader and the shipped .wasm drift apart."],
+        zh: ["T0 · 創立", "呢一頁；第一件 crate（thorn-lrc）編譯成 WebAssembly 喺呢度行；單元測試；仲有一個接縫檢查：頁面、載入器同出貨嘅 .wasm 一對唔上，CI 就會失敗。"] },
+      { s: "next", en: ["T1 · First real user", "OpenLanguage's line looper switches to thorn-lrc, but only after a test runs both parsers over real lyric files and shows they agree line for line."],
+        zh: ["T1 · 第一個真用家", "OpenLanguage 嘅逐行重播改用 thorn-lrc。換之前要有測試用真歌詞檔跑新舊兩個解析器，逐行對得上先換。"] },
+      { s: "later", en: ["T2 · Crate two, picked by measurement", "Profile a real hot path in a Dawn product and rewrite only the slowest or most fragile one. Nothing is rewritten in Rust for its own sake."],
+        zh: ["T2 · 第二件 crate，靠量度揀", "喺 Dawn 產品入面實測搵出最慢或者最易出錯嗰段先改寫。唔會為咗用 Rust 而用 Rust。"] },
+      { s: "later", en: ["T3 · Native too", "The same crates ship as a native build for servers and phones, so the browser, the backend and the Android app run one implementation."],
+        zh: ["T3 · 原生版", "同一批 crate 出原生版俾伺服器同手機用：瀏覽器、後台同 Android app 行同一份實作。"] }
+    ];
+    var FACTS = {
+      en: [
+        "<b>Shipped:</b> crate thorn-lrc 0.1.0 (LRC parser + line lookup) as a 42 KB WebAssembly module, running live in the demo above.",
+        "<b>Tested:</b> 6 Rust unit tests, plus a seam check that loads the shipped .wasm through the same loader this page uses. Both run in CI on every push.",
+        "<b>Not yet:</b> no Dawn product uses Thorn. OpenLanguage and OpenMusic still use their own JavaScript lyric code (that is T1).",
+        "<b>Not yet:</b> Thorn has no repository of its own. Its source lives in the Dawn Studio site repository under /thorn and will move out once it has more than one crate.",
+        "<b>Scope:</b> the end goal above is the founding proposal. It will be sharpened as real products adopt crates."
+      ],
+      zh: [
+        "<b>已出貨：</b>crate thorn-lrc 0.1.0（LRC 解析 + 逐行查找），係一個 42 KB 嘅 WebAssembly 模組，就喺上面個示範度行緊。",
+        "<b>已測試：</b>6 個 Rust 單元測試，加一個接縫檢查：用呢頁同一個載入器去載出貨嘅 .wasm。兩樣每次 push 都喺 CI 行。",
+        "<b>未做：</b>暫時未有 Dawn 產品用 Thorn。OpenLanguage 同 OpenMusic 仍然用佢哋自己嘅 JavaScript 歌詞程式（呢個就係 T1）。",
+        "<b>未做：</b>Thorn 暫時冇自己嘅 repository。原始碼放喺 Dawn Studio 網站 repository 嘅 /thorn 底下，等到有第二件 crate 先搬出去。",
+        "<b>範圍：</b>上面嘅終極目標係創立時嘅提案，會隨住真產品用上 crate 再收窄。"
+      ]
+    };
+    var lang = "en", engine = null, lines = [], playing = false, last = 0, engineMsg = null;
+    var $ = function (id) { return document.getElementById(id); };
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function fmt(ms) { var m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s.toFixed(2); }
+    function renderStatic() {
+      $("counts").innerHTML = COPY[lang].counts;
+      $("road").innerHTML = ROAD.map(function (r) { var c = r[lang]; return "<li><b><span class='tag " + r.s + "'>" + COPY[lang][r.s] + "</span>" + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span></li>"; }).join("");
+      $("facts").innerHTML = FACTS[lang].map(function (f) { return "<li>" + f + "</li>"; }).join("");
+      $("play").textContent = playing ? COPY[lang].pause : COPY[lang].play;
+      if (engineMsg) { $("engine").textContent = engineMsg(); }
+    }
+    function reparse() {
+      if (!engine) return;
+      var t0 = performance.now();
+      lines = engine.parse($("lrc").value);
+      var ms = (performance.now() - t0).toFixed(2), n = lines.length;
+      engineMsg = function () { return COPY[lang].engineOk(n, ms); };
+      $("engine").className = "engine"; $("engine").textContent = engineMsg();
+      var end = lines.length ? lines[lines.length - 1].startMs + 4000 : 30000;
+      $("t").max = String(end);
+      $("lines").innerHTML = lines.map(function (l) { return "<li><time>" + fmt(l.startMs) + "</time><span>" + (esc(l.text) || "♪") + "</span></li>"; }).join("");
+      tick();
+    }
+    function tick() {
+      if (!engine) return;
+      var ms = Number($("t").value), i = engine.lineAt(ms);
+      $("clock").textContent = fmt(ms);
+      var items = $("lines").children;
+      for (var k = 0; k < items.length; k++) items[k].className = k === i ? "on" : "";
+      if (i >= 0 && items[i] && playing) items[i].scrollIntoView({ block: "nearest" });
+    }
+    function frame(now) {
+      if (!playing) return;
+      var t = $("t"), v = Number(t.value) + (now - last); last = now;
+      if (v >= Number(t.max)) { v = Number(t.max); playing = false; renderStatic(); }
+      t.value = String(v); tick();
+      if (playing) requestAnimationFrame(frame);
+    }
+    $("play").addEventListener("click", function () {
+      if (!engine) return;
+      playing = !playing;
+      if (playing) { if (Number($("t").value) >= Number($("t").max)) $("t").value = "0"; last = performance.now(); requestAnimationFrame(frame); }
+      renderStatic();
+    });
+    $("t").addEventListener("input", tick);
+    $("lrc").addEventListener("input", reparse);
+    function setLanguage(next) {
+      lang = next;
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(function (el) { var v = COPY[lang][el.getAttribute("data-i18n")]; if (typeof v === "string") el.textContent = v; });
+      document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
+      renderStatic();
+    }
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { var n = b.getAttribute("data-lang"); try { localStorage.setItem("dawn-lang", n); } catch (e) {} setLanguage(n); });
+    });
+    var saved = null; try { saved = localStorage.getItem("dawn-lang"); } catch (e) {}
+    setLanguage(saved || (/^zh/i.test(navigator.language || "") ? "zh" : "en"));
+    (window.ThornLrc ? window.ThornLrc.load("/thorn/thorn_lrc.wasm") : Promise.reject(new Error("thorn-lrc.js missing")))
+      .then(function (e) { engine = e; document.body.setAttribute("data-thorn", "ready"); reparse(); })
+      .catch(function (err) {
+        engineMsg = function () { return COPY[lang].engineErr + err.message; };
+        document.body.setAttribute("data-thorn", "error");
+        $("engine").className = "engine err"; $("engine").textContent = engineMsg();
+      });
+  </script>
+</body>
+</html>

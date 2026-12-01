@@ -10,6 +10,7 @@
 - [JadeFall](https://dawnstudio.app/jadefall): the JadeFall universe hub — the world, and the twelve lines' place in it
 - [Open Series](https://dawnstudio.app/open): the fifteen Open* products and the idea behind them
 - [Treasures](https://dawnstudio.app/treasures): the machinery behind the studio — the flywheels, probes, gates and shared libraries that let one human + AI ship all of this, named and public
+- [Thorn Studio](https://dawnstudio.app/thorn): Dawn Studio's Rust line — end goal, roadmap and honest status, with crate one (thorn-lrc, a timed-lyrics parser) running live as WebAssembly
 - [Examples](https://dawnstudio.app/examples): each app doing one real job, step by step
 - [Changelog](https://dawnstudio.app/changelog): what shipped, dated, newest first (also as [Markdown](https://dawnstudio.app/changelog.md) and [RSS](https://dawnstudio.app/changelog/feed.xml))
 - [Blog](https://dawnstudio.app/blog): notes on building in the open — how RealUFO was rebuilt in 7 days, building OpenMusic, the Muse review agent, OpenTeacher (a free AI teacher), and 人機共生 (human–AI symbiosis, in Cantonese)
