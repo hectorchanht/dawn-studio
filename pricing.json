@@ -1,0 +1,28 @@
+{
+  "name": "Dawn Studio pricing",
+  "url": "https://dawnstudio.app/pricing",
+  "updated": "2026-12-03",
+  "currency": "USD",
+  "products": [
+    { "name": "OpenMusic", "url": "https://openmusic.lol", "price": 0, "model": "free" },
+    { "name": "RealUFO", "url": "https://realufo.org", "price": 0, "model": "free" },
+    { "name": "JadeFall games", "url": "https://dawnstudio.app/games", "price": 0, "model": "free" },
+    { "name": "MoneyRate", "url": "https://dawnstudio.app/apps", "price": 0, "model": "free" },
+    { "name": "ClipBin", "url": "https://clipbin.dawnstudio.app", "price": 0, "model": "free" },
+    { "name": "Holdr", "url": "https://dawnstudio.app/apps", "price": 0, "model": "free" },
+    { "name": "Numerology", "url": "https://dawnstudio.app/apps", "price": 0, "model": "free" },
+    { "name": "OpenQ", "url": "https://dawnstudio.app/apps", "price": 0, "model": "free" },
+    { "name": "ZHConvert", "url": "https://dawnstudio.app/apps", "price": 0, "model": "free" },
+    {
+      "name": "HuntSteals",
+      "url": "https://huntsteals.com",
+      "price": 0,
+      "model": "freemium membership",
+      "tiers": [
+        { "name": "Free", "price": 0, "period": "month" },
+        { "name": "City Hunter", "price": 19.99, "period": "month" },
+        { "name": "Global Hunter", "price": 39.99, "period": "month" }
+      ]
+    }
+  ]
+}

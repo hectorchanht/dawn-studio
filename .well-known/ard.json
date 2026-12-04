@@ -1,0 +1,70 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Dawn Studio",
+    "identifier": "did:web:dawnstudio.app",
+    "documentationUrl": "https://dawnstudio.app/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:dawnstudio.app:site:home",
+      "displayName": "Dawn Studio",
+      "type": "text/html",
+      "url": "https://dawnstudio.app/",
+      "description": "Dawn Studio is an independent software studio building focused apps for UAP research, music, steal hunting, learning, numerology and currency conversion, plus open-source libraries. This site is the studio's public shelf: apps, games, the JadeFall universe, a changelog and a blog.",
+      "tags": ["software-studio", "apps", "games", "open-source"],
+      "capabilities": ["browse", "list"],
+      "representativeQueries": ["what does Dawn Studio build", "which apps does Dawn Studio make", "free music app by Dawn Studio"],
+      "auth": { "status": "none" },
+      "trustManifest": { "identity": "did:web:dawnstudio.app", "identityType": "did" }
+    },
+    {
+      "identifier": "urn:air:dawnstudio.app:doc:llms",
+      "displayName": "Dawn Studio llms.txt",
+      "type": "text/markdown",
+      "url": "https://dawnstudio.app/llms.txt",
+      "description": "Machine-readable index of Dawn Studio: what the studio is, its pages, apps and games, with links. The fastest way for an agent to understand the whole shelf.",
+      "tags": ["llms.txt", "index", "documentation"],
+      "capabilities": ["read", "list"],
+      "representativeQueries": ["list Dawn Studio products", "what is Dawn Studio"],
+      "auth": { "status": "none" },
+      "trustManifest": { "identity": "did:web:dawnstudio.app", "identityType": "did" }
+    },
+    {
+      "identifier": "urn:air:dawnstudio.app:doc:pricing",
+      "displayName": "Dawn Studio pricing",
+      "type": "text/html",
+      "url": "https://dawnstudio.app/pricing",
+      "description": "Pricing for every Dawn Studio product. Almost everything is free; HuntSteals offers optional memberships (Free / City Hunter US$19.99 per month / Global Hunter US$39.99 per month). Machine-readable versions at /pricing.md and /pricing.json.",
+      "tags": ["pricing", "free", "membership"],
+      "capabilities": ["read"],
+      "representativeQueries": ["how much does Dawn Studio cost", "is OpenMusic free", "HuntSteals membership price"],
+      "auth": { "status": "none" },
+      "trustManifest": { "identity": "did:web:dawnstudio.app", "identityType": "did" }
+    },
+    {
+      "identifier": "urn:air:dawnstudio.app:feed:changelog",
+      "displayName": "Dawn Studio changelog (RSS)",
+      "type": "application/rss+xml",
+      "url": "https://dawnstudio.app/changelog/feed.xml",
+      "description": "What Dawn Studio shipped, dated, newest first, as an RSS feed. A Markdown version is at /changelog.md.",
+      "tags": ["changelog", "rss", "releases"],
+      "capabilities": ["read", "list"],
+      "representativeQueries": ["what did Dawn Studio ship recently", "latest Dawn Studio release"],
+      "auth": { "status": "none" },
+      "trustManifest": { "identity": "did:web:dawnstudio.app", "identityType": "did" }
+    },
+    {
+      "identifier": "urn:air:dawnstudio.app:doc:sitemap",
+      "displayName": "Dawn Studio sitemap",
+      "type": "application/xml",
+      "url": "https://dawnstudio.app/sitemap.xml",
+      "description": "XML sitemap of every public page on dawnstudio.app.",
+      "tags": ["sitemap", "index"],
+      "capabilities": ["list"],
+      "representativeQueries": ["list all pages on dawnstudio.app"],
+      "auth": { "status": "none" },
+      "trustManifest": { "identity": "did:web:dawnstudio.app", "identityType": "did" }
+    }
+  ]
+}
