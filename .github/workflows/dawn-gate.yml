@@ -22,3 +22,5 @@ jobs:
         run: python3 check-media-card.py
       - name: Toast accent border check (all pages)
         run: python3 check-toast-accent.py
+      - name: Shared Dawn libs seam check (lib/dawn-glyph, lib/dawn-map)
+        run: node lib/check-libs.js
