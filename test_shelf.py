@@ -91,6 +91,15 @@ class ShelfSeams(unittest.TestCase):
                 p["status"] = "building"
         self.assertTrue(any("openmusic" in e for e in shelf.featured_errors(products)))
 
+    def test_open_now_counts_come_from_status(self):
+        # Building products have a url too, so "open now" must count by status, never by url.
+        for page in ("apps.html", "open.html", "games.html", "jadefall.html"):
+            with open(os.path.join(HERE, page), encoding="utf-8") as f:
+                src = f.read()
+            m = re.search(r"var live = \w+\.filter\(function \((\w)\) \{ return ([^;]+); \}\)", src)
+            self.assertIsNotNone(m, page + ": live counter not found")
+            self.assertEqual(m.group(2), '%s.status !== "dev"' % m.group(1), page)
+
     def test_probe_reads_founding_pages(self):
         cases = {
             "STATUS — Founding — founded 2026-11-24": True,

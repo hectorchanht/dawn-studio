@@ -307,7 +307,7 @@
 
     function render() {
       document.getElementById("grid-open").innerHTML = ITEMS.map(cardHTML).join("");
-      var live = ITEMS.filter(function (i) { return !!i.url; }).length;
+      var live = ITEMS.filter(function (i) { return i.status !== "dev"; }).length;
       document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, live);
       applyFilter();
     }

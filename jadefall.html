@@ -287,7 +287,7 @@
 
     function render() {
       document.getElementById("lines").innerHTML = LINES.map(lineHTML).join("");
-      var live = LINES.filter(function (l) { return !!l.url; }).length;
+      var live = LINES.filter(function (l) { return l.status !== "dev"; }).length;
       document.getElementById("counts").innerHTML = COPY[lang].counts(LINES.length, live);
       document.getElementById("count-lines").textContent = LINES.length + " " + COPY[lang].shown;
     }
