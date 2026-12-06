@@ -18,6 +18,10 @@ jobs:
         run: python3 .github/dawn-gate/check.py .
       - name: Blog seam check (cards, index links, sitemap)
         run: python3 check-blog.py
+      - name: OpenBlog gate (index + sitemap generated from blog/posts.json, every post card valid)
+        run: python3 openblog.py check
+      - name: OpenBlog seam tests (edit -> review -> publish, gate, live verify)
+        run: python3 -m unittest test_openblog -v
       - name: Link media card check (homepage)
         run: python3 check-media-card.py
       - name: Toast accent border check (all pages)

@@ -66,6 +66,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- @openblog:begin sitemap - GENERATED from blog/posts.json by openblog.py; do not hand-edit -->
   <url>
     <loc>https://dawnstudio.app/blog/human-ai-symbiosis</loc>
     <lastmod>2026-11-22</lastmod>
@@ -79,14 +80,16 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dawnstudio.app/blog/why-im-in-canada</loc>
-    <lastmod>2026-11-18</lastmod>
+    <loc>https://dawnstudio.app/blog/canon-night</loc>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dawnstudio.app/blog/canon-night</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://dawnstudio.app/blog/why-im-in-canada</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dawnstudio.app/blog/never-cap-the-sessions</loc>
@@ -118,6 +121,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <!-- @openblog:end sitemap -->
   <url>
     <loc>https://dawnstudio.app/canon</loc>
     <lastmod>2026-11-21</lastmod>
