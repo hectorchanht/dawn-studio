@@ -1,0 +1,178 @@
+{
+  "posts": [
+    {
+      "slug": "human-ai-symbiosis",
+      "date": "2026-11-22",
+      "lastmod": "2026-11-22",
+      "status": "published",
+      "origLang": "yue",
+      "title": {
+        "en": "人機共生 — Human–AI symbiosis, from intern to god (in Cantonese)",
+        "yue": "人機共生：AI 由實習生到「成神」，靠嘅係一個停唔到嘅 loop",
+        "cmn": "人機共生：AI 從實習生到「成神」，靠的是一個停不下來的 loop",
+        "cmns": "人机共生：AI 从实习生到「成神」，靠的是一个停不下来的 loop"
+      },
+      "summary": {
+        "en": "I pour water into the bucket and drink from the pipe beneath. Every AI starts as an intern; becoming a god is not magic inside the model — it is a loop that only turns upward. Written in Cantonese.",
+        "yue": "人倒水入桶，喺桶底飲水。每個 AI 都由實習生開始 — 「成神」唔係模型入面嘅魔法，係一個人同 AI 一齊轉、只會向上嘅 loop。",
+        "cmn": "人把水倒入桶裡，再從桶底的水管喝水。每個 AI 都從實習生開始 — 「成神」不是模型裡的魔法，而是一個人和 AI 一起轉動、只會向上的 loop。",
+        "cmns": "人把水倒入桶里，再从桶底的水管喝水。每个 AI 都从实习生开始 — 「成神」不是模型里的魔法，而是一个人和 AI 一起转动、只会向上的 loop。"
+      }
+    },
+    {
+      "slug": "openteacher",
+      "date": "2026-11-22",
+      "lastmod": "2026-11-22",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "OpenTeacher: everything you want to learn, handed to you",
+        "yue": "OpenTeacher 正式出現：所有你要學嘅嘢，全部交俾你",
+        "cmn": "OpenTeacher：你想學的一切，全部交到你手上",
+        "cmns": "OpenTeacher：你想学的一切，全部交到你手上"
+      },
+      "summary": {
+        "en": "A free AI teacher, not an answer machine. Name what you want to learn and OpenTeacher turns verified canon into a path you play — from 3 to 90.",
+        "yue": "一位免費嘅 AI 老師，唔係答題機。講出你想學乜，OpenTeacher 就將查證過嘅 canon 變成一條玩得嘅路 — 3 歲到 90 歲都啱。",
+        "cmn": "一位免費的 AI 老師，不是一台答案機器。說出你想學什麼，OpenTeacher 就把經過查證的 canon 變成一條你可以玩著走的路徑 — 從 3 歲到 90 歲。",
+        "cmns": "一位免费的 AI 老师，不是一台答案机器。说出你想学什么，OpenTeacher 就把经过查证的 canon 变成一条你可以玩着走的路径 — 从 3 岁到 90 岁。"
+      }
+    },
+    {
+      "slug": "canon-night",
+      "date": "2026-11-21",
+      "lastmod": "2026-11-21",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "Canon Night — one brain, one school, and a supplement 2,500 years in the waiting",
+        "yue": "立典之夜 — 一個腦，一間學校，同一個等咗二千五百年嘅補充",
+        "cmn": "立典之夜 — 一個腦，一間學校，同一個等了二千五百年的補充",
+        "cmns": "立典之夜 — 一个脑，一间学校，和一个等了二千五百年的补充"
+      },
+      "summary": {
+        "en": "One night we set the canon: one brain, one school, and eight characters that complete a 2,500-year-old sentence — the machine abides so the human doesn't have to.",
+        "yue": "今晚，我哋立典：一個腦，一間學校，同埋八個字 — 機安住，人無所住。一個等咗二千五百年嘅補充。",
+        "cmn": "今晚，我們立典：一個腦，一間學校，以及八個字 — 機安住，人無所住。一個等了二千五百年的補充。",
+        "cmns": "今晚，我们立典：一个脑，一间学校，以及八个字 — 机安住，人无所住。一个等了二千五百年的补充。"
+      },
+      "languages": [
+        "yue"
+      ]
+    },
+    {
+      "slug": "why-im-in-canada",
+      "date": "2026-11-18",
+      "lastmod": "2026-11-18",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "Why I'm in Canada",
+        "yue": "我點解會喺加拿大",
+        "cmn": "我為什麼在加拿大",
+        "cmns": "我为什么在加拿大"
+      },
+      "summary": {
+        "en": "The Hong Kong Pathway is why the door existed. Chan Tong-kai is why the door had to exist at all. One programme, one man, and a chant Hong Kong has known by heart for years.",
+        "yue": "Pathway 係點解會有呢道門。陳同佳，係點解呢道門需要存在。一個 programme、一個人，同埋一段成個香港都識背嘅 chant。",
+        "cmn": "Hong Kong Pathway，是這道門存在的原因；Chan Tong-kai，是這道門不得不存在的原因。一個計畫、一個人，以及一段香港人多年來早已熟記於心的 chant。",
+        "cmns": "Hong Kong Pathway，是这道门存在的原因；Chan Tong-kai，是这道门不得不存在的原因。一个计画、一个人，以及一段香港人多年来早已熟记于心的 chant。"
+      }
+    },
+    {
+      "slug": "never-cap-the-sessions",
+      "date": "2026-11-17",
+      "lastmod": "2026-11-17",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "Never cap the sessions",
+        "yue": "Sessions 永遠唔封頂",
+        "cmn": "Sessions 永遠不設上限",
+        "cmns": "Sessions 永远不设上限"
+      },
+      "summary": {
+        "en": "One architect, a wall of AI sessions, 52 GB of RAM gone. People say running that many AIs at once is hard. It is. The answer is not fewer sessions.",
+        "yue": "一個 architect、一牆 AI sessions、52 GB RAM 蒸發咗。人哋話同時行咁多 AI 好難。的確係難。但答案唔係開少啲 sessions。",
+        "cmn": "一位架構師、一整面牆的 AI sessions、52 GB 的 RAM 就這樣用光。人們說同時跑這麼多 AI 很難。確實很難。但答案不是減少 sessions。",
+        "cmns": "一位架构师、一整面墙的 AI sessions、52 GB 的 RAM 就这样用光。人们说同时跑这么多 AI 很难。确实很难。但答案不是减少 sessions。"
+      }
+    },
+    {
+      "slug": "the-scavenger-economy",
+      "date": "2026-11-16",
+      "lastmod": "2026-11-16",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "The Scavenger Economy",
+        "yue": "拾荒經濟",
+        "cmn": "拾荒經濟",
+        "cmns": "拾荒经济"
+      },
+      "summary": {
+        "en": "Cyberpunk 2077 and Ready Player One end the same way: whoever owns the essentials sets the rent, and everyone else picks through scraps. The hedge is small and boring: own something.",
+        "yue": "Cyberpunk 2077 同 Ready Player One 結局一樣：邊個揸住必需品，邊個就定租金，其他人就只可以執垃圾。對沖方法細到悶：擁有啲嘢。",
+        "cmn": "Cyberpunk 2077 和 Ready Player One 的結局相同：誰擁有必需品，誰就訂定租金，其他所有人都只能撿拾碎屑。避險做法小而無聊：擁有某樣東西。",
+        "cmns": "Cyberpunk 2077 和 Ready Player One 的结局相同：谁拥有必需品，谁就订定租金，其他所有人都只能捡拾碎屑。避险做法小而无聊：拥有某样东西。"
+      }
+    },
+    {
+      "slug": "muse-ai-review",
+      "date": "2026-10-07",
+      "lastmod": "2026-11-16",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "Muse ships while I sleep",
+        "yue": "我瞓覺嗰陣，Muse 已經出咗貨",
+        "cmn": "Muse 在我睡覺時出貨",
+        "cmns": "Muse 在我睡觉时出货"
+      },
+      "summary": {
+        "en": "I handed all my repos to Muse AI — 1,256 real commits across 7 repos in 7 days, and I checked every one. Why end-to-end agentic beats the Claude Code plan-prove-click loop, and why it's the biggest steal in AI right now.",
+        "yue": "我將所有 repo 交晒畀 Muse AI — 7 日、7 個 repo、1,256 個真 commits，我逐個 check 過。點解 end-to-end agentic 贏過 Claude Code 嗰種 plan-prove-click 循環，同埋點解佢係而家 AI 界最大嘅 steal。",
+        "cmn": "我把所有儲存庫都交給了 Muse AI — 7 天內、7 個儲存庫、1,256 個真實 commits，而且我逐一檢查過。為什麼端到端的 agentic 模式勝過 Claude Code 那種 plan-prove-click 循環，又為什麼它是目前 AI 界最划算的一筆交易。",
+        "cmns": "我把所有存储库都交给了 Muse AI — 7 天内、7 个存储库、1,256 个真实 commits，而且我逐一检查过。为什么端到端的 agentic 模式胜过 Claude Code 那种 plan-prove-click 循环，又为什么它是目前 AI 界最划算的一笔交易。"
+      }
+    },
+    {
+      "slug": "openmusic",
+      "date": "2026-10-06",
+      "lastmod": "2026-11-16",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "I built a free music streaming app — and I still can't believe it works",
+        "yue": "我整咗個免費音樂串流 app — 到而家都唔敢相信佢真係得",
+        "cmn": "我做了一個免費音樂串流 app — 到現在還不敢相信它真的能用",
+        "cmns": "我做了一个免费音乐串流 app — 到现在还不敢相信它真的能用"
+      },
+      "summary": {
+        "en": "openmusic: one search box across eight music catalogs. Type almost any song, it plays. Free, no account.",
+        "yue": "openmusic：一個搜尋框，八個音樂目錄。打歌名，佢就播。免費，唔使開戶口。",
+        "cmn": "openmusic：一個搜尋框，橫跨八個音樂目錄。輸入幾乎任何一首歌，它就播放。免費，不用帳號。",
+        "cmns": "openmusic：一个搜索框，横跨八个音乐目录。输入几乎任何一首歌，它就播放。免费，不用账号。"
+      }
+    },
+    {
+      "slug": "hackathon",
+      "date": "2026-10-06",
+      "lastmod": "2026-11-16",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "How I rebuilt RealUFO in 6 days with Claude",
+        "yue": "我點樣用 Claude 6 日重建 RealUFO",
+        "cmn": "我如何用 Claude 在 6 天內重建 RealUFO",
+        "cmns": "我如何用 Claude 在 6 天内重建 RealUFO"
+      },
+      "summary": {
+        "en": "I paused RealUFO for two months. Then a stranger posted in the discussion board — and I shipped 797 commits in 6 days.",
+        "yue": "RealUFO 我停咗兩個月。跟住有個陌生人喺討論區留咗言 — 然後我 6 日入面出咗 797 個 commits。",
+        "cmn": "我把 RealUFO 停了兩個月。然後一個陌生人在討論區留了言 — 接著我在 6 天內交出了 797 個 commits。",
+        "cmns": "我把 RealUFO 停了两个月。然后一个陌生人在讨论区留了言 — 接着我在 6 天内交出了 797 个 commits。"
+      }
+    }
+  ]
+}
