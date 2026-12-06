@@ -24,3 +24,12 @@ jobs:
         run: python3 check-toast-accent.py
       - name: Shared Dawn libs seam check (lib/dawn-glyph, lib/dawn-map)
         run: node lib/check-libs.js
+
+  shelf:
+    # Own job so it reports even while another dawn-gate step is red.
+    name: shelf registry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shelf registry seam check (products.json -> every page)
+        run: python3 shelf.py check && python3 test_shelf.py

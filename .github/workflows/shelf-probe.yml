@@ -1,0 +1,22 @@
+# Shelf probe - every status the shelf claims is proven against the
+# product's own live page. Fails (red, emailed to the repo owner) when a
+# product claims "live" but its own page still says Founding, or a link is
+# dead - the shopfront must never lie silently. Fix in one motion:
+#   python3 shelf.py set <slug> status=<live|building|gelled>  then push.
+name: shelf-probe
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [products.json, shelf.py]
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe every shelf claim against the live product pages
+        run: python3 shelf.py probe
