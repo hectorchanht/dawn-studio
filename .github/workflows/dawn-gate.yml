@@ -37,3 +37,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Shelf registry seam check (products.json -> every page)
         run: python3 shelf.py check && python3 test_shelf.py
+      - name: JadeFall series-name check selftest (fails if the series label rule breaks)
+        run: python3 check-jadefall-series.py --selftest
