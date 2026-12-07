@@ -119,6 +119,50 @@ class ShelfSeams(unittest.TestCase):
         for text, founding in cases.items():
             self.assertEqual(bool(shelf.FOUNDING.search(text)), founding, text)
 
+    # ---- Dawn Games hub (2026-12-07): games inside Dawn apps -------------------------
+    def _openmusic(self, products):
+        return [p for p in products if p["slug"] == "openmusic"][0]
+
+    def test_song_beat_is_on_the_games_page(self):
+        products = shelf.load()
+        self.assertTrue(self._openmusic(products).get("games"), "OpenMusic must own Song Beat in products.json")
+        with open(os.path.join(HERE, "games.html"), encoding="utf-8") as f:
+            src = f.read()
+        block = re.search(r"var APP_GAMES = \[(.*?)\];", src, re.S)
+        self.assertIsNotNone(block, "games.html lost its APP_GAMES block")
+        self.assertIn('en:"Song Beat"', block.group(1))
+        self.assertIn('id="grid-appgames"', src)
+
+    def test_app_game_edit_without_build_fails_the_gate(self):
+        products = shelf.load()
+        self._openmusic(products)["games"][0]["descEn"] = "changed"
+        self.assertEqual(self.gate(products)[0], 1)
+
+    def test_app_game_missing_field_fails(self):
+        products = shelf.load()
+        del self._openmusic(products)["games"][0]["howEn"]
+        self.assertTrue(any("games/songbeat: missing howEn" in e for e in shelf.validate(products)))
+
+    def test_app_game_must_open_inside_its_host(self):
+        products = shelf.load()
+        self._openmusic(products)["games"][0]["url"] = "https://elsewhere.dawnstudio.app/"
+        self.assertTrue(any("must open inside its host" in e for e in shelf.validate(products)))
+
+    def test_app_games_are_not_jadefall_lines(self):
+        # check-jadefall-series.py demands a JadeFall title of every shelf == "game" row;
+        # an in-app game must never become such a row.
+        products = shelf.load()
+        self.assertFalse(any(p["slug"] == "songbeat" for p in products))
+        self.assertEqual(len(shelf.games(products)), sum(1 for p in products if p["shelf"] == "game" and p["status"] != "gelled"))
+
+    def test_games_page_makes_no_forever_promise(self):
+        # Monetisation of games is OPEN (dawn-games-hub grilling): the hub must not promise
+        # games are free forever until Hector rules.
+        with open(os.path.join(HERE, "games.html"), encoding="utf-8") as f:
+            low = f.read().lower()
+        for phrase in ("free forever", "forever free", "永久免費", "永遠免費"):
+            self.assertNotIn(phrase, low)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

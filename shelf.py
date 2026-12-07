@@ -99,13 +99,23 @@ def lines(products):
             for p in products if on_site(p) and p["shelf"] == "game"]
 
 
-# page -> (block name, JS variable, generator)
+def app_games(products):
+    """Games that live inside a Dawn app (e.g. Song Beat in OpenMusic). The host product
+    owns them in products.json ("games": [...]), so they are never a second registry row
+    and never a JadeFall line (check-jadefall-series.py reads shelf == "game" only)."""
+    return [js_obj([("glyph", g["glyph"]), ("zh", g["zh"]), ("en", g["name"]), ("host", p["name"]), ("hostPage", "/open" if p["shelf"] == "open" else "/apps"),
+                    ("genreZh", g["genreZh"]), ("genreEn", g["genreEn"]), ("descZh", g["descZh"]), ("descEn", g["descEn"]),
+                    ("howZh", g["howZh"]), ("howEn", g["howEn"]), ("status", card_status(p)), ("url", g["url"]), ("keys", g["keys"])])
+            for p in products if on_site(p) for g in p.get("games", [])]
+
+
+# page -> [(block name, JS variable, generator), ...]
 TARGETS = {
-    "index.html": ("fleet", "FLEET", fleet),
-    "apps.html": ("apps", "ITEMS", lambda ps: apps(ps, ("open", "studio"))),
-    "open.html": ("open", "ITEMS", lambda ps: apps(ps, ("open",))),
-    "games.html": ("games", "ITEMS", games),
-    "jadefall.html": ("jadefall", "LINES", lines),
+    "index.html": [("fleet", "FLEET", fleet)],
+    "apps.html": [("apps", "ITEMS", lambda ps: apps(ps, ("open", "studio")))],
+    "open.html": [("open", "ITEMS", lambda ps: apps(ps, ("open",)))],
+    "games.html": [("games", "ITEMS", games), ("appgames", "APP_GAMES", app_games)],
+    "jadefall.html": [("jadefall", "LINES", lines)],
 }
 
 
@@ -123,13 +133,15 @@ def page_text(page, products):
     path = os.path.join(ROOT, page)
     with open(path, encoding="utf-8") as f:
         src = f.read()
-    name, var, gen = TARGETS[page]
-    pat = re.compile(BLOCK_RE.format(name=name), re.S)
-    m = pat.search(src) or re.compile(LEGACY_RE.format(var=var), re.S).search(src)
-    if not m:
-        raise SystemExit("FAIL %s: no @shelf block or var %s found" % (page, var))
-    block = m.group("indent") + render_block(name, var, gen(products), m.group("indent"))
-    return src, src[:m.start()] + block + src[m.end():]
+    out = src
+    for name, var, gen in TARGETS[page]:
+        pat = re.compile(BLOCK_RE.format(name=name), re.S)
+        m = pat.search(out) or re.compile(LEGACY_RE.format(var=var), re.S).search(out)
+        if not m:
+            raise SystemExit("FAIL %s: no @shelf block or var %s found" % (page, var))
+        block = m.group("indent") + render_block(name, var, gen(products), m.group("indent"))
+        out = out[:m.start()] + block + out[m.end():]
+    return src, out
 
 
 def build(products):
@@ -181,6 +193,17 @@ def validate(products):
             for k in need_game:
                 if not p.get(k):
                     errs.append("%s: missing %s" % (tag, k))
+        # Optional "games": game modes that live inside this product (one owner: the host).
+        need_app_game = ("slug", "name", "zh", "glyph", "genreEn", "genreZh", "descEn", "descZh", "howEn", "howZh", "url", "keys")
+        for g in p.get("games", []) or []:
+            gtag = "%s/games/%s" % (tag, g.get("slug") or "?")
+            for k in need_app_game:
+                if not g.get(k):
+                    errs.append("%s: missing %s" % (gtag, k))
+            if g.get("url") and slug_of(re.sub(r"^https?://", "", g["url"])) != slug_of(p["domain"]):
+                errs.append("%s: url %r must open inside its host %s" % (gtag, g["url"], p["domain"]))
+            if p["shelf"] == "game":
+                errs.append("%s: a JadeFall line cannot host games; give the game its own row" % gtag)
         # Optional "source": the repo@commit that serves this domain, when it is not
         # the obvious one (e.g. jadefall = a frozen deploy of a repo that moved on).
         if "source" in p and not re.match(r"[\w.-]+/[\w.-]+@[0-9a-f]{7,40}\b", p["source"] or ""):

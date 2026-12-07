@@ -17,7 +17,23 @@
    "status": "live",
    "descEn": "Free music listening and sharing — tell the AI what you feel like, get the playlist.",
    "descZh": "免費聽歌、分享音樂嘅平台 — 你同 AI 講想聽咩，歌單就嚟。",
-   "keys": "openmusic 音樂 聽歌 music"
+   "keys": "openmusic 音樂 聽歌 music",
+   "games": [
+    {
+     "slug": "songbeat",
+     "name": "Song Beat",
+     "zh": "Song Beat 節奏遊戲",
+     "glyph": "拍",
+     "genreEn": "Rhythm game",
+     "genreZh": "節奏遊戲",
+     "descEn": "Tap the lanes in time with any song you play — notes follow the lyrics, every lane is also an instrument. Four difficulties up to Hell.",
+     "descZh": "任何一首歌播放時跟住節拍撳：音符跟歌詞流落嚟，每條軌同時係一件樂器。四級難度，最高地獄。",
+     "howEn": "Open OpenMusic, play a song, then tap Game in Now Playing.",
+     "howZh": "打開 OpenMusic，播一首歌，喺播放中頁面撳「遊戲」。",
+     "url": "https://openmusic.dawnstudio.app/",
+     "keys": "song beat songbeat rhythm 節奏 音樂遊戲 music game openmusic"
+    }
+   ]
   },
   {
    "slug": "openteacher",

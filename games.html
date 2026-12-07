@@ -143,7 +143,7 @@
     </div>
 
     <h1>Dawn Studio <span class="accent" data-i18n="pageTitle">Games</span></h1>
-    <p class="lede" data-i18n="lede">Twelve games, one world. Every JadeFall line is live on its own site — pick a door and you are playing. Each card also links into the JadeFall universe hub, where the line's place in the world is written down.</p>
+    <p class="lede" data-i18n="lede">Twelve games, one world — every JadeFall line is live on its own site; pick a door and you are playing. Below them, the games built into Dawn apps. Each JadeFall card also links into the universe hub, where the line's place in the world is written down.</p>
     <div class="counts" id="counts"></div>
 
     <div class="toolbar">
@@ -171,6 +171,15 @@
         <span class="sec-count" id="count-games"></span>
       </div>
       <div class="grid" id="grid-games"></div>
+    </section>
+
+    <section id="sec-appgames" aria-labelledby="appgames-title">
+      <div class="sec-head">
+        <h2 id="appgames-title" data-i18n="appTitle">Games inside Dawn apps</h2>
+        <span class="sec-sub" data-i18n="appSub">Play modes built into a Dawn app — open the app and you are in</span>
+        <span class="sec-count" id="count-appgames"></span>
+      </div>
+      <div class="grid" id="grid-appgames"></div>
     </section>
 
     <div class="empty" id="empty"><span data-i18n="empty">Nothing matches — try a different keyword.</span></div>
@@ -221,13 +230,20 @@
       { glyph:"甲", zh:"金縷玉甲", en:"Goldenseam", domain:"goldenseam.dawnstudio.app", anchor:"goldenseam", genreZh:"機甲決鬥", genreEn:"Mech-armour duels", descZh:"鑄造傳說中嘅金縷玉甲：一片玉一片金，砌出最強防線。", descEn:"Forge the legendary jade armour sewn with gold thread, plate by plate.", status:"live", url:"https://goldenseam.dawnstudio.app/", keys:"金縷玉甲 goldenseam 裝備 鑄造 armour forge" }
     ];
     /* @shelf:end games */
+    /* @shelf:begin appgames - GENERATED from products.json by shelf.py; do not hand-edit */
+    var APP_GAMES = [
+      { glyph:"拍", zh:"Song Beat 節奏遊戲", en:"Song Beat", host:"OpenMusic", hostPage:"/open", genreZh:"節奏遊戲", genreEn:"Rhythm game", descZh:"任何一首歌播放時跟住節拍撳：音符跟歌詞流落嚟，每條軌同時係一件樂器。四級難度，最高地獄。", descEn:"Tap the lanes in time with any song you play — notes follow the lyrics, every lane is also an instrument. Four difficulties up to Hell.", howZh:"打開 OpenMusic，播一首歌，喺播放中頁面撳「遊戲」。", howEn:"Open OpenMusic, play a song, then tap Game in Now Playing.", status:"live", url:"https://openmusic.dawnstudio.app/", keys:"song beat songbeat rhythm 節奏 音樂遊戲 music game openmusic" }
+    ];
+    /* @shelf:end appgames */
 
     var COPY = {
       en: {
         pageTitle: "Games",
-        lede: "Twelve games, one world. Every JadeFall line is live on its own site — pick a door and you are playing. Each card also links into the JadeFall universe hub, where the line's place in the world is written down.",
+        lede: "Twelve games, one world — every JadeFall line is live on its own site; pick a door and you are playing. Below them, the games built into Dawn apps. Each JadeFall card also links into the universe hub, where the line's place in the world is written down.",
         gamesTitle: "Games — The JadeFall Series",
         gamesSub: "Twelve games in the JadeFall world",
+        appTitle: "Games inside Dawn apps",
+        appSub: "Play modes built into a Dawn app — open the app and you are in",
         fAll: "All", fLive: "Live", fTrial: "Preview",
         searchPh: "Search games…",
         empty: "Nothing matches — try a different keyword.",
@@ -241,9 +257,11 @@
       },
       zh: {
         pageTitle: "遊戲",
-        lede: "十二款遊戲，一個世界。玉降每一條線都喺自己個站上線 — 揀一道門，入去就玩得。每張卡仲連去玉降宇宙 hub，寫明嗰條線喺世界入面嘅位置。",
+        lede: "十二款遊戲，一個世界 — 玉降每一條線都喺自己個站上線，揀一道門，入去就玩得。下面再列做咗入 Dawn App 嘅遊戲。每張玉降卡仲連去宇宙 hub，寫明嗰條線喺世界入面嘅位置。",
         gamesTitle: "遊戲 — 玉降系列",
         gamesSub: "玉降世界旗下十二款遊戲",
+        appTitle: "Dawn App 入面嘅遊戲",
+        appSub: "做咗入 Dawn App 嘅玩法 — 打開個 App 就玩得",
         fAll: "全部", fLive: "已上線", fTrial: "試玩中",
         searchPh: "搜尋遊戲名…",
         empty: "搵唔到符合嘅項目 — 試下另一個關鍵字。",
@@ -284,22 +302,44 @@
         "<div class='card-foot'>" + foot + "</div></article>";
     }
 
+    function appCardHTML(it) {
+      var S = COPY[lang], zh = lang === "zh";
+      var title = esc(zh ? it.zh : it.en) + (it.zh !== it.en && !zh ? " <span class='sub'>" + esc(it.zh.replace(it.en, "").trim()) + "</span>" : "");
+      var foot = "<a class='go' href='" + esc(it.url) + "' target='_blank' rel='noopener'>" + S.go + " <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg></a>" +
+        "<a class='hub' href='" + esc(it.hostPage) + "'>" + esc(it.host) + "</a>";
+      return "<article class='card' data-kind='game' data-status='" + it.status + "' title='" + esc(zh ? it.descZh : it.descEn) + "' data-keys='" + esc((it.keys + " " + it.zh + " " + it.en + " " + it.host).toLowerCase()) + "'>" +
+        "<div class='card-top'><div class='glyph'>" + esc(it.glyph) + "</div>" +
+        "<span class='status " + it.status + "'>" + S[it.status] + "</span></div>" +
+        "<h3>" + title + "</h3>" +
+        "<p class='genre'>" + esc(zh ? it.genreZh : it.genreEn) + "</p>" +
+        "<p class='domain'>" + esc(it.host) + "</p>" +
+        "<p class='desc'>" + esc(zh ? it.howZh : it.howEn) + "</p>" +
+        "<div class='card-foot'>" + foot + "</div></article>";
+    }
+
     function render() {
       document.getElementById("grid-games").innerHTML = ITEMS.map(cardHTML).join("");
-      var live = ITEMS.filter(function (i) { return i.status !== "dev"; }).length;
-      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, live);
+      document.getElementById("grid-appgames").innerHTML = APP_GAMES.map(appCardHTML).join("");
+      var all = ITEMS.concat(APP_GAMES);
+      var live = all.filter(function (i) { return i.status !== "dev"; }).length;
+      document.getElementById("counts").innerHTML = COPY[lang].counts(all.length, live);
       applyFilter();
     }
 
     function applyFilter() {
       var q = document.getElementById("q").value.trim().toLowerCase();
       var visible = 0;
-      Array.prototype.forEach.call(document.getElementById("grid-games").children, function (card) {
-        var ok = (filter === "all" || card.getAttribute("data-status") === filter) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
-        card.classList.toggle("hidden", !ok);
-        if (ok) visible++;
+      ["games", "appgames"].forEach(function (id) {
+        var shown = 0;
+        Array.prototype.forEach.call(document.getElementById("grid-" + id).children, function (card) {
+          var ok = (filter === "all" || card.getAttribute("data-status") === filter) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
+          card.classList.toggle("hidden", !ok);
+          if (ok) shown++;
+        });
+        document.getElementById("count-" + id).textContent = shown + " " + COPY[lang].shown;
+        document.getElementById("sec-" + id).classList.toggle("hidden", shown === 0);
+        visible += shown;
       });
-      document.getElementById("count-games").textContent = visible + " " + COPY[lang].shown;
       document.getElementById("empty").classList.toggle("show", visible === 0);
     }
 

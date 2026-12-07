@@ -5,7 +5,7 @@
 ## Pages
 
 - [Home](https://dawnstudio.app/): the app shelf and open-source libraries
-- [Games](https://dawnstudio.app/games): every JadeFall game — twelve lines, each live on its own site
+- [Games](https://dawnstudio.app/games): every JadeFall game — twelve lines, each live on its own site — plus games built into Dawn apps (Song Beat in OpenMusic)
 - [Apps](https://dawnstudio.app/apps): the software shelf — the Open Series and Dawn originals
 - [JadeFall](https://dawnstudio.app/jadefall): the JadeFall universe hub — the world, and the twelve lines' place in it
 - [Open Series](https://dawnstudio.app/open): every Open* product and the idea behind them
