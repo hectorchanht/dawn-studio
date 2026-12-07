@@ -305,7 +305,8 @@
    "status": "live",
    "descEn": "The sky is leaking — drag the fallen jade, chain combos, stitch heaven shut. The first JadeFall game and the universe's front door.",
    "descZh": "天漏咗 — 拖動跌落嚟嘅玉、連鎖組合、將個天補返好。玉降第一隻遊戲，亦係成個宇宙嘅大門。",
-   "keys": "jadefall 玉降 game universe"
+   "keys": "jadefall 玉降 game universe",
+   "source": "hectorchanht/jadefall@84c229f (frozen deploy, 2026-11-17; that repo's main has since become the source of orbfall.dawnstudio.app, so do not redeploy jadefall from main)"
   },
   {
    "slug": "globalnewsshorts",

@@ -181,6 +181,10 @@ def validate(products):
             for k in need_game:
                 if not p.get(k):
                     errs.append("%s: missing %s" % (tag, k))
+        # Optional "source": the repo@commit that serves this domain, when it is not
+        # the obvious one (e.g. jadefall = a frozen deploy of a repo that moved on).
+        if "source" in p and not re.match(r"[\w.-]+/[\w.-]+@[0-9a-f]{7,40}\b", p["source"] or ""):
+            errs.append("%s: source %r must start owner/repo@<commit sha>" % (tag, p.get("source")))
         if p.get("descZh") and not re.search(r"[一-鿿]", p["descZh"]):
             errs.append("%s: descZh has no Chinese text" % tag)
     return errs
