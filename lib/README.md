@@ -10,4 +10,4 @@ Rules: add a monster or terrain here before any game uses it; no emoji and no si
 
 Check: `node lib/check-libs.js` and `node lib/dawn-space/v1/dawn-space.test.js` (both run in the dawn-gate workflow).
 
-Consumers: Night Watcher (nightwatcher.dawnstudio.app) — glyph, map. OpenInsurance, OpenDeFi — space.
+Consumers: Night Watcher (nightwatcher.dawnstudio.app) — glyph, map. OpenInsurance, OpenDeFi (checklist Space), OpenHealth (shared store under its own appointment sheet) — space.
