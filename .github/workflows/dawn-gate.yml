@@ -28,6 +28,8 @@ jobs:
         run: python3 check-toast-accent.py
       - name: Shared Dawn libs seam check (lib/dawn-glyph, lib/dawn-map)
         run: node lib/check-libs.js
+      - name: Dawn Space shared module seam tests (lib/dawn-space)
+        run: node lib/dawn-space/v1/dawn-space.test.js
 
   shelf:
     # Own job so it reports even while another dawn-gate step is red.
