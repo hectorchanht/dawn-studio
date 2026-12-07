@@ -78,6 +78,14 @@ class ShelfSeams(unittest.TestCase):
         self.assertTrue(any("status 'shipped'" in e for e in errs), errs)
         self.assertTrue(any("not CamelCase" in e for e in errs), errs)
 
+    def test_source_must_name_repo_at_commit(self):
+        products = shelf.load()
+        jf = next(p for p in products if p["slug"] == "jadefall")
+        self.assertRegex(jf["source"], r"^hectorchanht/jadefall@84c229f")
+        products[0] = dict(products[0], source="the jadefall repo")
+        errs = shelf.validate(products)
+        self.assertTrue(any("must start owner/repo@" in e for e in errs), errs)
+
     def test_gelled_stays_off_shelf(self):
         products = shelf.load()
         products[0] = dict(products[0], status="gelled")
