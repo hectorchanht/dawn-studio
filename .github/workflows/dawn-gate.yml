@@ -32,6 +32,8 @@ jobs:
         run: node lib/check-libs.js
       - name: Dawn Space shared module seam tests (lib/dawn-space)
         run: node lib/dawn-space/v1/dawn-space.test.js
+      - name: Dawn Focus Lock seam tests (lib/dawn-focus-lock — GAME FOCUS LOCK rule)
+        run: node lib/dawn-focus-lock/v1/dawn-focus-lock.test.js
 
   shelf:
     # Own job so it reports even while another dawn-gate step is red.
