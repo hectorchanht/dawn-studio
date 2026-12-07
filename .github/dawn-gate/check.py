@@ -20,7 +20,13 @@ import sys
 # dawnstudio.app/changelog.md for subscribers). It is approved here so
 # public product documents and internal markdown stay separate classes;
 # the ban on every other non-README markdown is unchanged.
-EXTRA_ALLOWED_MD = ["changelog.md"]
+# APPROVED PUBLIC DOCUMENT: pricing.md (repo root) is not internal content
+# either - it is the markdown face of the public pricing page (pricing.html /
+# pricing.json / pricing.md, served live at dawnstudio.app/pricing.md as
+# text/markdown for agents and readers). Approved the same way as
+# changelog.md; the internal-md ban on everything else is unchanged and is
+# pinned by test_dawn_gate.py.
+EXTRA_ALLOWED_MD = ["changelog.md", "pricing.md"]
 KEEP_PREFIXES = []
 EXTRA_ALLOWED_DOTDIRS = []
 

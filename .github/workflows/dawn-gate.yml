@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run Dawn Gate check
         run: python3 .github/dawn-gate/check.py .
+      - name: Dawn Gate seam tests (approved public md pass, any other md fails)
+        run: python3 test_dawn_gate.py
       - name: Blog seam check (cards, index links, sitemap)
         run: python3 check-blog.py
       - name: OpenBlog gate (index + sitemap generated from blog/posts.json, every post card valid)
