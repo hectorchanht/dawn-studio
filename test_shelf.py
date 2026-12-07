@@ -133,6 +133,16 @@ class ShelfSeams(unittest.TestCase):
         self.assertIn('en:"Song Beat"', block.group(1))
         self.assertIn('id="grid-appgames"', src)
 
+    def test_song_beat_card_deep_links_into_the_game(self):
+        # OpenMusic's `?game=songbeat` deep link (openmusic src/lib/services/game-deep-link.ts,
+        # GAME_LINKS) opens Now Playing on Song Beat with focus lock on. Drop the param and the
+        # hub card silently falls back to "open the app and find the game yourself".
+        products = shelf.load()
+        url = self._openmusic(products)["games"][0]["url"]
+        self.assertEqual(url, "https://openmusic.dawnstudio.app/?game=songbeat")
+        with open(os.path.join(HERE, "games.html"), encoding="utf-8") as f:
+            self.assertIn("openmusic.dawnstudio.app/?game=songbeat", f.read())
+
     def test_app_game_edit_without_build_fails_the_gate(self):
         products = shelf.load()
         self._openmusic(products)["games"][0]["descEn"] = "changed"
