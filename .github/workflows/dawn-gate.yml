@@ -34,7 +34,7 @@ jobs:
         run: node lib/dawn-space/v1/dawn-space.test.js
       - name: Dawn Focus Lock seam tests (lib/dawn-focus-lock — GAME FOCUS LOCK rule)
         run: node lib/dawn-focus-lock/v1/dawn-focus-lock.test.js
-      - name: Dawn Game Settings seam tests (lib/dawn-game-settings — 遊戲畫面第一法: non-play behind one ⚙)
+      - name: "Dawn Game Settings seam tests (lib/dawn-game-settings — 遊戲畫面第一法, non-play behind one ⚙)"
         run: node lib/dawn-game-settings/v1/dawn-game-settings.test.js
 
   shelf:
