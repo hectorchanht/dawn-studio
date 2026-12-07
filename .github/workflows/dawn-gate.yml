@@ -26,6 +26,8 @@ jobs:
         run: python3 check-media-card.py
       - name: Toast accent border check (all pages)
         run: python3 check-toast-accent.py
+      - name: Canon anchor check (every /canon <h2> keeps a stable id; OpenVehicle links to them)
+        run: python3 check-canon-anchors.py --selftest && python3 check-canon-anchors.py
       - name: Shared Dawn libs seam check (lib/dawn-glyph, lib/dawn-map)
         run: node lib/check-libs.js
 
