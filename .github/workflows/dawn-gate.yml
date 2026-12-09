@@ -34,6 +34,8 @@ jobs:
         run: node lib/dawn-space/v1/dawn-space.test.js
       - name: Dawn Focus Lock seam tests (lib/dawn-focus-lock — GAME FOCUS LOCK rule)
         run: node lib/dawn-focus-lock/v1/dawn-focus-lock.test.js
+      - name: Dawn Focus Lock fleet-check selftest (a game that copies the lock instead of mounting the shared lib fails)
+        run: node lib/dawn-focus-lock/v1/fleet-check.js --selftest
       - name: "Dawn Game Settings seam tests (lib/dawn-game-settings — 遊戲畫面第一法, non-play behind one ⚙)"
         run: node lib/dawn-game-settings/v1/dawn-game-settings.test.js
 

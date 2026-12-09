@@ -1,0 +1,8 @@
+{
+  "exempt": {
+    "jadefall": "series hub page (links to the games), no play surface"
+  },
+  "pending": {
+    "nighthunt": "REGRESSED 2026-12-07: the lock shipped in ce46b8a was wiped by the nightly wave export (WAVE-137 da304c4), whose source artifact yu-jiang-ye-lie-jadefall-arena lives on the Muse VM. Fix there: mount this shared lib in the artifact so every wave keeps it. Board todo: dawn-focus-lock-shared-layer-2026-12-07."
+  }
+}

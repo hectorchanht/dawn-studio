@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [products.json, shelf.py, check-jadefall-series.py]
+    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**]
 
 jobs:
   probe:
@@ -23,3 +23,6 @@ jobs:
       - name: JadeFall series name on every game's live landing + manifest
         if: always()
         run: python3 check-jadefall-series.py
+      - name: Every shelf game mounts the ONE shared Dawn Focus Lock (no vendored / private copies)
+        if: always()
+        run: node lib/dawn-focus-lock/v1/fleet-check.js
