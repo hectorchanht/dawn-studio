@@ -109,23 +109,40 @@
   
 .lang-switch{flex-wrap:wrap;row-gap:3px}
 </style>
+<!--dawn-chrome:style-->
+<style data-dawn-chrome="style" data-v="1">
+header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:var(--dawn-max,1080px);min-height:0;margin:0 auto;padding:14px var(--dawn-pad,20px);background:transparent;color:inherit;font:inherit;border:0;flex:none}
+header.dawn-header[data-dawn-chrome]{margin-bottom:var(--dawn-gap,0);border-bottom:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent))}
+.dawn-header__inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;min-height:44px}
+.dawn-header[data-dawn-chrome] .dawn-header__brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.dawn-header__brand img{width:32px;height:32px;border-radius:8px;flex:none}
+.dawn-header__nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a:hover,.dawn-header[data-dawn-chrome] .dawn-header__nav a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-header__actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+@media (max-width:640px){.dawn-header__nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bottom:40px;border-top:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent));font-size:.875rem;line-height:1.6}
+.dawn-footer__inner{display:flex;flex-direction:column;gap:10px}
+.dawn-footer[data-dawn-chrome] p{margin:0;color:inherit}
+.dawn-footer__links,.dawn-footer__fleet{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}
+.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none}
+.dawn-footer[data-dawn-chrome] a:hover,.dawn-footer[data-dawn-chrome] a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-footer[data-dawn-chrome] .dawn-footer__fleet a:first-child{font-weight:700;opacity:.9}
+.dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
+</style>
+<!--/dawn-chrome:style-->
 </head>
 <body>
   <main>
-    <div class="topbar">
-      <a class="back" href="/blog">← Blog</a>
-      <nav class="topnav" aria-label="Dawn Studio">
-        <a href="/games">Games</a>
-        <a href="/apps">Apps</a>
-        <a href="/jadefall">JadeFall</a>
-        <a href="/open">Open Series</a>
-        <a href="/treasures">Treasures</a>
-        <a href="/examples">Examples</a>
-        <a href="/changelog">Changelog</a>
-        <a href="/blog">Blog</a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="yue" aria-pressed="false">粵語</button><button type="button" data-lang="cmn" aria-pressed="false">普通話（繁）</button><button type="button" data-lang="cmns" aria-pressed="false">普通話（簡）</button></div>
-    </div>
+    <!--dawn-chrome:header-->
+<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line);--dawn-gap:40px">
+  <div class="dawn-header__inner">
+    <a class="dawn-header__brand" href="/" aria-label="Dawn Studio home"><img src="/logo.png" alt="" width="32" height="32"><span>Dawn Studio</span></a>
+    <nav class="dawn-header__nav" aria-label="Dawn Studio"><a href="/games">Games</a><a href="/apps">Apps</a><a href="/jadefall">JadeFall</a><a href="/open">Open Series</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a></nav>
+    <div class="dawn-header__actions"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="yue" aria-pressed="false">粵語</button><button type="button" data-lang="cmn" aria-pressed="false">普通話（繁）</button><button type="button" data-lang="cmns" aria-pressed="false">普通話（簡）</button></div></div>
+  </div>
+</header>
+<!--/dawn-chrome:header-->
     <article>
       <p class="kicker"><time datetime="2026-10-07"><span class="i18n-en">Oct 7, 2026</span><span class="i18n-yue" hidden>2026 年 10 月 7 日</span><span class="i18n-cmn" hidden>2026 年 10 月 7 日</span><span class="i18n-cmns" hidden>2026 年 10 月 7 日</span></time></p>
       <h1 class="i18n-en">Muse ships while I sleep</h1>
@@ -369,20 +386,16 @@
 <p><em>2026 年 11 月 16 日更新 — 数字已修正为完整的 10 月 1–7 日期间，以 GitHub commits API 计算。</em></p>
 </div>
     </article>
-    <footer>
-      <p>© 2026 Dawn Studio</p>
-      <a href="/">Home</a>
-      <a href="/games">Games</a>
-      <a href="/apps">Apps</a>
-      <a href="/jadefall">JadeFall</a>
-      <a href="/open">Open Series</a>
-      <a href="/treasures">Treasures</a>
-      <a href="/examples">Examples</a>
-      <a href="/changelog">Changelog</a>
-      <a href="/blog">Blog</a>
-      <a href="/canon">Canon</a>
-      <a href="/privacy.html">Privacy</a>
-    </footer>
+    <!--dawn-chrome:footer-->
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line);--dawn-gap:40px">
+  <div class="dawn-footer__inner">
+    <p class="dawn-footer__product"><strong>Dawn Studio</strong> · Small tools. Real life.</p>
+    <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/canon">Canon</a></nav>
+    <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
+    <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
+  </div>
+</footer>
+<!--/dawn-chrome:footer-->
   </main>
   <script src="/blog/lang.js"></script>
 <!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->

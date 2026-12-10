@@ -1,0 +1,158 @@
+{
+  "$schema-note": "Props for the shared Dawn chrome on dawnstudio.app. Component: lib/dawn-chrome/v1/dawn-chrome.mjs. Edit props here, then: node lib/dawn-chrome/v1/dawn-chrome.mjs sync .  (gateway.html is excluded: Dawn Free Port is its own product surface.)",
+  "site": "dawnstudio.app",
+  "brand": {
+    "name": "Dawn Studio",
+    "href": "/",
+    "logo": "/logo.png"
+  },
+  "accent": "var(--theme)",
+  "line": "var(--line)",
+  "maxWidth": "none",
+  "inset": "0",
+  "header": {
+    "nav": [
+      {
+        "href": "/games",
+        "label": "Games"
+      },
+      {
+        "href": "/apps",
+        "label": "Apps"
+      },
+      {
+        "href": "/jadefall",
+        "label": "JadeFall"
+      },
+      {
+        "href": "/open",
+        "label": "Open Series"
+      },
+      {
+        "href": "/treasures",
+        "label": "Treasures"
+      },
+      {
+        "href": "/examples",
+        "label": "Examples"
+      },
+      {
+        "href": "/changelog",
+        "label": "Changelog"
+      },
+      {
+        "href": "/blog",
+        "label": "Blog"
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "<strong>Dawn Studio</strong> · Small tools. Real life.",
+    "links": [
+      {
+        "href": "/jadefall",
+        "label": "JadeFall"
+      },
+      {
+        "href": "/treasures",
+        "label": "Treasures"
+      },
+      {
+        "href": "/examples",
+        "label": "Examples"
+      },
+      {
+        "href": "/canon",
+        "label": "Canon"
+      }
+    ]
+  },
+  "adopt": {
+    "header": [
+      "<div class=\"topbar\"[^>]*>",
+      "<nav class=\"topnav\"[^>]*>"
+    ]
+  },
+  "exclude": [
+    "blog/canon-night.html"
+  ],
+  "pages": [
+    {
+      "path": "index.html",
+      "adopt": {
+        "header": [
+          "<header class=\"utility\"[^>]*>",
+          "<nav class=\"topnav\"[^>]*>"
+        ]
+      },
+      "override": {
+        "header": {
+          "actions": "<div class=\"lang-switch\" role=\"group\" aria-label=\"Language\"><button type=\"button\" data-lang=\"en\" aria-pressed=\"true\">EN</button><button type=\"button\" data-lang=\"zh\" aria-pressed=\"false\">繁中</button></div>"
+        }
+      }
+    },
+    "apps.html",
+    "games.html",
+    "jadefall.html",
+    "open.html",
+    "treasures.html",
+    "examples.html",
+    "thorn.html",
+    "changelog.html",
+    {
+      "path": "blog.html",
+      "override": {
+        "header": {
+          "actions": "@blogLang"
+        },
+        "gap": "40px"
+      }
+    },
+    {
+      "path": "blog/*.html",
+      "override": {
+        "header": {
+          "actions": "@blogLang"
+        },
+        "gap": "40px"
+      }
+    },
+    {
+      "path": "blog/canon-night.html",
+      "override": {
+        "gap": "40px"
+      }
+    },
+    {
+      "path": "canon.html",
+      "adopt": {
+        "header": "<nav class=\"topnav\"[^>]*>"
+      }
+    },
+    {
+      "path": "privacy.html",
+      "adopt": {
+        "header": "<nav class=\"topnav\"[^>]*>"
+      }
+    },
+    {
+      "path": "404.html",
+      "adopt": {
+        "header": "<nav class=\"topnav\"[^>]*>"
+      }
+    },
+    {
+      "path": "pricing.html",
+      "adopt": {
+        "header": "<nav class=\"topnav\"[^>]*>"
+      }
+    }
+  ],
+  "fragments": {
+    "blogLang": "<div class=\"lang-switch\" role=\"group\" aria-label=\"Language\"><button type=\"button\" data-lang=\"en\" aria-pressed=\"true\">EN</button><button type=\"button\" data-lang=\"yue\" aria-pressed=\"false\">粵語</button><button type=\"button\" data-lang=\"cmn\" aria-pressed=\"false\">普通話（繁）</button><button type=\"button\" data-lang=\"cmns\" aria-pressed=\"false\">普通話（簡）</button></div>"
+  },
+  "previews": {
+    "header": "chrome/header.html",
+    "footer": "chrome/footer.html"
+  }
+}

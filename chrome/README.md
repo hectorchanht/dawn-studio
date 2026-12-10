@@ -1,17 +1,17 @@
 # Unified chrome — single source
 
-`header.html` (the site topnav) and `footer.html` in this folder are the
-CANONICAL chrome for dawnstudio.app. Every page of the site embeds a copy of
-these exact blocks:
+Every dawnstudio.app page's header, footer and chrome CSS come from ONE shared
+component: `lib/dawn-chrome/v1/dawn-chrome.mjs` (served to the whole fleet at
+https://dawnstudio.app/lib/dawn-chrome/v1/dawn-chrome.mjs). This site's props
+(brand, nav, footer links, per-page actions) live in `/dawn-chrome.json`.
 
-- header: index.html, apps.html, games.html, jadefall.html, open.html, treasures.html, thorn.html, blog.html,
-  blog/*.html, changelog.html, examples.html, canon.html, privacy.html, 404.html
-- footer: same list
-- EXCLUDED: gateway.html (Dawn Free Port is a separate product surface with
-  its own chrome) and this chrome/ folder itself.
+Pages carry marker regions (`<!--dawn-chrome:header-->` …) whose contents are
+generated. Never hand-edit them:
 
-Static hosting has no includes, so pages carry embedded copies. When the
-chrome changes: edit the fragment here FIRST, then re-apply it to every page
-above in the same commit. Run `python3 chrome/check_chrome.py` — it diffs the
-embedded header/footer of every page against these fragments and fails on
-drift. A page whose chrome differs from the fragment is a defect.
+    node lib/dawn-chrome/v1/dawn-chrome.mjs sync .    # after editing props or the component
+    node lib/dawn-chrome/v1/dawn-chrome.mjs check .   # CI gate: fails on drift or hand-rolled chrome
+
+`header.html` and `footer.html` in this folder are generated reference renders
+of the component (written by `sync`, verified by `check`). `check_chrome.py`
+is a thin wrapper around `check`. EXCLUDED: gateway.html (Dawn Free Port is a
+separate product surface with its own chrome).

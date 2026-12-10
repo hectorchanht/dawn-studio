@@ -40,6 +40,10 @@ jobs:
         run: node lib/dawn-focus-lock/v1/fleet-check.js --selftest
       - name: "Dawn Game Settings seam tests (lib/dawn-game-settings — 遊戲畫面第一法, non-play behind one ⚙)"
         run: node lib/dawn-game-settings/v1/dawn-game-settings.test.js
+      - name: Dawn Chrome seam tests (lib/dawn-chrome — one shared header/footer; drift, hand-rolled chrome and stale fleet entries each fail)
+        run: node lib/dawn-chrome/v1/dawn-chrome.mjs selftest
+      - name: Dawn Chrome check (every dawnstudio.app page carries the shared chrome, no hand-rolled header/footer)
+        run: node lib/dawn-chrome/v1/dawn-chrome.mjs check .
       - name: Dawn 404 seam tests (lib/dawn-404 — one shared not-found page, HTTP 404 + not_found beacon)
         run: node lib/dawn-404/v1/dawn-404.test.js
       - name: Dawn 404 fleet-check selftest (soft-200, private page, copied stub and stale list entries each fail)

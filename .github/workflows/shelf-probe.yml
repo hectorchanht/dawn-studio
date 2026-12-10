@@ -29,3 +29,6 @@ jobs:
       - name: Every shelf product answers an unknown path with HTTP 404 + the ONE shared Dawn 404 page
         if: always()
         run: node lib/dawn-404/v1/fleet-check.js
+      - name: Every adopted surface serves the ONE shared Dawn Chrome live; every other one is listed with its reason
+        if: always()
+        run: node lib/dawn-chrome/v1/dawn-chrome.mjs live
