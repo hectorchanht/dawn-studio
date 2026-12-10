@@ -22,6 +22,15 @@
         "/treasures",
         "/pricing"
       ]
+    },
+    "hectorchan": {
+      "repo": "hectorchan.com",
+      "livePages": [
+        "/",
+        "/blog/",
+        "/blog/hackathon",
+        "/privacy.html"
+      ]
     }
   },
   "pending": {
@@ -93,8 +102,7 @@
     "starbreaker": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
     "strangedocs": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "sunchaser": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "zhconvert": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "hectorchan": "hectorchan.com personal site: adopt next (Instance 1) — board todo dawn-chrome-fleet-rollout"
+    "zhconvert": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout"
   },
   "exempt": {}
 }
