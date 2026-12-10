@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 
-PINNED_MD5 = "f61d1262c02d3900ba40eb2a0e4f62f3"  # v1.2.0, dawn-analytics 6c342fc
+PINNED_MD5 = "c0c2b2e5f584631c3879eff2564a98f0"  # v1.3.0, dawn-analytics 131f875
 START = "/* Dawn Game Analytics — shared fleet module"
 END = re.compile(r"^\}\)\(\);?[ \t]*$", re.M)
 
