@@ -38,6 +38,42 @@
       "livePages": [
         "/"
       ]
+    },
+    "opengoogle": {
+      "repo": "opengoogle",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openbible": {
+      "repo": "openbible",
+      "livePages": [
+        "/"
+      ]
+    },
+    "opencanon": {
+      "repo": "opencanon",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openhealth": {
+      "repo": "openhealth",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openlaw": {
+      "repo": "openlaw",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openvehicle": {
+      "repo": "openvehicle",
+      "livePages": [
+        "/"
+      ]
     }
   },
   "pending": {
@@ -63,22 +99,17 @@
     "onespends": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openacademy": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openai": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openbible": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openblog": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openbook": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "opencanon": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openclassics": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "opendefi": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "opendo": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openearth": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openfaker": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openfuture": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "opengoogle": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openhealth": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openhistory": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openinsurance": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openlanguage": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openlaw": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openlove": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openmath": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openmetaphysics": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
@@ -99,7 +130,6 @@
     "opent1": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openteacher": "branch dawn-chrome ready in hectorchanht/openteacher (App.svelte header+footer, index.html style, canon/ footer; build gate fetches the component). Ships by Pages direct upload — needs `npm run build` + wrangler deploy with the Cloudflare token; then move to adopted with spa:true — board todo dawn-chrome-fleet-rollout",
     "opentriad": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openvehicle": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "orbfall": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
     "ownerledgr": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "pactbound": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
