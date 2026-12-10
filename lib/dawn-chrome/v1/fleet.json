@@ -188,52 +188,127 @@
       "livePages": [
         "/"
       ]
+    },
+    "openmath": {
+      "repo": "openmath",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openmetaphysics": {
+      "repo": "openmetaphysics",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openmirror": {
+      "repo": "openmirror",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openblog": {
+      "repo": "openblog",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openlanguage": {
+      "repo": "openlanguage",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openschool": {
+      "repo": "openschool",
+      "livePages": [
+        "/"
+      ]
+    },
+    "opensecret": {
+      "repo": "opensecret",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openshort": {
+      "repo": "openshort",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openstory": {
+      "repo": "openstory",
+      "livePages": [
+        "/"
+      ]
+    },
+    "opent1": {
+      "repo": "opent1",
+      "livePages": [
+        "/"
+      ]
+    },
+    "nighthunt": {
+      "repo": "nighthunt",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openclassics": {
+      "repo": "openclassics",
+      "livePages": [
+        "/"
+      ]
+    },
+    "onespends": {
+      "repo": "onespends",
+      "livePages": [
+        "/",
+        "/tour",
+        "/guides",
+        "/value"
+      ]
+    },
+    "openpaper": {
+      "repo": "openpaper",
+      "livePages": [
+        "/",
+        "/papers/canon-pipeline",
+        "/papers/cold-gas-giant"
+      ]
     }
   },
   "pending": {
-    "beastbrawl": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "emberhaven": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "fireandhope": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "globalnewsshorts": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "godsgambit": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "goldenseam": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "holdr": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "huntsteals": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "jadefall": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "moneyrate": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "nightdetective": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "nighthunt": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "nightwatcher": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "numerology": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "onespends": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openai": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openblog": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openclassics": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openlanguage": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openlove": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openmath": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openmetaphysics": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openmirror": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openmovies": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openmusic": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "opennews": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openpaper": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openq": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openschool": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "opensecret": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openshort": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openstory": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "opent1": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openteacher": "branch dawn-chrome ready in hectorchanht/openteacher (App.svelte header+footer, index.html style, canon/ footer; build gate fetches the component). Ships by Pages direct upload — needs `npm run build` + wrangler deploy with the Cloudflare token; then move to adopted with spa:true — board todo dawn-chrome-fleet-rollout",
-    "orbfall": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "ownerledgr": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "pactbound": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "pennyvest": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "realufo": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "starbreaker": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "strangedocs": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "sunchaser": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "zhconvert": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout"
+    "beastbrawl": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "emberhaven": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "fireandhope": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "globalnewsshorts": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "godsgambit": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "goldenseam": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "holdr": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "huntsteals": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "jadefall": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "moneyrate": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "nightdetective": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "nightwatcher": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "numerology": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "openai": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "openlove": "adopted on branch dawn-chrome @ 7274c76 (check OK); the Pages project is direct-upload (no git integration), so it needs the Dawn Cloudflare token to deploy — board todo dawn-chrome-fleet-rollout-3",
+    "openmovies": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "openmusic": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "opennews": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "openq": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "openteacher": "branch dawn-chrome ready in hectorchanht/openteacher (App.svelte header+footer, index.html style, canon/ footer; build gate fetches the component). Ships by Pages direct upload — needs `npm run build` + wrangler deploy with the Cloudflare token; then move to adopted with spa:true — board todo dawn-chrome-fleet-rollout-3",
+    "orbfall": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "ownerledgr": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "pactbound": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "pennyvest": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "realufo": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "starbreaker": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "strangedocs": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
+    "sunchaser": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
+    "zhconvert": "adopted on branch dawn-chrome @ 7956cf6 (check OK on source and built dist); the Pages project is direct-upload (no git integration), so it needs the Dawn Cloudflare token to deploy — board todo dawn-chrome-fleet-rollout-3"
   },
   "exempt": {}
 }
