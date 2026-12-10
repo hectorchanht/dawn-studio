@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**]
+    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**, lib/dawn-404/**]
 
 jobs:
   probe:
@@ -26,3 +26,6 @@ jobs:
       - name: Every shelf game mounts the ONE shared Dawn Focus Lock (no vendored / private copies)
         if: always()
         run: node lib/dawn-focus-lock/v1/fleet-check.js
+      - name: Every shelf product answers an unknown path with HTTP 404 + the ONE shared Dawn 404 page
+        if: always()
+        run: node lib/dawn-404/v1/fleet-check.js
