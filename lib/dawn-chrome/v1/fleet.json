@@ -277,6 +277,14 @@
         "/papers/canon-pipeline",
         "/papers/cold-gas-giant"
       ]
+    },
+    "opennews": {
+      "repo": "opennews",
+      "livePages": [
+        "/",
+        "/news/",
+        "/news/2026-11-30-auto-deploy/"
+      ]
     }
   },
   "pending": {
@@ -297,7 +305,6 @@
     "openlove": "adopted on branch dawn-chrome @ 7274c76 (check OK); the Pages project is direct-upload (no git integration), so it needs the Dawn Cloudflare token to deploy — board todo dawn-chrome-fleet-rollout-3",
     "openmovies": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "openmusic": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
-    "opennews": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "openq": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "openteacher": "branch dawn-chrome ready in hectorchanht/openteacher (App.svelte header+footer, index.html style, canon/ footer; build gate fetches the component). Ships by Pages direct upload — needs `npm run build` + wrangler deploy with the Cloudflare token; then move to adopted with spa:true — board todo dawn-chrome-fleet-rollout-3",
     "orbfall": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
