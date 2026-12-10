@@ -128,15 +128,70 @@
       "livePages": [
         "/"
       ]
+    },
+    "dawnfate": {
+      "repo": "dawnfate",
+      "livePages": [
+        "/"
+      ]
+    },
+    "dawnbuddha": {
+      "repo": "dawnbuddha",
+      "livePages": [
+        "/"
+      ]
+    },
+    "dawnglance": {
+      "repo": "dawnglance",
+      "livePages": [
+        "/"
+      ]
+    },
+    "dawnkids": {
+      "repo": "dawnkids",
+      "livePages": [
+        "/"
+      ]
+    },
+    "dawnsci": {
+      "repo": "dawnsci",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openacademy": {
+      "repo": "openacademy",
+      "livePages": [
+        "/"
+      ]
+    },
+    "opendo": {
+      "repo": "opendo",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openfaker": {
+      "repo": "openfaker",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openfuture": {
+      "repo": "openfuture",
+      "livePages": [
+        "/"
+      ]
+    },
+    "openhistory": {
+      "repo": "openhistory",
+      "livePages": [
+        "/"
+      ]
     }
   },
   "pending": {
     "beastbrawl": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
-    "dawnbuddha": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "dawnfate": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "dawnglance": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "dawnkids": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "dawnsci": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "emberhaven": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
     "fireandhope": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
     "globalnewsshorts": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
@@ -151,14 +206,9 @@
     "nightwatcher": "shelf game: adopt the shared footer on its landing page (play screen stays chrome-free per 遊戲畫面第一法) — board todo dawn-chrome-fleet-rollout",
     "numerology": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "onespends": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openacademy": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openai": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openblog": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openclassics": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "opendo": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openfaker": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openfuture": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
-    "openhistory": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openlanguage": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openlove": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
     "openmath": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout",
