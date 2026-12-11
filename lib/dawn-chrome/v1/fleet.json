@@ -309,6 +309,13 @@
       "livePages": [
         "/"
       ]
+    },
+    "moneyrate": {
+      "repo": "moneyrate",
+      "branch": "master",
+      "livePages": [
+        "/"
+      ]
     }
   },
   "pending": {
@@ -319,7 +326,6 @@
     "goldenseam": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "huntsteals": "adopted on main @ dc0b2fd (check + built-app SPA check OK); the Pages project (stealline) does not deploy on push (direct upload), so it needs the Dawn Cloudflare token: npm run build + wrangler pages deploy dist --project-name stealline — board todo dawn-chrome-fleet-rollout-3",
     "jadefall": "game: index.html is the play screen (phone frame), no landing page — stays chrome-free (遊戲畫面第一法); Hector picks landing page / exempt / footer below play together with the 11 shelf games (human gate) — board todo dawn-chrome-fleet-rollout-3",
-    "moneyrate": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "nightdetective": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "nightwatcher": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "openai": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
