@@ -302,6 +302,13 @@
         "/yijing",
         "/science"
       ]
+    },
+    "realufo": {
+      "repo": "realufo",
+      "spa": true,
+      "livePages": [
+        "/"
+      ]
     }
   },
   "pending": {
@@ -325,7 +332,6 @@
     "ownerledgr": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "pactbound": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "pennyvest": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
-    "realufo": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "starbreaker": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "sunchaser": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "zhconvert": "adopted on branch dawn-chrome @ 7956cf6 (check OK on source and built dist); the Pages project is direct-upload (no git integration), so it needs the Dawn Cloudflare token to deploy — board todo dawn-chrome-fleet-rollout-3",
