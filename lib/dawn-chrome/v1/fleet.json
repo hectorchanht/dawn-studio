@@ -294,6 +294,14 @@
       "livePages": [
         "/"
       ]
+    },
+    "numerology": {
+      "repo": "numerology",
+      "livePages": [
+        "/",
+        "/yijing",
+        "/science"
+      ]
     }
   },
   "pending": {
@@ -307,7 +315,6 @@
     "moneyrate": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "nightdetective": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "nightwatcher": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
-    "numerology": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "openai": "building product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "openlove": "adopted on branch dawn-chrome @ 7274c76 (check OK); the Pages project is direct-upload (no git integration), so it needs the Dawn Cloudflare token to deploy — board todo dawn-chrome-fleet-rollout-3",
     "openmovies": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
