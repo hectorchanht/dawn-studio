@@ -249,12 +249,6 @@
         "/"
       ]
     },
-    "nighthunt": {
-      "repo": "nighthunt",
-      "livePages": [
-        "/"
-      ]
-    },
     "openclassics": {
       "repo": "openclassics",
       "livePages": [
@@ -295,14 +289,6 @@
         "/about/"
       ]
     },
-    "globalnewsshorts": {
-      "repo": "globalnewsshorts",
-      "livePages": [
-        "/",
-        "/news/",
-        "/about/"
-      ]
-    },
     "holdr": {
       "repo": "holdr",
       "livePages": [
@@ -335,7 +321,9 @@
     "realufo": "live product with hand-rolled header/footer: adopt dawn-chrome.json + marker regions + CI check — board todo dawn-chrome-fleet-rollout-3",
     "starbreaker": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "sunchaser": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
-    "zhconvert": "adopted on branch dawn-chrome @ 7956cf6 (check OK on source and built dist); the Pages project is direct-upload (no git integration), so it needs the Dawn Cloudflare token to deploy — board todo dawn-chrome-fleet-rollout-3"
+    "zhconvert": "adopted on branch dawn-chrome @ 7956cf6 (check OK on source and built dist); the Pages project is direct-upload (no git integration), so it needs the Dawn Cloudflare token to deploy — board todo dawn-chrome-fleet-rollout-3",
+    "globalnewsshorts": "generator lives in the VM slot pipeline: each GNS slot run publishes its workspace copy of build.py, which reverted the adoption (5b36bbb). Port = branch dawn-chrome @ 8f29e28 (build.py renders src/dawn-chrome.html regions into every page, seam test, 401 pages checked on the preview); land it in the VM pipeline copy (VM door closed from the Mac) — board todo dawn-chrome-fleet-rollout-3",
+    "nighthunt": "landing adopted in part 2 (34b5112) but the VM wave pipeline republishes its own tree: WAVE-214-IOWA (f23394f) deleted dawn-chrome.json and restored the hand-rolled footer. Land the adoption in the wave pipeline source on the VM (VM door closed from the Mac) — board todo dawn-chrome-fleet-rollout-3"
   },
   "exempt": {}
 }
