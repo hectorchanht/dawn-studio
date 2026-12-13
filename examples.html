@@ -54,7 +54,14 @@
     .card .meta { font: 500 .72rem/1.3 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
     .card h2 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px; text-wrap: balance; }
     .card .job { color: var(--muted); margin: 0 0 16px; text-wrap: pretty; }
-    .steps { list-style: none; counter-reset: step; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+    .how { margin: 0 0 18px; }
+    .how summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--tag); list-style: none; }
+    .how summary::-webkit-details-marker { display: none; }
+    .how summary::after { content: "+"; font: 600 1rem/1 "IBM Plex Mono", monospace; transition: transform .3s var(--ease); }
+    .how[open] summary::after { transform: rotate(45deg); }
+    .how[open] summary { margin-bottom: 8px; }
+    @media (prefers-reduced-motion: reduce) { .how summary::after { transition: none; } }
+    .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 10px; }
     .steps li { counter-increment: step; display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
     .steps li::before { content: counter(step); font: 600 .78rem/26px "IBM Plex Mono", monospace; text-align: center; width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; color: var(--tag); }
     .steps p { margin: 0; }
@@ -108,11 +115,14 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <p class="meta">Music player · Web + Android</p>
         <h2>Find one song, keep a whole library</h2>
         <p class="job">You hear a song title in two languages and want the real version, not a cover.</p>
-        <ol class="steps">
-          <li><p><strong>Search once</strong><span>Type the title: bilingual titles are searched by their Chinese part, across Chinese and independent sources at once.</span></p></li>
-          <li><p><strong>Play the original</strong><span>The player picks the original song by the original artist first, and queues the rest without disturbing what you built.</span></p></li>
-          <li><p><strong>Keep it</strong><span>Save it to your library, then explore the artist's discography or a ready-made year pack.</span></p></li>
-        </ol>
+        <details class="how">
+          <summary>How it works · 3 steps</summary>
+          <ol class="steps">
+            <li><p><strong>Search once</strong><span>Type the title: bilingual titles are searched by their Chinese part, across Chinese and independent sources at once.</span></p></li>
+            <li><p><strong>Play the original</strong><span>The player picks the original song by the original artist first, and queues the rest without disturbing what you built.</span></p></li>
+            <li><p><strong>Keep it</strong><span>Save it to your library, then explore the artist's discography or a ready-made year pack.</span></p></li>
+          </ol>
+        </details>
         <div class="result">
           <p><strong>Result:</strong> One search becomes a library you own, and per-song downloads are free.</p>
           <a class="open-link" href="https://openmusic.dawnstudio.app" target="_blank" rel="noopener">Try it in OpenMusic →</a>
@@ -122,11 +132,14 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <p class="meta">UFO case archive · Web + API + MCP</p>
         <h2>Follow a declassified case end to end</h2>
         <p class="job">A new official release drops and you want the actual files, not headlines about them.</p>
-        <ol class="steps">
-          <li><p><strong>Browse the timeline</strong><span>Open the archive and follow the case chronologically, release by release.</span></p></li>
-          <li><p><strong>Read the record</strong><span>Open the case file itself — the site's figures come straight from the archive database.</span></p></li>
-          <li><p><strong>Ask your AI</strong><span>Connect the MCP server and ask your own AI assistant about the case, with the archive as its source.</span></p></li>
-        </ol>
+        <details class="how">
+          <summary>How it works · 3 steps</summary>
+          <ol class="steps">
+            <li><p><strong>Browse the timeline</strong><span>Open the archive and follow the case chronologically, release by release.</span></p></li>
+            <li><p><strong>Read the record</strong><span>Open the case file itself — the site's figures come straight from the archive database.</span></p></li>
+            <li><p><strong>Ask your AI</strong><span>Connect the MCP server and ask your own AI assistant about the case, with the archive as its source.</span></p></li>
+          </ol>
+        </details>
         <div class="result">
           <p><strong>Result:</strong> Primary documents you can cite, kept current automatically as new releases land.</p>
           <a class="open-link" href="https://realufo.org" target="_blank" rel="noopener">Try it in RealUFO →</a>
@@ -136,11 +149,14 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <p class="meta">Chinese fortune-telling · Web</p>
         <h2>Cast a full chart from one birth moment</h2>
         <p class="job">You want a Bazi and Ziwei reading without learning the system first — but with the evidence behind it.</p>
-        <ol class="steps">
-          <li><p><strong>Enter a birth moment</strong><span>Date and time is all it needs. No prior knowledge assumed.</span></p></li>
-          <li><p><strong>Read the TL;DR first</strong><span>Both charts are cast together, with a plain summary up top and the full reading below.</span></p></li>
-          <li><p><strong>Tap any key term</strong><span>Classical references open as popups with the authentic text and its source — nothing paraphrased away.</span></p></li>
-        </ol>
+        <details class="how">
+          <summary>How it works · 3 steps</summary>
+          <ol class="steps">
+            <li><p><strong>Enter a birth moment</strong><span>Date and time is all it needs. No prior knowledge assumed.</span></p></li>
+            <li><p><strong>Read the TL;DR first</strong><span>Both charts are cast together, with a plain summary up top and the full reading below.</span></p></li>
+            <li><p><strong>Tap any key term</strong><span>Classical references open as popups with the authentic text and its source — nothing paraphrased away.</span></p></li>
+          </ol>
+        </details>
         <div class="result">
           <p><strong>Result:</strong> A chart you can act on today, and keep learning from as you go deeper.</p>
           <a class="open-link" href="https://numerology.dawnstudio.app" target="_blank" rel="noopener">Try it in Numerology →</a>
@@ -150,11 +166,14 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <p class="meta">Script converter · Web</p>
         <h2>Convert subtitles without breaking a single timestamp</h2>
         <p class="job">Your video is ready, but the subtitles are in the wrong script and a naive converter would mangle the timing lines.</p>
-        <ol class="steps">
-          <li><p><strong>Drop the file</strong><span>SRT, VTT, LRC and ASS are all understood, or paste plain text and Markdown instead.</span></p></li>
-          <li><p><strong>Convert dialogue only</strong><span>Timestamps and markup stay byte-identical; only the spoken text changes script.</span></p></li>
-          <li><p><strong>Download and ship</strong><span>Phrase-level accuracy, including protected terms that must never change.</span></p></li>
-        </ol>
+        <details class="how">
+          <summary>How it works · 3 steps</summary>
+          <ol class="steps">
+            <li><p><strong>Drop the file</strong><span>SRT, VTT, LRC and ASS are all understood, or paste plain text and Markdown instead.</span></p></li>
+            <li><p><strong>Convert dialogue only</strong><span>Timestamps and markup stay byte-identical; only the spoken text changes script.</span></p></li>
+            <li><p><strong>Download and ship</strong><span>Phrase-level accuracy, including protected terms that must never change.</span></p></li>
+          </ol>
+        </details>
         <div class="result">
           <p><strong>Result:</strong> Subtitles in the other script, timings untouched, ready to publish.</p>
           <a class="open-link" href="https://zhconvert.dawnstudio.app" target="_blank" rel="noopener">Try it in ZhConvert →</a>
@@ -164,11 +183,14 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <p class="meta">Currency toolkit · Web</p>
         <h2>Convert a whole price list before a trip</h2>
         <p class="job">You live across currencies and a trip is coming: a dozen prices, three currencies, one decision.</p>
-        <ol class="steps">
-          <li><p><strong>Paste the list</strong><span>Drop the whole list in at once instead of converting line by line.</span></p></li>
-          <li><p><strong>Compare properly</strong><span>Fiat, crypto and commodities side by side, with charts, then set a rate alert for the one that matters.</span></p></li>
-          <li><p><strong>Plan the trip</strong><span>Use the trip tools to see what things will actually cost when you land.</span></p></li>
-        </ol>
+        <details class="how">
+          <summary>How it works · 3 steps</summary>
+          <ol class="steps">
+            <li><p><strong>Paste the list</strong><span>Drop the whole list in at once instead of converting line by line.</span></p></li>
+            <li><p><strong>Compare properly</strong><span>Fiat, crypto and commodities side by side, with charts, then set a rate alert for the one that matters.</span></p></li>
+            <li><p><strong>Plan the trip</strong><span>Use the trip tools to see what things will actually cost when you land.</span></p></li>
+          </ol>
+        </details>
         <div class="result">
           <p><strong>Result:</strong> Every price in your currency, and an alert watching the rate while you pack.</p>
           <a class="open-link" href="https://moneyrate.dawnstudio.app" target="_blank" rel="noopener">Try it in MoneyRate →</a>
@@ -178,11 +200,14 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <p class="meta">Live Q&A · Web</p>
         <h2>Run a room's questions without the chaos</h2>
         <p class="job">You are hosting a talk and want the best questions to surface, not the loudest voices.</p>
-        <ol class="steps">
-          <li><p><strong>Open a Q</strong><span>Create the room and share its QR code: no app, no sign-up for the audience.</span></p></li>
-          <li><p><strong>Let the room ask</strong><span>People ask and upvote from their phones; the queue sorts itself.</span></p></li>
-          <li><p><strong>Present mode</strong><span>Work through the top questions on the big screen, one at a time.</span></p></li>
-        </ol>
+        <details class="how">
+          <summary>How it works · 3 steps</summary>
+          <ol class="steps">
+            <li><p><strong>Open a Q</strong><span>Create the room and share its QR code: no app, no sign-up for the audience.</span></p></li>
+            <li><p><strong>Let the room ask</strong><span>People ask and upvote from their phones; the queue sorts itself.</span></p></li>
+            <li><p><strong>Present mode</strong><span>Work through the top questions on the big screen, one at a time.</span></p></li>
+          </ol>
+        </details>
         <div class="result">
           <p><strong>Result:</strong> A Q&A that ends with the right questions answered.</p>
           <a class="open-link" href="https://openq.dawnstudio.app/" target="_blank" rel="noopener">Try it in OpenQ →</a>

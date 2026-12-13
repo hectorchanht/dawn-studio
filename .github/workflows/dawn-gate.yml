@@ -24,6 +24,8 @@ jobs:
         run: python3 openblog.py check
       - name: OpenBlog seam tests (edit -> review -> publish, gate, live verify)
         run: python3 -m unittest test_openblog -v
+      - name: Examples preview seam (T17 - steps folded behind details, selftest proves it fails unfolded)
+        run: python3 check-examples-preview.py --selftest
       - name: Link media card check (homepage)
         run: python3 check-media-card.py
       - name: Toast accent border check (all pages)
