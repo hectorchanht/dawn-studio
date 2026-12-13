@@ -49,6 +49,17 @@ jobs:
       - name: Dawn 404 fleet-check selftest (soft-200, private page, copied stub and stale list entries each fail)
         run: node lib/dawn-404/v1/fleet-check.js --selftest
 
+  signin-pair:
+    # conv-467: the dawn-admin sign-in email carries magic link + 6-digit code together.
+    name: dawn-admin sign-in pair
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Sign-in email carries link + code in HTML and text (fails if either is dropped)
+        run: node workers/dawn-admin/signin-pair.test.mjs
+
   shelf:
     # Own job so it reports even while another dawn-gate step is red.
     name: shelf registry
