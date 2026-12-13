@@ -73,6 +73,18 @@ def selftest():
     assert label({"slug": "orbfall", "zh": "連珠", "name": "Orbfall"}).startswith("JadeFall 系列旗艦 — ")
     gg = label({"slug": "godsgambit", "zh": "天弈", "name": "Gods' Gambit"})
     assert problems(gg, good.replace(want, gg.replace("'", "&#39;")), json.dumps({"name": gg})) == []
+    # Night Hunt wave-export regression (WAVE-120 433376c, 2026-12-06): the VM's
+    # old dist mirror put back the pre-series head + manifest. Exact live bytes.
+    nh = label({"slug": "nighthunt", "zh": "夜獵", "name": "Night Hunt"})
+    assert nh == "JadeFall 系列 — 夜獵 Night Hunt", nh
+    nh_good = good.replace(want, nh)
+    assert problems(nh, nh_good, json.dumps({"name": nh})) == []
+    old_nh = ('<title>玉降・夜獵 Night Hunt — JadeFall Arena | Dawn Studio</title>'
+              '<meta property="og:title" content="玉降・夜獵 Night Hunt — JadeFall Arena">'
+              '<meta name="twitter:title" content="玉降・夜獵 Night Hunt — JadeFall Arena">')
+    errs = problems(nh, old_nh, json.dumps({"name": "玉降・夜獵 Night Hunt"}))
+    assert len(errs) == 4, errs  # title, og, twitter and manifest each named
+    assert problems(nh, nh_good, json.dumps({"name": "玉降・夜獵 Night Hunt"})), "wave manifest alone must fail"
     print("OK selftest: series check passes good labels, fails old ones")
 
 
