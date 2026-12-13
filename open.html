@@ -47,6 +47,8 @@
 
     h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
     h1 .accent { color: var(--theme); }
+    .tldr { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; max-width: 640px; font-size: 1.075rem; font-weight: 700; line-height: 1.45; text-wrap: pretty; }
+    .tldr-tag { flex: none; font: 500 .72rem/1 "IBM Plex Mono", monospace; letter-spacing: .08em; padding: 4px 7px; border: 1px solid var(--theme); border-radius: 4px; transform: translateY(-2px); }
     .lede { color: var(--muted); font-size: 1.075rem; margin: 0; max-width: 640px; text-wrap: pretty; }
     .counts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font: 500 .78rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
     html[lang^="zh"] .counts { text-transform: none; letter-spacing: .04em; }
@@ -159,6 +161,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 <!--/dawn-chrome:header-->
 
     <h1>Dawn Studio <span class="accent" data-i18n="pageTitle">The Open Series</span></h1>
+    <p class="tldr" data-tldr><span class="tldr-tag">TL;DR</span><span data-i18n="tldr">Free, public products for every part of life. Talk, and it ships.</span></p>
     <p class="lede" data-i18n="lede">One promise: open. Every Open* product takes one part of life — music, teaching, film, law, health, books — and opens it to everyone: free, public, no walls.</p>
     <div class="counts" id="counts"></div>
 
@@ -267,6 +270,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
     var COPY = {
       en: {
         pageTitle: "The Open Series",
+        tldr: "Free, public products for every part of life. Talk, and it ships.",
         lede: "One promise: open. Every Open* product takes one part of life — music, teaching, film, law, health, books — and opens it to everyone: free, public, no walls.",
         ideaTitle: "The idea",
         ideaP1: "Everyone talks to an AI every day — but almost nobody can turn that talk into a published, working thing. The Open Series is built on the opposite bet: <b>talk, and it ships</b> — a blog in every language, a lesson on anything, a library with the doors off.",
@@ -285,6 +289,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
       },
       zh: {
         pageTitle: "Open 系列",
+        tldr: "生活每一塊，都有免費、公開嘅產品。講完，就出到街。",
         lede: "一個承諾：開放。每件 Open* 產品攞生活嘅一塊 — 音樂、教學、電影、法律、健康、書 — 向所有人打開：免費、公開、冇圍牆。",
         ideaTitle: "嗰個諗法",
         ideaP1: "人人每日都同 AI 講嘢 — 但冇幾多人可以將嗰啲對話，變成一件真係發佈到、出到街嘅成品。Open 系列賭嘅係相反嗰邊：<b>講完，就出到街</b> — 一篇多語言網誌、一堂咩都教嘅課、一間拆咗門嘅圖書館。",

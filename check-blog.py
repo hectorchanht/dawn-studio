@@ -42,6 +42,14 @@ for path in sorted(glob.glob("blog/*.html")):
     if m and m.group(1) >= "2026-11-22":
         if meta(html, "name", "twitter:card") != "summary_large_image": bad("twitter:card summary_large_image missing")
         if meta(html, "name", "twitter:image") != img: bad("twitter:image missing or differs from og:image")
+    # Highlight rule (design lint T18, conv-459): a keyword <mark> keeps the text colour and is marked by an
+    # accent underline only — no recolour, no background fill. One rule, identical on every post.
+    for rule in re.findall(r"(?:^|[\s}])(?:\.prose\s+)?mark\s*\{([^}]*)\}", html):
+        decl = {k.strip(): v.strip() for k, v in (d.split(":", 1) for d in rule.split(";") if ":" in d)}
+        if decl.get("color", "inherit") not in ("inherit", "currentColor", "currentcolor"): bad(f"mark sets color: {decl['color']} (highlight keeps the text colour)")
+        if decl.get("background", "none") not in ("none", "transparent") or "background-color" in decl: bad("mark sets a background fill (highlight is underline only)")
+        if "underline" not in decl.get("text-decoration", "") and "border-bottom" not in decl: bad("mark has no underline")
+    if "<mark" in html and not re.search(r"\.prose mark\s*\{[^}]*text-decoration:\s*underline", html): bad("<mark> used but no underline .prose mark rule")
 
 if fails:
     print("FAIL blog seam:"); [print("  " + f) for f in fails]; sys.exit(1)
