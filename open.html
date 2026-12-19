@@ -285,7 +285,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         xApps: "All apps & software →", xGames: "Games →", xJadefall: "The JadeFall universe →",
         live: "Live", trial: "Playable preview", dev: "In development",
         go: "Visit", soon: "In development — stay tuned", shown: "shown",
-        counts: function (a, live) { return "<span><b>" + a + "</b> products</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>free · public · no walls</span>"; }
+        counts: function (n, total, live) { return "<span><b>" + n + "</b>" + (n === total ? "" : " / " + total) + " products</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>free · public · no walls</span>"; }
       },
       zh: {
         pageTitle: "Open 系列",
@@ -304,7 +304,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         xApps: "全部 App ／ 軟件 →", xGames: "遊戲 →", xJadefall: "玉降宇宙 →",
         live: "已上線", trial: "試玩中", dev: "開發中",
         go: "前往", soon: "開發中，敬請期待", shown: "項",
-        counts: function (a, live) { return "<span><b>" + a + "</b> 件產品</span><span><span class='dot'>●</span> <b>" + live + "</b> 件已開通</span><span>免費 · 公開 · 冇圍牆</span>"; }
+        counts: function (n, total, live) { return "<span><b>" + n + "</b>" + (n === total ? "" : " / " + total) + " 件產品</span><span><span class='dot'>●</span> <b>" + live + "</b> 件已開通</span><span>免費 · 公開 · 冇圍牆</span>"; }
       }
     };
 
@@ -328,19 +328,19 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 
     function render() {
       document.getElementById("grid-open").innerHTML = ITEMS.map(cardHTML).join("");
-      var live = ITEMS.filter(function (i) { return i.status !== "dev"; }).length;
-      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, live);
       applyFilter();
     }
 
     function applyFilter() {
       var q = document.getElementById("q").value.trim().toLowerCase();
-      var visible = 0;
-      Array.prototype.forEach.call(document.getElementById("grid-open").children, function (card) {
+      var visible = 0, live = 0;
+      Array.prototype.forEach.call(document.getElementById("grid-open").children, function (card, i) {
         var ok = !q || card.getAttribute("data-keys").indexOf(q) !== -1;
         card.classList.toggle("hidden", !ok);
-        if (ok) visible++;
+        if (ok) { visible++; if (ITEMS[i].status !== "dev") live++; }
       });
+      // T30 live numbers: the header follows the filter ("12 / 56 apps"), never a load-time snapshot
+      document.getElementById("counts").innerHTML = COPY[lang].counts(visible, ITEMS.length, live);
       document.getElementById("count-open").textContent = visible + " " + COPY[lang].shown;
       document.getElementById("empty").classList.toggle("show", visible === 0);
     }

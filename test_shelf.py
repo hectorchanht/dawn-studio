@@ -105,8 +105,13 @@ class ShelfSeams(unittest.TestCase):
             with open(os.path.join(HERE, page), encoding="utf-8") as f:
                 src = f.read()
             m = re.search(r"var live = \w+\.filter\(function \((\w)\) \{ return ([^;]+); \}\)", src)
+            if m:
+                self.assertEqual(m.group(2), '%s.status !== "dev"' % m.group(1), page)
+                continue
+            # T30: filtered shelves count "open now" inside applyFilter, over the visible cards
+            m = re.search(r"if \((\w+(?:\[\w+\])+)\.status !== \"dev\"\) live\+\+", src)
             self.assertIsNotNone(m, page + ": live counter not found")
-            self.assertEqual(m.group(2), '%s.status !== "dev"' % m.group(1), page)
+            self.assertNotIn("url) live++", src, page)
 
     def test_probe_reads_founding_pages(self):
         cases = {

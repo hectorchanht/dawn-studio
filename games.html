@@ -269,7 +269,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         xJadefall: "The JadeFall universe →", xApps: "Apps & software →", xOpen: "The Open Series →", xTreasures: "The Treasures →",
         live: "Live", trial: "Playable preview", dev: "In development",
         go: "Play", hub: "Universe line", shown: "shown",
-        counts: function (g, live) { return "<span><b>" + g + "</b> games</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>one world · <b>玉降 JadeFall</b></span>"; }
+        counts: function (n, total, live) { return "<span><b>" + n + "</b>" + (n === total ? "" : " / " + total) + " games</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>one world · <b>玉降 JadeFall</b></span>"; }
       },
       zh: {
         pageTitle: "遊戲",
@@ -287,7 +287,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         xJadefall: "玉降宇宙 →", xApps: "App ／ 軟件 →", xOpen: "Open 系列 →", xTreasures: "法寶總冊 →",
         live: "已上線", trial: "試玩中", dev: "開發中",
         go: "開玩", hub: "宇宙線", shown: "項",
-        counts: function (g, live) { return "<span><b>" + g + "</b> 款遊戲</span><span><span class='dot'>●</span> <b>" + live + "</b> 款已開通</span><span>一個世界 · <b>玉降 JadeFall</b></span>"; }
+        counts: function (n, total, live) { return "<span><b>" + n + "</b>" + (n === total ? "" : " / " + total) + " 款遊戲</span><span><span class='dot'>●</span> <b>" + live + "</b> 款已開通</span><span>一個世界 · <b>玉降 JadeFall</b></span>"; }
       }
     };
 
@@ -336,26 +336,26 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
     function render() {
       document.getElementById("grid-games").innerHTML = ITEMS.map(cardHTML).join("");
       document.getElementById("grid-appgames").innerHTML = APP_GAMES.map(appCardHTML).join("");
-      var all = ITEMS.concat(APP_GAMES);
-      var live = all.filter(function (i) { return i.status !== "dev"; }).length;
-      document.getElementById("counts").innerHTML = COPY[lang].counts(all.length, live);
       applyFilter();
     }
 
     function applyFilter() {
       var q = document.getElementById("q").value.trim().toLowerCase();
-      var visible = 0;
+      var visible = 0, live = 0;
+      var DATA = { games: ITEMS, appgames: APP_GAMES };
       ["games", "appgames"].forEach(function (id) {
         var shown = 0;
-        Array.prototype.forEach.call(document.getElementById("grid-" + id).children, function (card) {
+        Array.prototype.forEach.call(document.getElementById("grid-" + id).children, function (card, i) {
           var ok = (filter === "all" || card.getAttribute("data-status") === filter) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
           card.classList.toggle("hidden", !ok);
-          if (ok) shown++;
+          if (ok) { shown++; if (DATA[id][i].status !== "dev") live++; }
         });
         document.getElementById("count-" + id).textContent = shown + " " + COPY[lang].shown;
         document.getElementById("sec-" + id).classList.toggle("hidden", shown === 0);
         visible += shown;
       });
+      // T30 live numbers: the header follows the filter ("3 / 9 games"), never a load-time snapshot
+      document.getElementById("counts").innerHTML = COPY[lang].counts(visible, ITEMS.length + APP_GAMES.length, live);
       document.getElementById("empty").classList.toggle("show", visible === 0);
     }
 
