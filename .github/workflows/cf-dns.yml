@@ -1,0 +1,43 @@
+name: cf-dns
+# dawnstudio.app DNS, machine way (this repo owns the dawnstudio.app zone; Vercel exit R4, agent-board todo
+# vercel-exit-migrate-surfaces-2026-12-21). Strangler Fig cutover: a subdomain moving from Vercel to a
+# Cloudflare Worker custom domain must first lose its Vercel CNAME (CF error 100117).
+#   mode=check       read-only: print each hostname's DNS records (proves the token can read the zone)
+#   mode=free-vercel delete ONLY records pointing at Vercel for the hostnames, logging each (rollback = recreate)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [check, free-vercel]
+        default: check
+      hostnames:
+        description: "space-separated hostnames, e.g. pennyvest.dawnstudio.app"
+        required: true
+permissions:
+  contents: read
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: check
+        if: inputs.mode == 'check'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HOSTS: ${{ inputs.hostnames }}
+        run: |
+          set -euo pipefail
+          for h in $HOSTS; do
+            apex=$(echo "$h" | awk -F. '{print $(NF-1)"."$NF}')
+            zone=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=$apex" | jq -r '.result[0].id // empty')
+            [ -n "$zone" ] || { echo "::error::zone $apex not visible"; exit 1; }
+            curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$h" | jq -c '.result[]|{name,type,content,proxied}'
+          done
+      - name: free-vercel
+        if: inputs.mode == 'free-vercel'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HOSTS: ${{ inputs.hostnames }}
+        run: scripts/cf-free-vercel-hostnames.sh $HOSTS
