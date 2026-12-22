@@ -55,10 +55,18 @@ function checker() {
 const DAY = 86400000, iso = t => new Date(t).toISOString().slice(0, 10), YEAR = new Date().getUTCFullYear();
 /* API answer with one contribution day per [date, count]. */
 const api = (...days) => ({ total: {}, contributions: days.map(([date, count]) => ({ date, count, level: count ? 1 : 0 })) });
+/* The real API's year filter: no ?y= is every year, ?y=last the past 365 days, ?y=2024 that year. */
+const YEARS = Array.from({ length: YEAR - 2019 }, (_, i) => 2020 + i);
+const apiByYear = asked => {
+  const want = new URL(asked).searchParams.getAll("y"), since = iso(Date.now() - 365 * DAY);
+  return api(...YEARS.map(y => [`${y}-01-01`, 1]).filter(([d]) => !want.length || want.includes("all") ||
+    want.includes(d.slice(0, 4)) || (want.includes("last") && d >= since)));
+};
 const TWO_YEARS = api([`${YEAR - 1}-01-05`, 3], [`${YEAR}-01-01`, 4]);
 async function heatmap({ url = "https://dawnstudio.app/", reply, store = {} }) {
   const p = tab(url, { store });
-  p.ctx.fetch = async () => {
+  p.ctx.fetch = async asked => {
+    if (typeof reply === "function") return { ok: true, status: 200, json: async () => reply(String(asked)) };
     if (reply === undefined) throw new TypeError("offline");
     return { ok: true, status: 200, json: async () => reply, ...(reply.status ? { ok: false, status: reply.status } : {}) };
   };
@@ -163,6 +171,25 @@ async function t(name, fn, { known = false } = {}) {
       assert.match(h.note(), /snapshot/, JSON.stringify(reply));
       assert.deepEqual(JSON.parse(h.store["dawn-gh-heatmap-all"]).payload, TWO_YEARS);
     }
+  });
+
+  /* Hector's ruling 2026-11-24 (d02589b): the heatmap covers ALL years, 2020 to now, not just the last
+   * year. Since 2026-11-30 (8fbf9e2) one year is drawn at a time, so "all" means every year has a pill
+   * and opens. test_repo_claims.py runs these two in CI by name: do not rename, weaken or mark known. */
+  const everyYearOpens = (h, years) => {
+    assert.ok(read("index.html").includes('id="activity-years"'), "the page has no year selector");
+    assert.deepEqual(h.pills().map(([y]) => y), years);
+    for (const y of years) { h.pick(y); assert.equal(h.shown(), y); assert.ok(h.cells() > 0, `${y} draws no days`); }
+  };
+  await t("ruling 2026-11-24: heatmap offers every year from 2020 to now (live)", async () => {
+    const h = await heatmap({ reply: apiByYear });
+    assert.equal(h.total(), `${YEARS.length} contributions since 2020`);
+    everyYearOpens(h, YEARS);
+  });
+  await t("ruling 2026-11-24: heatmap offers every year from 2020 (built-in snapshot)", async () => {
+    const h = await heatmap({}), taken = +/snapshot from \w+ \d+, (\d{4})/.exec(h.note())[1];
+    assert.ok(taken >= 2026);
+    everyYearOpens(h, YEARS.filter(y => y <= taken));
   });
 
   await t("changelog: a category shows only its entries, updates count and address; All restores", () => {

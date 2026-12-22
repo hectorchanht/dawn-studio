@@ -13,6 +13,7 @@ import importlib.util
 import json
 import os
 import re
+import subprocess
 import tomllib
 import unittest
 
@@ -111,6 +112,20 @@ class PublicWords(unittest.TestCase):
         line = next(l for l in read("lib/README.md").splitlines() if l.startswith("Consumers: "))
         games = [p["slug"] for p in json.loads(read("products.json"))["products"] if p["shelf"] == "game"]
         self.assertEqual([g for g in games if g not in line], [])
+
+
+class Rulings(unittest.TestCase):
+    """Hector's rulings about the pages. Never @drift these: a red one is a regression, not a known gap."""
+
+    def test_heatmap_shows_all_years_since_2020(self):
+        # Ruling 2026-11-24 (commit d02589b): ALL years (2020 to now), not just last year.
+        # The checks live in test_page_scripts.js, which no workflow step runs itself; this puts them in CI.
+        out = subprocess.run(["node", os.path.join(ROOT, "test_page_scripts.js")],
+                             capture_output=True, text=True, timeout=60)
+        lines = out.stdout.splitlines()
+        for name in ("ruling 2026-11-24: heatmap offers every year from 2020 to now (live)",
+                     "ruling 2026-11-24: heatmap offers every year from 2020 (built-in snapshot)"):
+            self.assertIn("ok   " + name, lines, out.stdout + out.stderr)
 
 
 if __name__ == "__main__":
