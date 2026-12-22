@@ -28,6 +28,8 @@ jobs:
         run: python3 check-examples-preview.py --selftest
       - name: Shelf counts seam (T30 live numbers - /apps /open /games header follows the filter; selftest proves a load-time snapshot fails)
         run: node check-shelf-counts.js --selftest
+      - name: Homepage focus seam (two hero entries, shelf+fleet folded, no product link lost)
+        run: python3 check-home-focus.py --selftest
       - name: Link media card check (homepage)
         run: python3 check-media-card.py
       - name: Toast accent border check (all pages)
