@@ -6,39 +6,13 @@
 // imported; D1 is faked by an in-memory node:sqlite database loaded from schema.sql; global
 // fetch is replaced so the Resend call is captured (the link + code are read from the mail).
 // Run: node workers/dawn-admin/auth-flow.test.mjs   (Node >= 22.13, node:sqlite)
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { stripTypeScriptTypes } from 'node:module';
-import { DatabaseSync } from 'node:sqlite';
 import assert from 'node:assert/strict';
+import { src, worker, makeD1 } from './test-harness.mjs';
 
-const src = readFileSync(new URL('./src/index.ts', import.meta.url), 'utf8');
-const schema = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
 const allow = src.match(/const ALLOWLIST = new Set\(\['([^']+)'/);
 assert.ok(allow, 'ALLOWLIST not found in src/index.ts');
 const ADMIN = allow[1];
 const STRANGER = 'someone@example.com';
-
-const dir = mkdtempSync(join(tmpdir(), 'dawn-admin-test-'));
-const modPath = join(dir, 'index.mjs');
-writeFileSync(modPath, stripTypeScriptTypes(src));
-const worker = (await import(pathToFileURL(modPath).href)).default;
-rmSync(dir, { recursive: true, force: true });
-
-// ---- D1 fake over node:sqlite (prepare/bind/first/all/run) ----
-function makeD1() {
-  const db = new DatabaseSync(':memory:');
-  db.exec(schema);
-  const stmt = (sql, args = []) => ({
-    bind: (...a) => stmt(sql, a),
-    first: async () => db.prepare(sql).get(...args) ?? null,
-    all: async () => ({ results: db.prepare(sql).all(...args) }),
-    run: async () => { db.prepare(sql).run(...args); return { success: true }; },
-  });
-  return { prepare: (sql) => stmt(sql), _db: db };
-}
 
 // ---- clock + outbound mail capture ----
 let now = Date.parse('2026-12-14T00:00:00Z');
