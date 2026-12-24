@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm')
 const ROOT = __dirname
 const PAGES = [
-  { file: 'apps.html', noun: 'apps' },
+  { file: 'apps.html', noun: 'apps', min: 23 }, // 20 + ClipBin/Holdr/Pennyvest (GOAT shelf completeness 2026-12-23); named pin in check-card-logos.py
   { file: 'open.html', noun: 'products' },
   { file: 'games.html', noun: 'games' },
 ]
@@ -58,6 +58,7 @@ function checkPage(p, src) {
   const total = pg.cards().length
   const before = pg.text()
   if (!total) return [`${p.file}: no cards rendered`]
+  if (p.min && total < p.min) errs.push(`${p.file}: ${total} cards < shelf minimum ${p.min} — a product fell off the shelf`)
   if (!new RegExp(`\\b${total} ${p.noun}\\b`).test(before)) errs.push(`${p.file}: header 「${before}」 does not say ${total} ${p.noun} at load`)
   // a query that keeps some cards and hides others: the first card's first key word
   const q = pg.cards()[0].getAttribute('data-keys').split(/\s+/).find(w => w.length >= 3 && pg.cards().some(c => !c.getAttribute('data-keys').includes(w)))
