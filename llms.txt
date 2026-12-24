@@ -14,8 +14,10 @@
 - [Examples](https://dawnstudio.app/examples): each app doing one real job, step by step
 - [Pricing](https://dawnstudio.app/pricing): what Dawn Studio products cost — almost everything is free; HuntSteals memberships are Free / US$19.99 / US$39.99 per month (also as [JSON](https://dawnstudio.app/pricing.json) and [Markdown](https://dawnstudio.app/pricing.md))
 - [Changelog](https://dawnstudio.app/changelog): what shipped, dated, newest first (also as [Markdown](https://dawnstudio.app/changelog.md) and [RSS](https://dawnstudio.app/changelog/feed.xml))
-- [Blog](https://dawnstudio.app/blog): notes on building in the open — how RealUFO was rebuilt in 7 days, building OpenMusic, the Muse review agent, OpenTeacher (a free AI teacher), and 人機共生 (human–AI symbiosis, in Cantonese)
+- [Blog](https://dawnstudio.app/blog): notes on building in the open — how RealUFO was rebuilt in 6 days, building OpenMusic, the Muse review agent, OpenTeacher (a free AI teacher), and 人機共生 (human–AI symbiosis, in Cantonese)
 - [Products](https://dawnstudio.app/products.json): the product registry — every Dawn product with its link, shelf and status (live / trial / building / gelled); every shelf on this site is generated from it
+- [Canon](https://dawnstudio.app/canon): the Dawn canon of canons
+- [Free Port](https://dawnstudio.app/gateway): Dawn Free Port — free apps, official links only
 - [Privacy](https://dawnstudio.app/privacy.html): no accounts, no cookies, cookieless analytics only
 
 ## Apps
@@ -28,6 +30,7 @@
 - [ClipBin](https://clipbin.dawnstudio.app): a compact home for clipboard text and images
 - [Holdr](https://holdr.dawnstudio.app): portfolio tracker with allocation, cost basis and multi-currency display
 - [OpenQ](https://openq.dawnstudio.app/): live Q&A rooms with QR join and upvoting
+- [HuntSteals](https://huntsteals.dawnstudio.app): steal hunting — deal scanning past a dynamic steal line
 - [Pennyvest](https://pennyvest.dawnstudio.app): bilingual investment education with model strategies
 
 ## Open-source libraries

@@ -43,7 +43,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system
 a{color:inherit}
 .mono{font-family:"JetBrains Mono",monospace}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.topbar{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.topbar{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}
 .record{width:36px;height:36px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex-shrink:0;animation:spin 7s linear infinite}
@@ -185,6 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .tab-btn{flex:1 1 42%;white-space:normal}
   .live-pill{font-size:12px;padding:7px 10px}
 }
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange,#E8590C);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -273,7 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p class="note">The fastest fake test, for every Dawn app: <strong>if it shows ads, asks you to download something, or redirects you — it's not us.</strong> Real Dawn apps have none of that.</p>
 
         <div class="card" style="margin-top:16px;border-color:#BFE3D0">
-          <h3>🔒 The Dawn data promise</h3>
+          <h3>The Dawn data promise</h3>
           <p>Your data is used only to make these apps better. <strong style="color:var(--ink)">Never sold.</strong> No tracking of individual users — our analytics are anonymous totals (per day, per action, per title), with no user IDs, no IP addresses, no device fingerprints.</p>
           <p style="margin-top:8px">你的數據只用來改進產品，永不販賣，不追蹤個別用戶。</p>
         </div>

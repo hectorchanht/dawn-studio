@@ -37,6 +37,9 @@ jobs:
         run: python3 check-media-card.py
       - name: Toast accent border check (all pages)
         run: python3 check-toast-accent.py
+      - name: Standard sweep check (no glass, 44px tap targets, reduced motion, canonical, OG, footer Pricing)
+        if: always()
+        run: python3 check-sweep.py
       - name: 'Analytics inline is the canonical module'
         run: python3 check-analytics-inline.py
       - name: Shared Dawn libs seam check (lib/dawn-glyph, lib/dawn-map)

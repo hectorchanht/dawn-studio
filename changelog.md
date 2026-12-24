@@ -2,6 +2,30 @@
 
 What shipped, when it shipped. Every entry: a plain-language title, a real picture of the product itself, and a door straight to it. Newest first.
 
+## 2026-12-23 — Every shelf card now wears its real logo
+
+![Every shelf card now wears its real logo](https://dawnstudio.app/og.png)
+
+The games, apps and Open Series shelves now show each product's real logo before its title — no text glyphs standing in as marks. The same sweep fixed a pricing table that overflowed small phones, enlarged nav tap targets, removed glass blur from sticky toolbars, and pinned every fix with a failing-if-broken gate.
+
+[Browse the shelves](https://dawnstudio.app/games)
+
+## 2026-12-03 — Pricing, in the open — almost everything is free
+
+![Pricing, in the open — almost everything is free](https://dawnstudio.app/og.png)
+
+A public pricing page now lists what every Dawn Studio product costs: almost everything is free, and HuntSteals memberships are Free / US$19.99 / US$39.99 per month. Machine-readable versions ship alongside as pricing.json and pricing.md, so agents can read the same truth humans do.
+
+[See pricing](https://dawnstudio.app/pricing)
+
+## 2026-12-01 — Thorn Studio founded — Dawn's Rust line
+
+![Thorn Studio founded — Dawn's Rust line](https://dawnstudio.app/og.png)
+
+Thorn Studio is Dawn Studio's Rust line, live at /thorn with its end goal, roadmap and honest status. Crate one, thorn-lrc — a timed-lyrics parser — already runs live in the browser as WebAssembly.
+
+[Visit Thorn Studio](https://dawnstudio.app/thorn)
+
 ## 2026-11-30 — This changelog is now a progress journal
 
 ![This changelog is now a progress journal](https://dawnstudio.app/og.png)

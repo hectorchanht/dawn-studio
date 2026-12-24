@@ -36,13 +36,13 @@
     a:hover { color: var(--theme); }
     :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
-    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-block: 10px 2px; }
     .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
     .topnav a:hover { color: var(--theme); }
     footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
     footer p { margin: 0; color: var(--muted); }
-    footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    footer a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
     footer a:hover { color: var(--theme); }
 
     h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
@@ -53,7 +53,7 @@
     .counts b { color: var(--ink); font-weight: 700; }
     .counts .dot { color: var(--green); }
 
-    .toolbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
+    .toolbar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
     .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .search { flex: 1 1 240px; display: flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; min-height: 44px; }
     .search svg { flex: none; color: var(--muted); }
@@ -197,7 +197,7 @@
       <a href="/examples">Examples</a>
       <a href="/changelog">Changelog</a>
       <a href="/blog">Blog</a>
-      <a href="/canon">Canon</a>
+      <a href="/pricing">Pricing</a><a href="/canon">Canon</a>
       <a href="/privacy.html">Privacy</a>
     </footer>
   </main>

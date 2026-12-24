@@ -41,7 +41,7 @@
     a { color: var(--ink); transition: color .3s var(--ease); }
     a:hover { color: var(--theme); }
     :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
-    .back { display: inline-block; margin-bottom: 40px; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .back { display: inline-block; margin-bottom: 40px; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-block: 10px 2px; }
     .updated { font-size: .875rem; }
     p { max-width: 58ch; }
     .lang-switch { display: inline-flex; float: right; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
@@ -51,29 +51,31 @@
     ::selection { background: color-mix(in srgb, var(--theme) 28%, transparent); color: var(--ink); }
   
       .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-      .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
+      .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
       .topnav a:hover { color: var(--theme); }
       footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
       footer p { margin: 0; color: var(--muted); }
-      footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
+      footer a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
       footer a:hover { color: var(--theme); }
-        table { border-collapse: collapse; width: 100%; margin: 0 0 16px; }
+        .table-scroll { overflow-x: auto; margin: 0 0 16px; }
+    table { border-collapse: collapse; width: 100%; min-width: 480px; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { font-size: .875rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
     td.price { font-weight: 700; white-space: nowrap; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
 <!--dawn-chrome:style-->
 <style data-dawn-chrome="style" data-v="1">
 header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:14px var(--dawn-pad,20px);background:var(--dawn-bg,transparent);color:inherit;font:inherit;border:0;flex:none}
 header.dawn-header[data-dawn-chrome]{--logo-max:40px;margin-bottom:var(--dawn-gap,0);border-bottom:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent))}
-header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
 .dawn-header__inner,.dawn-footer__inner{max-width:var(--dawn-max,1080px);margin:0 auto}
 .dawn-header__inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;min-height:44px}
 .dawn-header[data-dawn-chrome] .dawn-header__brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
 .dawn-header__brand img{height:var(--logo-max);width:auto;max-width:none;object-fit:contain;border-radius:8px;flex:none}
 .dawn-header__nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
-.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;padding-block:12px}
 .dawn-header[data-dawn-chrome] .dawn-header__nav a:hover,.dawn-header[data-dawn-chrome] .dawn-header__nav a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
 .dawn-header__actions{display:flex;align-items:center;gap:8px}
 @media (max-width:640px){.dawn-header__nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
@@ -81,7 +83,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 .dawn-footer__inner{display:flex;flex-direction:column;gap:10px}
 .dawn-footer[data-dawn-chrome] p{margin:0;color:inherit}
 .dawn-footer__links,.dawn-footer__fleet{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}
-.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none}
+.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none;display:inline-block;padding-block:10px}
 .dawn-footer[data-dawn-chrome] a:hover,.dawn-footer[data-dawn-chrome] a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
 .dawn-footer[data-dawn-chrome] .dawn-footer__fleet a:first-child{font-weight:700;opacity:.9}
 .dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
@@ -107,7 +109,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
     <h1>Pricing</h1>
     <p class="updated">Last updated 3 December 2026.</p>
     <p>Almost everything Dawn Studio makes is free to use — no account, no payment to start. One product, HuntSteals, offers optional memberships for people who hunt steals full-time.</p>
-    <table>
+    <div class="table-scroll"><table>
       <thead><tr><th>Product</th><th>Price</th><th>Notes</th></tr></thead>
       <tbody>
         <tr><td>OpenMusic</td><td class="price">Free</td><td>Music player, free for everyone.</td></tr>
@@ -121,14 +123,14 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <tr><td>ZHConvert</td><td class="price">Free</td><td>Chinese script conversion.</td></tr>
         <tr><td>HuntSteals</td><td class="price">Free · $19.99 · $39.99 / mo</td><td>Memberships: Free, City Hunter (US$19.99/mo) and Global Hunter (US$39.99/mo) at huntsteals.com.</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>Machine-readable versions: <a href="/pricing.json">pricing.json</a> and <a href="/pricing.md">pricing.md</a>. Questions: <a href="mailto:hello@dawnstudio.app">hello@dawnstudio.app</a>.</p>
     </div>
     <div data-lang-block="zh" lang="zh-Hant" hidden>
     <h1>收費</h1>
     <p class="updated">最後更新：2026 年 12 月 3 日。</p>
     <p>Dawn Studio 幾乎所有產品都免費使用 — 唔使開帳戶，唔使俾錢先用到。只有 HuntSteals 提供可選會籍，俾全職搵平嘢嘅人。</p>
-    <table>
+    <div class="table-scroll"><table>
       <thead><tr><th>產品</th><th>價格</th><th>備註</th></tr></thead>
       <tbody>
         <tr><td>OpenMusic</td><td class="price">免費</td><td>音樂播放器，人人免費。</td></tr>
@@ -142,7 +144,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <tr><td>ZHConvert</td><td class="price">免費</td><td>中文簡繁轉換。</td></tr>
         <tr><td>HuntSteals</td><td class="price">免費 · $19.99 · $39.99 / 月</td><td>會籍：免費、City Hunter（US$19.99/月）、Global Hunter（US$39.99/月），huntsteals.com。</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>機器可讀版本：<a href="/pricing.json">pricing.json</a> 同 <a href="/pricing.md">pricing.md</a>。查詢：<a href="mailto:hello@dawnstudio.app">hello@dawnstudio.app</a>。</p>
     </div>
   </main>
@@ -171,7 +173,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 <footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
   <div class="dawn-footer__inner">
     <p class="dawn-footer__product"><strong>Dawn Studio</strong> · Small tools. Real life.</p>
-    <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/canon">Canon</a></nav>
+    <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/pricing">Pricing</a><a href="/canon">Canon</a></nav>
     <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
     <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
   </div>

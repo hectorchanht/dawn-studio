@@ -1124,11 +1124,11 @@
     }
   
       .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-      .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
+      .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
       .topnav a:hover { color: var(--theme); }
       footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
       footer p { margin: 0; color: var(--muted); }
-      footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
+      footer a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
       footer a:hover { color: var(--theme); }
 
     /* Built in the open — fleet strip (live-initialization sweep capstone, 2026-11-24) */
@@ -1181,14 +1181,14 @@
 <style data-dawn-chrome="style" data-v="1">
 header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:14px var(--dawn-pad,20px);background:var(--dawn-bg,transparent);color:inherit;font:inherit;border:0;flex:none}
 header.dawn-header[data-dawn-chrome]{--logo-max:40px;margin-bottom:var(--dawn-gap,0);border-bottom:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent))}
-header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
 .dawn-header__inner,.dawn-footer__inner{max-width:var(--dawn-max,1080px);margin:0 auto}
 .dawn-header__inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;min-height:44px}
 .dawn-header[data-dawn-chrome] .dawn-header__brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
 .dawn-header__brand img{height:var(--logo-max);width:auto;max-width:none;object-fit:contain;border-radius:8px;flex:none}
 .dawn-header__nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
-.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;padding-block:12px}
 .dawn-header[data-dawn-chrome] .dawn-header__nav a:hover,.dawn-header[data-dawn-chrome] .dawn-header__nav a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
 .dawn-header__actions{display:flex;align-items:center;gap:8px}
 @media (max-width:640px){.dawn-header__nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
@@ -1196,7 +1196,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 .dawn-footer__inner{display:flex;flex-direction:column;gap:10px}
 .dawn-footer[data-dawn-chrome] p{margin:0;color:inherit}
 .dawn-footer__links,.dawn-footer__fleet{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}
-.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none}
+.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none;display:inline-block;padding-block:10px}
 .dawn-footer[data-dawn-chrome] a:hover,.dawn-footer[data-dawn-chrome] a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
 .dawn-footer[data-dawn-chrome] .dawn-footer__fleet a:first-child{font-weight:700;opacity:.9}
 .dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
@@ -1575,7 +1575,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 <footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
   <div class="dawn-footer__inner">
     <p class="dawn-footer__product"><strong>Dawn Studio</strong> · Small tools. Real life.</p>
-    <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/canon">Canon</a></nav>
+    <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/pricing">Pricing</a><a href="/canon">Canon</a></nav>
     <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
     <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
   </div>
@@ -1778,8 +1778,8 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
           en: { kicker: "Script converter \u00b7 Web", pitch: "Simplified \u21c6 Traditional, without mangled subtitles.", detail: "Paste text or drop a file and convert between Simplified and Traditional Chinese with phrase-aware accuracy. Subtitle formats convert dialogue only \u2014 timestamps and tags stay intact.", features: ["Simplified \u21c6 Traditional + auto-detect", "Subtitle-safe: SRT/VTT/LRC/ASS", "Txt, Markdown, JSON, CSV upload"], open: "Open ZhConvert" },
           zh: { kicker: "繁簡轉換 \u00b7 Web", pitch: "簡繁互轉，字幕唔會爛。", detail: "貼上文字或拖放檔案，用詞組級準確度轉換簡繁中文。字幕格式只轉對白——時間軸同標籤原封不動。", features: ["簡繁互轉 + 自動偵測", "字幕安全：SRT/VTT/LRC/ASS", "支援 Txt、Markdown、JSON、CSV 上載"], open: "開啟 ZhConvert" }
         },
-        huntsteals: { name: "HuntSteals", category: { en: "steal hunting", zh: "獵平貨" }, flagship: 3, color: "#ffb020", url: "https://huntsteals.dawnstudio.app", logo: "/logo.png", en: { kicker: "Steal hunting · Web", pitch: "Every marketplace, one steal line.", detail: "HuntSteals watches the resale marketplaces and flags the listings that fall under a fair steal line — city-wide and worldwide — so a genuine bargain never slips past.", features: ["Marketplace-wide watching", "A dynamic steal line", "City Hunter + Global Hunter"], open: "Open HuntSteals" }, zh: { kicker: "獵平貨 · Web", pitch: "所有二手平台，一條平貨線。", detail: "HuntSteals 監察各大二手買賣平台，將跌穿合理平貨線嘅放售即刻標出 — 全城以至全球 — 真正嘅筍盤唔會走漏眼。", features: ["全平台監察", "動態平貨線", "City Hunter + Global Hunter"], open: "開啟 HuntSteals" } },
-    openteacher: { name: "OpenTeacher", category: { en: "learning", zh: "學習" }, flagship: 4, color: "#7dd0ff", url: "https://openteacher.dawnstudio.app", logo: "/logo.png", en: { kicker: "AI teacher · Web", pitch: "Everything you want to learn, handed to you.", detail: "OpenTeacher is a free AI teacher, not an answer machine. Name what you want to learn and it turns verified canon into a path you play — checked as you go, from age 3 to 90.", features: ["Paths built from canon", "Checks that feel like game beats", "For ages 3 to 90"], open: "Open OpenTeacher" }, zh: { kicker: "AI 老師 · Web", pitch: "所有你要學嘅嘢，全部交俾你。", detail: "OpenTeacher 係一位免費嘅 AI 老師，唔係答題機。講出你想學乜，佢就將查證過嘅 canon 變成一條玩得嘅路 — 一路行一路驗，3 歲到 90 歲都啱。", features: ["由 canon 砌出嘅學習路", "遊戲拍子式嘅檢查", "3 歲到 90 歲"], open: "開啟 OpenTeacher" } },
+        huntsteals: { name: "HuntSteals", category: { en: "steal hunting", zh: "獵平貨" }, flagship: 3, color: "#ffb020", url: "https://huntsteals.dawnstudio.app", logo: "/project-logos/huntsteals.png", en: { kicker: "Steal hunting · Web", pitch: "Every marketplace, one steal line.", detail: "HuntSteals watches the resale marketplaces and flags the listings that fall under a fair steal line — city-wide and worldwide — so a genuine bargain never slips past.", features: ["Marketplace-wide watching", "A dynamic steal line", "City Hunter + Global Hunter"], open: "Open HuntSteals" }, zh: { kicker: "獵平貨 · Web", pitch: "所有二手平台，一條平貨線。", detail: "HuntSteals 監察各大二手買賣平台，將跌穿合理平貨線嘅放售即刻標出 — 全城以至全球 — 真正嘅筍盤唔會走漏眼。", features: ["全平台監察", "動態平貨線", "City Hunter + Global Hunter"], open: "開啟 HuntSteals" } },
+    openteacher: { name: "OpenTeacher", category: { en: "learning", zh: "學習" }, flagship: 4, color: "#7dd0ff", url: "https://openteacher.dawnstudio.app", logo: "/project-logos/openteacher.png", en: { kicker: "AI teacher · Web", pitch: "Everything you want to learn, handed to you.", detail: "OpenTeacher is a free AI teacher, not an answer machine. Name what you want to learn and it turns verified canon into a path you play — checked as you go, from age 3 to 90.", features: ["Paths built from canon", "Checks that feel like game beats", "For ages 3 to 90"], open: "Open OpenTeacher" }, zh: { kicker: "AI 老師 · Web", pitch: "所有你要學嘅嘢，全部交俾你。", detail: "OpenTeacher 係一位免費嘅 AI 老師，唔係答題機。講出你想學乜，佢就將查證過嘅 canon 變成一條玩得嘅路 — 一路行一路驗，3 歲到 90 歲都啱。", features: ["由 canon 砌出嘅學習路", "遊戲拍子式嘅檢查", "3 歲到 90 歲"], open: "開啟 OpenTeacher" } },
       };
   /* Dynamic headline (2026-11-24): the hero list is generated from the
      flagship entries of the products catalog above — the same catalog
