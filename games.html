@@ -4,13 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>Games · Dawn Studio</title>
-  <meta name="description" content="Every game in the JadeFall world — Night Hunt, STARBREAKER, Pactbound and the rest of the twelve lines, each one live on its own site, one click to play." />
+  <meta name="description" content="Every game in the JadeFall world — Night Hunt, STARBREAKER, Pactbound and the rest of the twelve lines, eleven live on their own sites and Orbfall in playable preview, one click to play." />
   <link rel="canonical" href="https://dawnstudio.app/games" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dawn Studio" />
   <meta property="og:title" content="Games · Dawn Studio" />
-  <meta property="og:description" content="Every game in the JadeFall world — Night Hunt, STARBREAKER, Pactbound and the rest of the twelve lines, each one live on its own site, one click to play." />
+  <meta property="og:description" content="Every game in the JadeFall world — Night Hunt, STARBREAKER, Pactbound and the rest of the twelve lines, eleven live on their own sites and Orbfall in playable preview, one click to play." />
   <meta property="og:url" content="https://dawnstudio.app/games" />
   <meta property="og:image" content="https://dawnstudio.app/og.png" />
   <meta property="og:image:type" content="image/png" />
@@ -19,7 +25,7 @@
   <meta property="og:image:alt" content="Games · Dawn Studio" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Games · Dawn Studio" />
-  <meta name="twitter:description" content="Every game in the JadeFall world — Night Hunt, STARBREAKER, Pactbound and the rest of the twelve lines, each one live on its own site, one click to play." />
+  <meta name="twitter:description" content="Every game in the JadeFall world — Night Hunt, STARBREAKER, Pactbound and the rest of the twelve lines, eleven live on their own sites and Orbfall in playable preview, one click to play." />
   <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -123,25 +129,45 @@
     .hub:hover { color: var(--theme); }
     @media (max-width: 560px) { .card { height: 260px; } }
   </style>
+<!--dawn-chrome:style-->
+<style data-dawn-chrome="style" data-v="1">
+header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:14px var(--dawn-pad,20px);background:var(--dawn-bg,transparent);color:inherit;font:inherit;border:0;flex:none}
+header.dawn-header[data-dawn-chrome]{--logo-max:40px;margin-bottom:var(--dawn-gap,0);border-bottom:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent))}
+header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+.dawn-header__inner,.dawn-footer__inner{max-width:var(--dawn-max,1080px);margin:0 auto}
+.dawn-header__inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;min-height:44px}
+.dawn-header[data-dawn-chrome] .dawn-header__brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.dawn-header__brand img{height:var(--logo-max);width:auto;max-width:none;object-fit:contain;border-radius:8px;flex:none}
+.dawn-header__nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;padding-block:12px}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a:hover,.dawn-header[data-dawn-chrome] .dawn-header__nav a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-header__actions{display:flex;align-items:center;gap:8px}
+@media (max-width:640px){.dawn-header__nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bottom:40px;border-top:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent));font-size:.875rem;line-height:1.6}
+.dawn-footer__inner{display:flex;flex-direction:column;gap:10px}
+.dawn-footer[data-dawn-chrome] p{margin:0;color:inherit}
+.dawn-footer__links,.dawn-footer__fleet{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}
+.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none;display:inline-block;padding-block:10px}
+.dawn-footer[data-dawn-chrome] a:hover,.dawn-footer[data-dawn-chrome] a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-footer[data-dawn-chrome] .dawn-footer__fleet a:first-child{font-weight:700;opacity:.9}
+.dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
+</style>
+<!--/dawn-chrome:style-->
 </head>
 <body>
   <main>
-    <div class="topbar">
-      <a class="back" href="/">← Dawn Studio</a>
-      <nav class="topnav" aria-label="Dawn Studio">
-        <a href="/games">Games</a>
-        <a href="/apps">Apps</a>
-        <a href="/jadefall">JadeFall</a>
-        <a href="/open">Open Series</a>
-        <a href="/treasures">Treasures</a>
-        <a href="/examples">Examples</a>
-        <a href="/changelog">Changelog</a>
-        <a href="/blog">Blog</a>
-      </nav>
-    </div>
+    <!--dawn-chrome:header-->
+<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
+  <div class="dawn-header__inner">
+    <a class="dawn-header__brand" href="/" aria-label="Dawn Studio home"><img src="/logo.png" alt="" width="40" height="40"><span>Dawn Studio</span></a>
+    <nav class="dawn-header__nav" aria-label="Dawn Studio"><a href="/games">Games</a><a href="/apps">Apps</a><a href="/jadefall">JadeFall</a><a href="/open">Open Series</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a></nav>
+  </div>
+</header>
+<!--/dawn-chrome:header-->
 
     <h1>Dawn Studio <span class="accent" data-i18n="pageTitle">Games</span></h1>
-    <p class="lede" data-i18n="lede">Twelve games, one world. Every JadeFall line is live on its own site — pick a door and you are playing. Each card also links into the JadeFall universe hub, where the line's place in the world is written down.</p>
+    <p class="lede" data-i18n="lede">Twelve games, one world. Eleven JadeFall lines are live on their own sites and Orbfall is in playable preview — pick a door and you are playing. Each card also links into the JadeFall universe hub, where the line's place in the world is written down.</p>
     <div class="counts" id="counts"></div>
 
     <div class="toolbar">
@@ -186,20 +212,16 @@
 
     <p class="colophon" data-i18n="colophon">Dawn Studio — one human + AI, building every piece in the open.</p>
 
-    <footer>
-      <p>© 2026 Dawn Studio</p>
-      <a href="/">Home</a>
-      <a href="/games">Games</a>
-      <a href="/apps">Apps</a>
-      <a href="/jadefall">JadeFall</a>
-      <a href="/open">Open Series</a>
-      <a href="/treasures">Treasures</a>
-      <a href="/examples">Examples</a>
-      <a href="/changelog">Changelog</a>
-      <a href="/blog">Blog</a>
-      <a href="/pricing">Pricing</a><a href="/canon">Canon</a>
-      <a href="/privacy.html">Privacy</a>
-    </footer>
+    <!--dawn-chrome:footer-->
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
+  <div class="dawn-footer__inner">
+    <p class="dawn-footer__product"><strong>Dawn Studio</strong> · Small tools. Real life.</p>
+    <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/pricing">Pricing</a><a href="/canon">Canon</a></nav>
+    <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
+    <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
+  </div>
+</footer>
+<!--/dawn-chrome:footer-->
   </main>
 
   <script>
@@ -221,7 +243,7 @@
     var COPY = {
       en: {
         pageTitle: "Games",
-        lede: "Twelve games, one world. Every JadeFall line is live on its own site — pick a door and you are playing. Each card also links into the JadeFall universe hub, where the line's place in the world is written down.",
+        lede: "Twelve games, one world. Eleven JadeFall lines are live on their own sites and Orbfall is in playable preview — pick a door and you are playing. Each card also links into the JadeFall universe hub, where the line's place in the world is written down.",
         gamesTitle: "Games — The JadeFall Series",
         gamesSub: "Twelve games in the JadeFall world",
         fAll: "All", fLive: "Live", fTrial: "Preview",
@@ -233,11 +255,11 @@
         xJadefall: "The JadeFall universe →", xApps: "Apps & software →", xOpen: "The Open Series →", xTreasures: "The Treasures →",
         live: "Live", trial: "Playable preview", dev: "In development",
         go: "Play", hub: "Universe line", shown: "shown",
-        counts: function (g, live) { return "<span><b>" + g + "</b> games</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>one world · <b>玉降 JadeFall</b></span>"; }
+        counts: function (g, live, shown) { return "<span><b>" + ((shown !== undefined && shown < g) ? shown + " / " + g : g) + "</b> games</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>one world · <b>玉降 JadeFall</b></span>"; }
       },
       zh: {
         pageTitle: "遊戲",
-        lede: "十二款遊戲，一個世界。玉降每一條線都喺自己個站上線 — 揀一道門，入去就玩得。每張卡仲連去玉降宇宙 hub，寫明嗰條線喺世界入面嘅位置。",
+        lede: "十二款遊戲，一個世界。玉降十一條線喺自己個站上線，連珠 Orbfall 試玩中 — 揀一道門，入去就玩得。每張卡仲連去玉降宇宙 hub，寫明嗰條線喺世界入面嘅位置。",
         gamesTitle: "遊戲 — 玉降系列",
         gamesSub: "玉降世界旗下十二款遊戲",
         fAll: "全部", fLive: "已上線", fTrial: "試玩中",
@@ -249,7 +271,7 @@
         xJadefall: "玉降宇宙 →", xApps: "App ／ 軟件 →", xOpen: "Open 系列 →", xTreasures: "法寶總冊 →",
         live: "已上線", trial: "試玩中", dev: "開發中",
         go: "開玩", hub: "宇宙線", shown: "項",
-        counts: function (g, live) { return "<span><b>" + g + "</b> 款遊戲</span><span><span class='dot'>●</span> <b>" + live + "</b> 款已開通</span><span>一個世界 · <b>玉降 JadeFall</b></span>"; }
+        counts: function (g, live, shown) { return "<span><b>" + ((shown !== undefined && shown < g) ? shown + " / " + g : g) + "</b> 款遊戲</span><span><span class='dot'>●</span> <b>" + live + "</b> 款已開通</span><span>一個世界 · <b>玉降 JadeFall</b></span>"; }
       }
     };
 
@@ -282,20 +304,22 @@
 
     function render() {
       document.getElementById("grid-games").innerHTML = ITEMS.map(cardHTML).join("");
-      var live = ITEMS.filter(function (i) { return !!i.url; }).length;
+      var live = ITEMS.filter(function (i) { return i.status === "live"; }).length;
       document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, live);
       applyFilter();
     }
 
     function applyFilter() {
       var q = document.getElementById("q").value.trim().toLowerCase();
-      var visible = 0;
+      var visible = 0, visibleLive = 0;
       Array.prototype.forEach.call(document.getElementById("grid-games").children, function (card) {
         var ok = (filter === "all" || card.getAttribute("data-status") === filter) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
         card.classList.toggle("hidden", !ok);
-        if (ok) visible++;
+        if (ok) { visible++; if (card.getAttribute("data-status") === "live") visibleLive++; }
       });
       document.getElementById("count-games").textContent = visible + " " + COPY[lang].shown;
+      // T30 live numbers: header follows the filter (shown / total, live among shown)
+      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, visibleLive, visible);
       document.getElementById("empty").classList.toggle("show", visible === 0);
     }
 

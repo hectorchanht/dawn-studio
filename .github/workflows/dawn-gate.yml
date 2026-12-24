@@ -37,6 +37,12 @@ jobs:
         run: python3 check-media-card.py
       - name: Toast accent border check (all pages)
         run: python3 check-toast-accent.py
+      - name: Card logos check (real project logos, no studio-logo-as-product, no duplicates)
+        run: python3 check-card-logos.py
+      - name: Chrome seam check (header/footer vs fragments)
+        run: python3 chrome/check_chrome.py
+      - name: Site QA check (pricing/gateway/status/privacy/head/llms/naming)
+        run: python3 check-site-qa.py
       - name: Standard sweep check (no glass, 44px tap targets, reduced motion, canonical, OG, footer Pricing)
         if: always()
         run: python3 check-sweep.py

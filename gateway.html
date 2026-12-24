@@ -8,6 +8,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="description" content="Dawn Free Port · 自由港 — the permanent home of Dawn Studio's free apps: OpenMusic, OpenMovies and whatever comes next. Official addresses only. Free forever, no ads, no fakes.">
 <link rel="canonical" href="https://dawnstudio.app/gateway">
 <meta property="og:type" content="website">
@@ -475,7 +478,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange,#E8590C);out
 </main>
 
 <footer><div class="wrap"><span><strong style="color:var(--ink)">Dawn Free Port · 自由港</strong> — Dawn Studio's free apps: OpenMusic, OpenMovies, and whatever comes next. Free, no ads, for as long as we can keep them alive.</span><span class="mono">Free Port v1 · 18 Nov 2026</span></div></footer>
-<div class="toast" id="toast">Copied</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
 <script>
 var OFFICIAL = {
@@ -483,6 +486,14 @@ var OFFICIAL = {
   "openmovies.dawnstudio.app": "OpenMovies",
   "dawnstudio.app": "Dawn Studio"
 };
+/* Every *.dawnstudio.app subdomain is an official Dawn Studio address
+   (openmusic.dawnstudio.app included) — the checker must never flag the
+   studio's own domain as a copycat. */
+function officialName(v){
+  if(OFFICIAL[v]) return OFFICIAL[v];
+  if(v === "dawnstudio.app" || v.slice(-15) === ".dawnstudio.app") return "Dawn Studio";
+  return null;
+}
 function normalize(v){ return v.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0].split("?")[0]; }
 function showToast(msg){
   var t = document.getElementById("toast");
@@ -492,7 +503,8 @@ function showToast(msg){
 }
 function copyText(text){
   function done(){ showToast("Copied — " + text.replace(/^https?:\/\//,"")); }
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(done); } else { done(); }
+  function failed(){ showToast("Copy failed — long-press or select the address to copy it: " + text.replace(/^https?:\/\//,"")); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(failed); } else { failed(); }
 }
 
 /* Tabs */
@@ -530,7 +542,8 @@ document.getElementById("checkForm").addEventListener("submit", function(e){
   var box = document.getElementById("checkResult");
   box.className = "result";
   if(!v){ box.classList.add("warn"); box.textContent = "Paste an address first — e.g. openmusic.lol"; return; }
-  if(OFFICIAL[v]){ box.classList.add("ok"); box.textContent = "✓ Official — " + v + " is the official " + OFFICIAL[v] + " address on this free port. You're safe to use it."; }
+  var official = officialName(v);
+  if(official){ box.classList.add("ok"); box.textContent = "✓ Official — " + v + " is an official " + official + " address. You're safe to use it."; }
   else if(v.indexOf("openmusic") !== -1 || v.indexOf("open-music") !== -1 || v.indexOf("openmovies") !== -1 || v.indexOf("open-movies") !== -1){ box.classList.add("bad"); box.textContent = "✕ Not official — " + v + " uses a Dawn app name but is NOT listed here. Don't log in, don't download anything. Come back to this free port for the real address."; }
   else { box.classList.add("warn"); box.textContent = "? Not a Dawn app address — " + v + " isn't on the official list. Only trust addresses listed on this free port."; }
 });

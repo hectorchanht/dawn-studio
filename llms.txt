@@ -5,7 +5,7 @@
 ## Pages
 
 - [Home](https://dawnstudio.app/): the app shelf and open-source libraries
-- [Games](https://dawnstudio.app/games): every JadeFall game — twelve lines, each live on its own site — plus games built into Dawn apps (Song Beat in OpenMusic)
+- [Games](https://dawnstudio.app/games): every JadeFall game — twelve lines — eleven live on their own sites, Orbfall in playable preview — plus games built into Dawn apps (Song Beat in OpenMusic)
 - [Apps](https://dawnstudio.app/apps): the software shelf — the Open Series and Dawn originals
 - [JadeFall](https://dawnstudio.app/jadefall): the JadeFall universe hub — the world, and the twelve lines' place in it
 - [Open Series](https://dawnstudio.app/open): every Open* product and the idea behind them
@@ -18,7 +18,9 @@
 - [Products](https://dawnstudio.app/products.json): the product registry — every Dawn product with its link, shelf and status (live / trial / building / gelled); every shelf on this site is generated from it
 - [Canon](https://dawnstudio.app/canon): the Dawn canon of canons
 - [Free Port](https://dawnstudio.app/gateway): Dawn Free Port — free apps, official links only
-- [Privacy](https://dawnstudio.app/privacy.html): no accounts, no cookies, cookieless analytics only
+- [Canon](https://dawnstudio.app/canon): the public essence of Dawn Studio — compound growth, the Gate and the Ratchet, the Adaptation Layer
+- [Gateway](https://dawnstudio.app/gateway): Dawn Free Port — the official-address checker for Dawn free apps; every *.dawnstudio.app address is official
+- [Privacy](https://dawnstudio.app/privacy): no accounts, no cookies, anonymous PostHog analytics with a real opt-out
 
 ## Apps
 
@@ -32,6 +34,9 @@
 - [OpenQ](https://openq.dawnstudio.app/): live Q&A rooms with QR join and upvoting
 - [HuntSteals](https://huntsteals.dawnstudio.app): steal hunting — deal scanning past a dynamic steal line
 - [Pennyvest](https://pennyvest.dawnstudio.app): bilingual investment education with model strategies
+- [OpenTeacher](https://openteacher.dawnstudio.app): free AI teacher — verified canon turned into a playable learning path
+- [OpenMovies](https://openmovies.dawnstudio.app): front door to films — find what to watch and get straight to it
+- [HuntSteals](https://huntsteals.dawnstudio.app): steal hunting across resale marketplaces, past a dynamic steal line (Free / City Hunter / Global Hunter)
 
 ## Open-source libraries
 

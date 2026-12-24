@@ -4,6 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>Pricing · Dawn Studio</title>
   <meta name="description" content="What Dawn Studio products cost: almost everything is free; HuntSteals offers optional memberships." />
   <meta property="og:type" content="website" />
@@ -62,6 +68,11 @@
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { font-size: .875rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
     td.price { font-weight: 700; white-space: nowrap; }
+    @media (max-width: 480px) {
+      table { table-layout: fixed; min-width: 0; }
+      th, td { padding: 10px 8px; overflow-wrap: anywhere; }
+      td.price { white-space: normal; overflow-wrap: anywhere; }
+    }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
 <!--dawn-chrome:style-->
@@ -120,7 +131,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <tr><td>Holdr</td><td class="price">Free</td><td>Portfolio tracking.</td></tr>
         <tr><td>Numerology</td><td class="price">Free</td><td>Chinese numerology readings.</td></tr>
         <tr><td>OpenQ</td><td class="price">Free</td><td>Live Q&amp;A.</td></tr>
-        <tr><td>ZHConvert</td><td class="price">Free</td><td>Chinese script conversion.</td></tr>
+        <tr><td>ZhConvert</td><td class="price">Free</td><td>Chinese script conversion.</td></tr>
         <tr><td>HuntSteals</td><td class="price">Free · $19.99 · $39.99 / mo</td><td>Memberships: Free, City Hunter (US$19.99/mo) and Global Hunter (US$39.99/mo) at huntsteals.com.</td></tr>
       </tbody>
     </table></div>
@@ -141,7 +152,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         <tr><td>Holdr</td><td class="price">免費</td><td>投資組合追蹤。</td></tr>
         <tr><td>Numerology</td><td class="price">免費</td><td>中文命理。</td></tr>
         <tr><td>OpenQ</td><td class="price">免費</td><td>即時問答。</td></tr>
-        <tr><td>ZHConvert</td><td class="price">免費</td><td>中文簡繁轉換。</td></tr>
+        <tr><td>ZhConvert</td><td class="price">免費</td><td>中文簡繁轉換。</td></tr>
         <tr><td>HuntSteals</td><td class="price">免費 · $19.99 · $39.99 / 月</td><td>會籍：免費、City Hunter（US$19.99/月）、Global Hunter（US$39.99/月），huntsteals.com。</td></tr>
       </tbody>
     </table></div>

@@ -4,13 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>Apps & software · Dawn Studio</title>
-  <meta name="description" content="The Dawn Studio software shelf — the Open Series and Dawn originals: music, teaching, research, deals, money and more, each live on its own site." />
+  <meta name="description" content="The Dawn Studio software shelf — the Open Series and Dawn originals: music, teaching, research, deals, money and more, live apps and founding landing pages, each on its own site." />
   <link rel="canonical" href="https://dawnstudio.app/apps" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dawn Studio" />
   <meta property="og:title" content="Apps & software · Dawn Studio" />
-  <meta property="og:description" content="The Dawn Studio software shelf — the Open Series and Dawn originals: music, teaching, research, deals, money and more, each live on its own site." />
+  <meta property="og:description" content="The Dawn Studio software shelf — the Open Series and Dawn originals: music, teaching, research, deals, money and more, live apps and founding landing pages, each on its own site." />
   <meta property="og:url" content="https://dawnstudio.app/apps" />
   <meta property="og:image" content="https://dawnstudio.app/og.png" />
   <meta property="og:image:type" content="image/png" />
@@ -19,7 +25,7 @@
   <meta property="og:image:alt" content="Apps & software · Dawn Studio" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Apps & software · Dawn Studio" />
-  <meta name="twitter:description" content="The Dawn Studio software shelf — the Open Series and Dawn originals: music, teaching, research, deals, money and more, each live on its own site." />
+  <meta name="twitter:description" content="The Dawn Studio software shelf — the Open Series and Dawn originals: music, teaching, research, deals, money and more, live apps and founding landing pages, each on its own site." />
   <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +86,7 @@
     .glyph { width: 46px; height: 46px; flex: none; border-radius: 10px; overflow: hidden; background: #000; border: 1px solid var(--line); } .glyph img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .status { flex: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; line-height: 1.5; white-space: nowrap; }
     .status.live { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+    .status.landing { background: color-mix(in srgb, var(--amber, #b97d10) 18%, transparent); color: var(--amber, #b97d10); }
     .status.trial { background: color-mix(in srgb, var(--amber) 20%, transparent); color: var(--amber); }
     .status.dev { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); }
     .card h3 { font-weight: 800; font-size: 19px; line-height: 1.35; letter-spacing: -.01em; margin: 13px 0 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
@@ -115,25 +122,45 @@
     .xband .xrow { display: flex; flex-wrap: wrap; gap: 8px 26px; }
     .xband a { font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; display: inline-flex; min-height: 32px; align-items: center; }
   </style>
+<!--dawn-chrome:style-->
+<style data-dawn-chrome="style" data-v="1">
+header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:14px var(--dawn-pad,20px);background:var(--dawn-bg,transparent);color:inherit;font:inherit;border:0;flex:none}
+header.dawn-header[data-dawn-chrome]{--logo-max:40px;margin-bottom:var(--dawn-gap,0);border-bottom:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent))}
+header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+.dawn-header__inner,.dawn-footer__inner{max-width:var(--dawn-max,1080px);margin:0 auto}
+.dawn-header__inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;min-height:44px}
+.dawn-header[data-dawn-chrome] .dawn-header__brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.dawn-header__brand img{height:var(--logo-max);width:auto;max-width:none;object-fit:contain;border-radius:8px;flex:none}
+.dawn-header__nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;padding-block:12px}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a:hover,.dawn-header[data-dawn-chrome] .dawn-header__nav a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-header__actions{display:flex;align-items:center;gap:8px}
+@media (max-width:640px){.dawn-header__nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bottom:40px;border-top:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent));font-size:.875rem;line-height:1.6}
+.dawn-footer__inner{display:flex;flex-direction:column;gap:10px}
+.dawn-footer[data-dawn-chrome] p{margin:0;color:inherit}
+.dawn-footer__links,.dawn-footer__fleet{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}
+.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none;display:inline-block;padding-block:10px}
+.dawn-footer[data-dawn-chrome] a:hover,.dawn-footer[data-dawn-chrome] a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-footer[data-dawn-chrome] .dawn-footer__fleet a:first-child{font-weight:700;opacity:.9}
+.dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
+</style>
+<!--/dawn-chrome:style-->
 </head>
 <body>
   <main>
-    <div class="topbar">
-      <a class="back" href="/">← Dawn Studio</a>
-      <nav class="topnav" aria-label="Dawn Studio">
-        <a href="/games">Games</a>
-        <a href="/apps">Apps</a>
-        <a href="/jadefall">JadeFall</a>
-        <a href="/open">Open Series</a>
-        <a href="/treasures">Treasures</a>
-        <a href="/examples">Examples</a>
-        <a href="/changelog">Changelog</a>
-        <a href="/blog">Blog</a>
-      </nav>
-    </div>
+    <!--dawn-chrome:header-->
+<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
+  <div class="dawn-header__inner">
+    <a class="dawn-header__brand" href="/" aria-label="Dawn Studio home"><img src="/logo.png" alt="" width="40" height="40"><span>Dawn Studio</span></a>
+    <nav class="dawn-header__nav" aria-label="Dawn Studio"><a href="/games">Games</a><a href="/apps">Apps</a><a href="/jadefall">JadeFall</a><a href="/open">Open Series</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a></nav>
+  </div>
+</header>
+<!--/dawn-chrome:header-->
 
     <h1>Dawn Studio <span class="accent" data-i18n="pageTitle">Apps &amp; software</span></h1>
-    <p class="lede" data-i18n="lede">Software and services by Dawn Studio — the Open Series plus Dawn originals. The games have moved to their own page; everything here is a tool for real life, live on its own site.</p>
+    <p class="lede" data-i18n="lede">Software and services by Dawn Studio — the Open Series plus Dawn originals. The games have moved to their own page; everything here is a tool for real life — live apps and founding landing pages, each on its own site, with its status on the card.</p>
     <div class="counts" id="counts"></div>
 
     <div class="toolbar">
@@ -179,20 +206,16 @@
 
     <p class="colophon" data-i18n="colophon">Dawn Studio — one human + AI, building every piece in the open.</p>
 
-    <footer>
-      <p>© 2026 Dawn Studio</p>
-      <a href="/">Home</a>
-      <a href="/games">Games</a>
-      <a href="/apps">Apps</a>
-      <a href="/jadefall">JadeFall</a>
-      <a href="/open">Open Series</a>
-      <a href="/treasures">Treasures</a>
-      <a href="/examples">Examples</a>
-      <a href="/changelog">Changelog</a>
-      <a href="/blog">Blog</a>
-      <a href="/pricing">Pricing</a><a href="/canon">Canon</a>
-      <a href="/privacy.html">Privacy</a>
-    </footer>
+    <!--dawn-chrome:footer-->
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
+  <div class="dawn-footer__inner">
+    <p class="dawn-footer__product"><strong>Dawn Studio</strong> · Small tools. Real life.</p>
+    <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/pricing">Pricing</a><a href="/canon">Canon</a></nav>
+    <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
+    <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
+  </div>
+</footer>
+<!--/dawn-chrome:footer-->
   </main>
 
   <script>
@@ -206,23 +229,23 @@
       { logo:"project-logos/moneyrate.png", en:"MoneyRate", domain:"moneyrate.dawnstudio.app", descZh:"匯率換算：出門旅行、網購掃貨，一撳知兌幾多。", descEn:"Currency conversion — travelling or shopping abroad, know the rate in one tap.", status:"live", url:"https://moneyrate.dawnstudio.app/", keys:"moneyrate 匯率 兌換 currency exchange", family:"studio" },
       { logo:"project-logos/zhconvert.png", en:"ZhConvert", domain:"zhconvert.dawnstudio.app", descZh:"繁簡轉換：成篇中文一鍵繁轉簡、簡轉繁，唔再逐字改。", descEn:"Traditional ⇄ Simplified Chinese conversion for whole passages, in one click.", status:"live", url:"https://zhconvert.dawnstudio.app/", keys:"zhconvert 繁簡 轉換 chinese convert", family:"studio" },
       { logo:"project-logos/openq.png", en:"OpenQ", domain:"openq.dawnstudio.app", descZh:"公開提問嘅地方：問問題、等答案，知識唔收埋。", descEn:"Open questions, open answers — ask in public and let the knowledge stay public.", status:"live", url:"https://openq.dawnstudio.app/", keys:"openq 問題 提問 questions qa", family:"open" },
-      { logo:"project-logos/openblog.png", en:"OpenBlog", domain:"openblog.dawnstudio.app", descZh:"同 AI 講完嘢，一鍵變成多語言發佈嘅網誌 — 人人都可以出 blog。", descEn:"Talk to an AI, publish a blog in any language — blogging for everyone.", status:"live", url:"https://openblog.dawnstudio.app/", keys:"openblog 網誌 部落格 blog", family:"open" },
-      { logo:"project-logos/openpaper.png", en:"OpenPaper", domain:"openpaper.dawnstudio.app", descZh:"論文館：論文全文公開放好，一篇篇慢慢睇、慢慢查證。", descEn:"A public paper library — full texts, openly shelved, each one open to checking.", status:"live", url:"https://openpaper.dawnstudio.app/", keys:"openpaper 論文 paper research", family:"open" },
-      { logo:"project-logos/openlaw.png", en:"OpenLaw", domain:"openlaw.dawnstudio.app", descZh:"法律資訊入口：法律嘅嘢，寫到人人都睇得明。", descEn:"Legal information written so everyone can actually understand it.", status:"live", url:"https://openlaw.dawnstudio.app/", keys:"openlaw 法律 law legal", family:"open" },
-      { logo:"project-logos/openhealth.png", en:"OpenHealth", domain:"openhealth.dawnstudio.app", descZh:"健康資訊同管理：自己嘅身體，自己睇得清清楚楚。", descEn:"Health information and tracking — your body, made clear to you.", status:"live", url:"https://openhealth.dawnstudio.app/", keys:"openhealth 健康 health", family:"open" },
-      { logo:"project-logos/openbible.png", en:"OpenBible", domain:"openbible.dawnstudio.app", descZh:"聖經研讀：經文公開放好，隨時翻、隨時查。", descEn:"Bible study with the text open to everyone — read and look up anytime.", status:"live", url:"https://openbible.dawnstudio.app/", keys:"openbible 聖經 bible", family:"open" },
-      { logo:"project-logos/openlanguage.png", en:"OpenLanguage", domain:"openlanguage.dawnstudio.app", descZh:"學語言嘅地方：邊種語言都好，開口學就係。", descEn:"Language learning, open to all — whatever the language, start speaking it.", status:"live", url:"https://openlanguage.dawnstudio.app/", keys:"openlanguage 語言 學習 language", family:"open" },
-      { logo:"project-logos/openschool.png", en:"OpenSchool", domain:"openschool.dawnstudio.app", descZh:"開放學校：冇圍牆嘅課室，人人入得嚟學嘢。", descEn:"An open school — a classroom with no walls, everyone can come and learn.", status:"live", url:"https://openschool.dawnstudio.app/", keys:"openschool 學校 課程 school courses", family:"open" },
-      { logo:"logo.png", en:"OpenBook", domain:"openbook.dawnstudio.app", descZh:"開放書庫：書，係攞嚟俾人睇嘅 — 呢度開晒出嚟。", descEn:"An open book collection — books exist to be read, so here they are, open.", status:"live", url:"https://openbook.dawnstudio.app/", keys:"openbook 書 閱讀 book reading", family:"open" },
-      { logo:"logo.png", en:"OpenStory", domain:"openstory.dawnstudio.app", descZh:"故事嘅家：寫故事、睇故事，故事唔應該鎖住。", descEn:"A home for stories — write them, read them; stories shouldn't be locked away.", status:"live", url:"https://openstory.dawnstudio.app/", keys:"openstory 故事 小說 story fiction", family:"open" },
-      { logo:"logo.png", en:"OpenNews", domain:"opennews.dawnstudio.app", descZh:"新聞入口：世界發生咩事，一版睇清。", descEn:"News at a glance — what's happening in the world, on one page.", status:"live", url:"https://opennews.dawnstudio.app/", keys:"opennews 新聞 news", family:"open" },
-      { logo:"project-logos/openpodcast.png", en:"OpenPodcast", domain:"openpodcast.dawnstudio.app", descZh:"播客平台：用耳仔聽嘅節目，想聽就撳。", descEn:"Podcasts — shows for your ears, one tap away.", status:"live", url:"https://openpodcast.dawnstudio.app/", keys:"openpodcast 播客 podcast", family:"open" }
+      { logo:"project-logos/openblog.png", en:"OpenBlog", domain:"openblog.dawnstudio.app", descZh:"同 AI 講完嘢，一鍵變成多語言發佈嘅網誌 — 人人都可以出 blog。", descEn:"Talk to an AI, publish a blog in any language — blogging for everyone.", status:"landing", url:"https://openblog.dawnstudio.app/", keys:"openblog 網誌 部落格 blog", family:"open" },
+      { logo:"project-logos/openpaper.png", en:"OpenPaper", domain:"openpaper.dawnstudio.app", descZh:"論文館：論文全文公開放好，一篇篇慢慢睇、慢慢查證。", descEn:"A public paper library — full texts, openly shelved, each one open to checking.", status:"landing", url:"https://openpaper.dawnstudio.app/", keys:"openpaper 論文 paper research", family:"open" },
+      { logo:"project-logos/openlaw.png", en:"OpenLaw", domain:"openlaw.dawnstudio.app", descZh:"法律資訊入口：法律嘅嘢，寫到人人都睇得明。", descEn:"Legal information written so everyone can actually understand it.", status:"landing", url:"https://openlaw.dawnstudio.app/", keys:"openlaw 法律 law legal", family:"open" },
+      { logo:"project-logos/openhealth.png", en:"OpenHealth", domain:"openhealth.dawnstudio.app", descZh:"健康資訊同管理：自己嘅身體，自己睇得清清楚楚。", descEn:"Health information and tracking — your body, made clear to you.", status:"landing", url:"https://openhealth.dawnstudio.app/", keys:"openhealth 健康 health", family:"open" },
+      { logo:"project-logos/openbible.png", en:"OpenBible", domain:"openbible.dawnstudio.app", descZh:"聖經研讀：經文公開放好，隨時翻、隨時查。", descEn:"Bible study with the text open to everyone — read and look up anytime.", status:"landing", url:"https://openbible.dawnstudio.app/", keys:"openbible 聖經 bible", family:"open" },
+      { logo:"project-logos/openlanguage.png", en:"OpenLanguage", domain:"openlanguage.dawnstudio.app", descZh:"學語言嘅地方：邊種語言都好，開口學就係。", descEn:"Language learning, open to all — whatever the language, start speaking it.", status:"landing", url:"https://openlanguage.dawnstudio.app/", keys:"openlanguage 語言 學習 language", family:"open" },
+      { logo:"project-logos/openschool.png", en:"OpenSchool", domain:"openschool.dawnstudio.app", descZh:"開放學校：冇圍牆嘅課室，人人入得嚟學嘢。", descEn:"An open school — a classroom with no walls, everyone can come and learn.", status:"landing", url:"https://openschool.dawnstudio.app/", keys:"openschool 學校 課程 school courses", family:"open" },
+      { logo:"project-logos/openbook.png", en:"OpenBook", domain:"openbook.dawnstudio.app", descZh:"開放書庫：書，係攞嚟俾人睇嘅 — 呢度開晒出嚟。", descEn:"An open book collection — books exist to be read, so here they are, open.", status:"landing", url:"https://openbook.dawnstudio.app/", keys:"openbook 書 閱讀 book reading", family:"open" },
+      { logo:"project-logos/openstory.png", en:"OpenStory", domain:"openstory.dawnstudio.app", descZh:"故事嘅家：寫故事、睇故事，故事唔應該鎖住。", descEn:"A home for stories — write them, read them; stories shouldn't be locked away.", status:"landing", url:"https://openstory.dawnstudio.app/", keys:"openstory 故事 小說 story fiction", family:"open" },
+      { logo:"project-logos/opennews.png", en:"OpenNews", domain:"opennews.dawnstudio.app", descZh:"新聞入口：世界發生咩事，一版睇清。", descEn:"News at a glance — what's happening in the world, on one page.", status:"landing", url:"https://opennews.dawnstudio.app/", keys:"opennews 新聞 news", family:"open" },
+      { logo:"project-logos/openpodcast.png", en:"OpenPodcast", domain:"openpodcast.dawnstudio.app", descZh:"播客平台：用耳仔聽嘅節目，想聽就撳。", descEn:"Podcasts — shows for your ears, one tap away.", status:"landing", url:"https://openpodcast.dawnstudio.app/", keys:"openpodcast 播客 podcast", family:"open" }
     ];
 
     var COPY = {
       en: {
         pageTitle: "Apps & software",
-        lede: "Software and services by Dawn Studio — the Open Series plus Dawn originals. The games have moved to their own page; everything here is a tool for real life, live on its own site.",
+        lede: "Software and services by Dawn Studio — the Open Series plus Dawn originals. The games have moved to their own page; everything here is a tool for real life — live apps and founding landing pages, each on its own site, with its status on the card.",
         appsTitle: "Apps & Products",
         appsSub: "Software and services by Dawn Studio",
         fAll: "All", fOpen: "Open Series", fStudio: "Dawn Originals",
@@ -232,13 +255,13 @@
         xTitle: "Looking for the games?",
         xSub: "The JadeFall games live on their own pages now — the full game catalogue, and the universe hub behind them.",
         xGames: "Games →", xJadefall: "The JadeFall universe →", xOpen: "The Open Series →", xTreasures: "The Treasures →",
-        live: "Live", trial: "Playable preview", dev: "In development",
+        live: "Live", landing: "Landing — roadmap public", trial: "Playable preview", dev: "In development",
         go: "Visit", soon: "In development — stay tuned", shown: "shown",
-        counts: function (a, live) { return "<span><b>" + a + "</b> apps</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>games live on <b>/games</b></span>"; }
+        counts: function (a, live, shown) { return "<span><b>" + ((shown !== undefined && shown < a) ? shown + " / " + a : a) + "</b> apps</span><span><span class='dot'>●</span> <b>" + live + "</b> open now</span><span>games live on <b>/games</b></span>"; }
       },
       zh: {
         pageTitle: "App ／ 軟件",
-        lede: "Dawn Studio 旗下軟件與服務 — Open 系列加 Dawn 原創。遊戲已經搬咗去自己嗰頁；呢度全部都係日常生活用得到嘅工具，各自喺自己個站上線。",
+        lede: "Dawn Studio 旗下軟件與服務 — Open 系列加 Dawn 原創。遊戲已經搬咗去自己嗰頁；呢度全部都係日常生活用得到嘅工具 — 已上線 app 同創建中 landing 各自喺自己個站，狀態寫喺卡上面。",
         appsTitle: "App ／ 產品",
         appsSub: "Dawn Studio 旗下軟件與服務",
         fAll: "全部", fOpen: "Open 系列", fStudio: "Dawn 原創",
@@ -248,9 +271,9 @@
         xTitle: "想搵遊戲？",
         xSub: "玉降遊戲而家有自己嗰頁 — 完整遊戲目錄，同埋佢哋背後嗰個宇宙 hub。",
         xGames: "遊戲 →", xJadefall: "玉降宇宙 →", xOpen: "Open 系列 →", xTreasures: "法寶總冊 →",
-        live: "已上線", trial: "試玩中", dev: "開發中",
+        live: "已上線", landing: "已初始化 — 路線圖公開", trial: "試玩中", dev: "開發中",
         go: "前往", soon: "開發中，敬請期待", shown: "項",
-        counts: function (a, live) { return "<span><b>" + a + "</b> 個 App</span><span><span class='dot'>●</span> <b>" + live + "</b> 個已開通</span><span>遊戲喺 <b>/games</b></span>"; }
+        counts: function (a, live, shown) { return "<span><b>" + ((shown !== undefined && shown < a) ? shown + " / " + a : a) + "</b> 個 App</span><span><span class='dot'>●</span> <b>" + live + "</b> 個已開通</span><span>遊戲喺 <b>/games</b></span>"; }
       }
     };
 
@@ -265,7 +288,7 @@
       var foot = it.url
         ? "<a class='go' href='" + esc(it.url) + "' target='_blank' rel='noopener'>" + S.go + " <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg></a>"
         : "<span class='soon'>" + S.soon + "</span>";
-      return "<article class='card' data-kind='app' data-family='" + it.family + "' data-keys='" + esc((it.keys + " " + it.en + " " + it.domain).toLowerCase()) + "'>" +
+      return "<article class='card' data-kind='app' data-status='" + it.status + "' data-family='" + it.family + "' data-keys='" + esc((it.keys + " " + it.en + " " + it.domain).toLowerCase()) + "'>" +
         "<div class='card-top'><div class='glyph'><img src='" + esc(it.logo) + "' alt='' width='46' height='46' loading='lazy'></div>" +
         "<span class='status " + it.status + "'>" + S[it.status] + "</span></div>" +
         "<h3>" + esc(it.en) + "</h3>" +
@@ -276,20 +299,22 @@
 
     function render() {
       document.getElementById("grid-apps").innerHTML = ITEMS.map(cardHTML).join("");
-      var live = ITEMS.filter(function (i) { return !!i.url; }).length;
+      var live = ITEMS.filter(function (i) { return i.status === "live"; }).length;
       document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, live);
       applyFilter();
     }
 
     function applyFilter() {
       var q = document.getElementById("q").value.trim().toLowerCase();
-      var visible = 0;
+      var visible = 0, visibleLive = 0;
       Array.prototype.forEach.call(document.getElementById("grid-apps").children, function (card) {
         var ok = (filter === "all" || card.getAttribute("data-family") === filter) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
         card.classList.toggle("hidden", !ok);
-        if (ok) visible++;
+        if (ok) { visible++; if (card.getAttribute("data-status") === "live") visibleLive++; }
       });
       document.getElementById("count-apps").textContent = visible + " " + COPY[lang].shown;
+      // T30 live numbers: header follows the filter (shown / total, live among shown)
+      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, visibleLive, visible);
       document.getElementById("empty").classList.toggle("show", visible === 0);
     }
 
@@ -334,9 +359,28 @@
 <!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->
 <script>
 /* Dawn Game Analytics — shared fleet module (SINGLE SOURCE, do not fork per game).
- * Standard: ~/workspace/dawn-game-analytics-standard.md (v1)
+ * Canonical source: github.com/hectorchanht/dawn-analytics browser/dawn-analytics.js
+ * (inline THIS file byte-for-byte; `node scripts/check-inline.mjs <file>` proves a copy is current).
+ * Standard: ~/workspace/dawn-game-analytics-standard.md (v1.1)
  * Design: hand-rolled PostHog capture-API client. No autocapture, no session
  * recording, no person profiles, no cookies. Anonymous UUID only.
+ * Pseudonymous guardrails (Hector 2026-11-20 ruling, v1.2.0), pinned by
+ * test/browser-guardrails.test.ts in the canonical repo:
+ *   - the ID is a random UUID, never bound to an account: there is no
+ *     identify, every event sets $process_person_profile:false, and caller
+ *     props starting with '$' are dropped (no $set / $identify smuggling);
+ *   - no IP stored: every event carries $ip:'0.0.0.0' + $geoip_disable:true,
+ *     so PostHog ingestion never writes the request IP into the event;
+ *   - resettable: DA.resetId() swaps in a fresh random ID (a new person);
+ *   - opt-out (DA.setOptOut) and Do-Not-Track stop collection entirely.
+ * Client error capture (v1.3.0, on by default, opt out per product with
+ * DA.init({ errors: false })): uncaught errors and unhandled promise
+ * rejections each become ONE `error` event — error_kind, message, source
+ * file, line, col, page path. No stack; quoted text, e-mail addresses, long
+ * numbers and URL queries are stripped from the message; paths carry no
+ * query or fragment. At most 5 per page load, the same error once. Pinned by
+ * test/browser-errors.test.ts. Listeners are added, never assigned, so a
+ * product's own window.onerror keeps working.
  * If PH_KEY is empty the module is a silent no-op (games must never break
  * because analytics is unconfigured or blocked).
  *
@@ -372,8 +416,12 @@
     anonId: '',
     isReturning: false,
     queue: [],
-    timer: null
+    timer: null,
+    errorsSent: 0,
+    errorSeen: {}
   };
+
+  var MAX_ERRORS = 5; // error events per page load
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -417,8 +465,22 @@
       is_returning: state.isReturning,
       platform: platform(),
       $lib: 'dawn-analytics',
-      $lib_version: '1.1.0'
+      $lib_version: '1.3.0',
+      // Guardrails — see header. A non-empty $ip is kept by PostHog ingestion
+      // instead of the request IP (null/'' would be overwritten).
+      $ip: '0.0.0.0',
+      $geoip_disable: true,
+      $process_person_profile: false
     };
+  }
+
+  // Caller props may never set PostHog reserved ($-prefixed) keys: that is how
+  // an IP, a person property or an identify could be smuggled in.
+  function mergeProps(p, props) {
+    if (props) for (var k in props) {
+      if (Object.prototype.hasOwnProperty.call(props, k) && k.charAt(0) !== '$') p[k] = props[k];
+    }
+    return p;
   }
 
   function send(events) {
@@ -457,10 +519,78 @@
     if (!state.inited) return;
     if (optedOut()) { state.enabled = false; return; }
     if (!state.enabled) return;
-    var p = baseProps();
-    if (props) for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k)) p[k] = props[k];
+    var p = mergeProps(baseProps(), props);
     state.queue.push({ event: event, properties: p, timestamp: new Date().toISOString() });
     if (state.queue.length >= 10) flush();
+  }
+
+  // ---- client error capture (v1.3.0) ----
+  // No PII: what a user typed reaches error messages through quoted
+  // snippets (JSON.parse, validation), so every quoted run goes; so do
+  // e-mail addresses, numbers of 5+ digits (amounts, ids) and URL queries.
+  function scrub(msg) {
+    return String(msg)
+      .replace(/^Uncaught (\(in promise\) )?/, '')
+      .replace(/"[^"]*"|'[^']*'|`[^`]*`/g, '"..."')
+      .replace(/[^\s@"'`]+@[^\s@"'`]+\.[a-z]{2,}/gi, '[email]')
+      .replace(/(https?:\/\/[^\s?#"'`]*)[?#][^\s"'`]*/gi, '$1')
+      .replace(/\d{5,}/g, '#')
+      .slice(0, 200);
+  }
+
+  // Same-origin file → its path; another origin → origin + path. Never a
+  // query or fragment (tokens live there).
+  function where(url) {
+    if (!url) return '';
+    try {
+      var u = new URL(String(url), location.href);
+      return u.origin === location.origin ? u.pathname : u.origin + u.pathname;
+    } catch (e) { return ''; }
+  }
+
+  function describeReason(r) {
+    if (r instanceof Error || (r && typeof r === 'object' && 'message' in r && 'name' in r)) {
+      return (r.name ? r.name + ': ' : '') + r.message;
+    }
+    if (typeof r === 'string') return r;
+    return 'non-error rejection';
+  }
+
+  function captureError(kind, message, source, line, col) {
+    if (state.errorsSent >= MAX_ERRORS) return;
+    var msg = scrub(message);
+    var src = where(source);
+    var key = kind + '|' + msg + '|' + src + '|' + line;
+    if (state.errorSeen[key]) return;
+    state.errorSeen[key] = 1;
+    state.errorsSent++;
+    track('error', {
+      error_kind: kind,
+      message: msg,
+      source: src,
+      line: typeof line === 'number' ? line : 0,
+      col: typeof col === 'number' ? col : 0,
+      page_path: location.pathname
+    });
+    flush(); // now: the page may be about to die
+  }
+
+  function onError(e) {
+    try {
+      // Script errors are ErrorEvents; a bare Event (a resource that failed
+      // to load, a synthetic dispatch) is not a client JS error.
+      if (!e || typeof e.message !== 'string' || !e.message && !e.error) return;
+      var m = e.error ? describeReason(e.error) : e.message;
+      captureError('error', m, e.filename, e.lineno, e.colno);
+    } catch (x) {}
+  }
+
+  function onRejection(e) {
+    try {
+      var m;
+      try { m = describeReason(e && e.reason); } catch (x) { m = 'unreadable rejection'; }
+      captureError('rejection', m, '', 0, 0);
+    } catch (x) {}
   }
 
   function init(opts) {
@@ -494,14 +624,21 @@
 
     state.timer = setInterval(flush, 5000);
 
+    if (opts.errors !== false) {
+      window.addEventListener('error', onError);
+      window.addEventListener('unhandledrejection', onRejection);
+    }
+
     function endSession() {
       if (!state.enabled) return;
-      state.enabled = false;
       var dur = Math.round((Date.now() - state.startedAt) / 1000);
       var p = baseProps();
       p.duration_bucket = bucket(dur);
       state.queue.push({ event: 'session_end', properties: p, timestamp: new Date().toISOString() });
+      // v1.2.0: flush BEFORE disabling — v1.1.0 disabled first, so flush()
+      // returned early and session_end (plus anything queued) was never sent.
       flush();
+      state.enabled = false;
     }
     window.addEventListener('pagehide', endSession);
     document.addEventListener('visibilitychange', function () {
@@ -523,10 +660,26 @@
     }
   }
 
+  // "Reset my anonymous ID": everything after this counts as a NEW person.
+  // Pending events still go out under the old ID first; the old ID is then
+  // never sent again (it was never linked to anything, so nothing to unlink).
+  // Returns the new ID, or '' when collection is off.
+  function resetId() {
+    flush();
+    if (!state.enabled) { lsDel(LS_ANON); return ''; }
+    state.anonId = uuid();
+    lsSet(LS_ANON, state.anonId);
+    state.isReturning = false;
+    state.sessionId = uuid();
+    state.startedAt = Date.now();
+    return state.anonId;
+  }
+
   window.DA = {
     init: init,
     track: track,
     setOptOut: setOptOut,
+    resetId: resetId,
     flush: flush,
     _state: state // exposed for probes/tests only
   };

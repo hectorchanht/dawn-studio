@@ -30,10 +30,25 @@ for path in sorted(glob.glob("blog/*.html")):
     if img.startswith(BASE + "/"):
         local = img[len(BASE) + 1:]
         if not os.path.isfile(local): bad(f"og:image file {local} not in repo")
-        elif local.endswith(".png"):
+        else:
+            want_type = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg"}.get(local.rsplit(".", 1)[-1].lower())
+            if want_type and meta(html, "property", "og:image:type") != want_type:
+                bad(f"og:image:type must be {want_type} for {local}")
             raw = open(local, "rb").read()
-            if raw[:8] != b"\x89PNG\r\n\x1a\n" or struct.unpack(">II", raw[16:24]) != (1200, 630):
-                bad(f"og:image {local} is not a 1200x630 PNG")
+            dims = None
+            if raw[:8] == b"\x89PNG\r\n\x1a\n":
+                dims = struct.unpack(">II", raw[16:24])
+                if dims != (1200, 630): bad(f"og:image {local} is not a 1200x630 PNG")
+            elif raw[:2] == b"\xff\xd8":
+                i = 2
+                while i + 9 < len(raw):
+                    if raw[i] != 0xFF: break
+                    marker, length = raw[i + 1], struct.unpack(">H", raw[i + 2:i + 4])[0]
+                    if marker in (0xC0, 0xC1, 0xC2):
+                        dims = struct.unpack(">HH", raw[i + 5:i + 9])[::-1]; break
+                    i += 2 + length
+            if dims and (meta(html, "property", "og:image:width"), meta(html, "property", "og:image:height")) != (str(dims[0]), str(dims[1])):
+                bad(f"og:image width/height tags != actual {dims[0]}x{dims[1]} for {local}")
     else:
         bad(f"og:image {img!r} is not on {BASE}")
     if f'href="/blog/{slug}"' not in index: bad("not linked from blog.html")

@@ -4,13 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>Privacy · Dawn Studio</title>
-  <link rel="canonical" href="https://dawnstudio.app/privacy.html" />
-  <meta name="description" content="How dawnstudio.app handles your data: no accounts, no cookies, cookieless analytics only." />
+  <link rel="canonical" href="https://dawnstudio.app/privacy" />
+  <meta name="description" content="How dawnstudio.app handles your data: no accounts, no cookies, anonymous PostHog analytics with a real opt-out." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dawn Studio" />
   <meta property="og:title" content="Privacy · Dawn Studio" />
-  <meta property="og:description" content="How dawnstudio.app handles your data: no accounts, no cookies, cookieless analytics only." />
+  <meta property="og:description" content="How dawnstudio.app handles your data: no accounts, no cookies, anonymous PostHog analytics with a real opt-out." />
   <meta property="og:url" content="https://dawnstudio.app/privacy" />
   <meta property="og:image" content="https://dawnstudio.app/og.png" />
   <meta property="og:image:type" content="image/png" />
@@ -19,7 +25,7 @@
   <meta property="og:image:alt" content="Privacy · Dawn Studio" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Privacy · Dawn Studio" />
-  <meta name="twitter:description" content="How dawnstudio.app handles your data: no accounts, no cookies, cookieless analytics only." />
+  <meta name="twitter:description" content="How dawnstudio.app handles your data: no accounts, no cookies, anonymous PostHog analytics with a real opt-out." />
   <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,11 +104,14 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
     <a class="back" href="/">← Dawn Studio</a>
     <div data-lang-block="en" lang="en">
     <h1>Privacy</h1>
-    <p class="updated">Last updated 29 October 2026.</p>
+    <p class="updated">Last updated 23 December 2026.</p>
     <h2>This site</h2>
     <p>dawnstudio.app is a static site. It has no accounts, no sign-up, no comments and no forms, and it does not collect personal information from visitors.</p>
     <h2>Analytics</h2>
-    <p>We use Cloudflare Web Analytics to count visits and see which pages and apps get used. It is cookieless, does not track you across sites, and does not build a profile of you. We see aggregate numbers only.</p>
+    <p>We use PostHog (US cloud, us.i.posthog.com) for anonymous product analytics: pageviews and product events under a random anonymous ID stored in your browser's local storage. No cookies, no session recording, no person profiles, no cross-site tracking, and nothing that identifies you. Cloudflare Web Analytics may also count visits in aggregate.</p>
+    <h2>Opt out of analytics</h2>
+    <p><label><input type="checkbox" id="analytics-optout" /> Opt out of PostHog analytics on this browser</label></p>
+    <p id="analytics-optout-status" role="status" aria-live="polite"></p>
     <h2>The apps</h2>
     <p>Each Dawn Studio app handles data its own way. Most are local-first: your data stays in your browser or on your device unless a feature you use needs a server. Check the app itself for its details.</p>
     <h2>Questions</h2>
@@ -110,11 +119,14 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
     </div>
     <div data-lang-block="zh" lang="zh-Hant" hidden>
     <h1>私隱</h1>
-    <p class="updated">最後更新：2026 年 10 月 29 日。</p>
+    <p class="updated">最後更新：2026 年 12 月 23 日。</p>
     <h2>本網站</h2>
     <p>dawnstudio.app 是靜態網站，沒有帳戶、登記、留言或表格，亦不會收集訪客的個人資料。</p>
     <h2>流量分析</h2>
-    <p>我們使用 Cloudflare Web Analytics 統計瀏覽次數，了解哪些頁面和 app 較多人使用。它不使用 cookie，不會跨網站追蹤你，也不會建立你的個人檔案。我們只看到總體數字。</p>
+    <p>我們使用 PostHog（美國雲端 us.i.posthog.com）做匿名產品分析：以瀏覽器 local storage 入面嘅隨機匿名 ID 記錄 pageview 同產品事件。冇 cookie、冇 session recording、冇個人檔案、唔跨網站追蹤，亦冇任何可以識別你嘅資料。Cloudflare Web Analytics 亦可能以總體數字統計瀏覽。</p>
+    <h2>退出分析</h2>
+    <p><label><input type="checkbox" id="analytics-optout-zh" /> 喺呢個瀏覽器退出 PostHog 分析</label></p>
+    <p id="analytics-optout-status-zh" role="status" aria-live="polite"></p>
     <h2>各個 app</h2>
     <p>每個 Dawn Studio app 各自處理資料。大部分以本機為先：除非你使用的功能需要伺服器，否則資料只會留在你的瀏覽器或裝置上。詳情請查看各 app 本身的說明。</p>
     <h2>查詢</h2>
@@ -152,6 +164,31 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
   </div>
 </footer>
 <!--/dawn-chrome:footer-->
+  <script>
+    (function () {
+      function sync() {
+        var off = false;
+        try { off = localStorage.getItem("dawn-analytics-off") === "1"; } catch (e) {}
+        ["analytics-optout", "analytics-optout-zh"].forEach(function (id) {
+          var el = document.getElementById(id); if (el) el.checked = off;
+        });
+        var msg = off ? "Analytics is off on this browser." : "Analytics is on (anonymous only).";
+        var msgZh = off ? "呢個瀏覽器嘅分析已關閉。" : "分析開啟中（只限匿名）。";
+        var a = document.getElementById("analytics-optout-status"); if (a) a.textContent = msg;
+        var b = document.getElementById("analytics-optout-status-zh"); if (b) b.textContent = msgZh;
+      }
+      ["analytics-optout", "analytics-optout-zh"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("change", function () {
+          if (window.DA && DA.setOptOut) { DA.setOptOut(el.checked); }
+          else { try { el.checked ? localStorage.setItem("dawn-analytics-off", "1") : localStorage.removeItem("dawn-analytics-off"); } catch (e) {} }
+          sync();
+        });
+      });
+      sync();
+    }());
+  </script>
   <!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->
 <script>
 /* Dawn Game Analytics — shared fleet module (SINGLE SOURCE, do not fork per game).

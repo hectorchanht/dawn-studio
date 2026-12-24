@@ -12,7 +12,7 @@
 | Holdr | Free | Free |
 | Numerology | Free | Free |
 | OpenQ | Free | Free |
-| ZHConvert | Free | Free |
+| ZhConvert | Free | Free |
 | HuntSteals | Free / $19.99 / $39.99 per month | Freemium membership: Free, City Hunter ($19.99/mo), Global Hunter ($39.99/mo) |
 
 No accounts are needed to read this site, and no product requires payment to start using it.
