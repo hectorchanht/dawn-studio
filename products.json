@@ -951,6 +951,25 @@
    "descEn": "Buddhism you learn by playing — plant a thought, tend it, watch it grow.",
    "descZh": "玩住學嘅佛法 — 種一個念頭，照顧佢，睇住佢生長。",
    "keys": "dawnbuddha buddha 佛 buddhism"
+  },
+  {
+   "name": "Jade Brawl",
+   "zh": "玉鬥",
+   "glyph": "鬥",
+   "domain": "jadebrawl.dawnstudio.app",
+   "url": "https://jadebrawl.dawnstudio.app/play/",
+   "shelf": "game",
+   "status": "live",
+   "descEn": "Side-scrolling brawler — five fighters, eight modes, from a 1v1 duel to a 30-fighter royale. Made for thumbs, no install.",
+   "descZh": "橫版格鬥：五個角色、八個模式，由一對一死戰打到三十人大亂鬥。為手機而造，唔使安裝。",
+   "keys": "玉鬥 jade brawl jadebrawl 格鬥 橫版 brawler beat em up fighting LF2",
+   "anchor": "jade-brawl",
+   "genreEn": "Side-scrolling brawler",
+   "genreZh": "橫版格鬥",
+   "verb": "轟",
+   "roleEn": "The fist line. When the jade runs out of tricks, it comes down to hands — walk out of the camp, step into the ring, and knock the other one off the edge.",
+   "roleZh": "拳腳之線：玉用到盡，最後都係靠雙手 — 行出營地，踏上擂台，將對手轟落深淵。",
+   "slug": "jadebrawl"
   }
  ]
 }

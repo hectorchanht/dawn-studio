@@ -37,7 +37,7 @@ END = "/* @shelf:end {name} */"
 # Names that are not one CamelCase word on purpose (game titles, the hub, a dual name).
 NAME_EXCEPTIONS = {"Dawn Studio", "OpenAI / OpenLLM", "Night Hunt", "Night Watcher", "Sun Chaser",
                    "Fire and Hope", "Gods' Gambit", "Night Detective", "STARBREAKER", "Numerology",
-                   "Dawn Buddha", "Global News Shorts", "Strange Docs"}
+                   "Dawn Buddha", "Global News Shorts", "Strange Docs", "Jade Brawl"}
 
 
 def load():

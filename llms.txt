@@ -5,9 +5,9 @@
 ## Pages
 
 - [Home](https://dawnstudio.app/): the app shelf and open-source libraries
-- [Games](https://dawnstudio.app/games): every JadeFall game — twelve lines — eleven live on their own sites, Orbfall in playable preview — plus games built into Dawn apps (Song Beat in OpenMusic)
+- [Games](https://dawnstudio.app/games): every JadeFall game — thirteen lines — twelve live on their own sites, Orbfall in playable preview — plus games built into Dawn apps (Song Beat in OpenMusic)
 - [Apps](https://dawnstudio.app/apps): the software shelf — the Open Series and Dawn originals
-- [JadeFall](https://dawnstudio.app/jadefall): the JadeFall universe hub — the world, and the twelve lines' place in it
+- [JadeFall](https://dawnstudio.app/jadefall): the JadeFall universe hub — the world, and the thirteen lines' place in it
 - [Open Series](https://dawnstudio.app/open): every Open* product and the idea behind them
 - [Treasures](https://dawnstudio.app/treasures): the machinery behind the studio — the flywheels, probes, gates and shared libraries that let one human + AI ship all of this, named and public
 - [Thorn Studio](https://dawnstudio.app/thorn): Dawn Studio's Rust line — end goal, roadmap and honest status, with crate one (thorn-lrc, a timed-lyrics parser) running live as WebAssembly

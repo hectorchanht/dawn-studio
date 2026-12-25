@@ -319,6 +319,7 @@
     }
   },
   "pending": {
+    "jadebrawl": "listed 2026-12-24; the landing (index.html) still has its own header/footer around the shared ⚙ sheet — run dawn-chrome.mjs adopt there; /play/ stays chrome-free (遊戲畫面第一法)",
     "beastbrawl": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "emberhaven": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",
     "fireandhope": "shelf game with no landing page: index.html is the play screen, which stays chrome-free (遊戲畫面第一法) — Hector picks landing page / exempt / footer below play (human gate) — board todo dawn-chrome-fleet-rollout-3",

@@ -168,6 +168,28 @@ class ShelfSeams(unittest.TestCase):
         for phrase in ("free forever", "forever free", "永久免費", "永遠免費"):
             self.assertNotIn(phrase, low)
 
+    def test_copy_counts_the_games_the_registry_holds(self):
+        # "Thirteen games, twelve live" is typed in page copy; adding a game must fail here until the words follow.
+        en = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
+        zh = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"] + ["十" + c for c in "一二三四五六七八九"] + ["二十"]
+        games = [p for p in shelf.load() if p["shelf"] == "game" and p["status"] != "gelled"]
+        total, live = len(games), sum(1 for p in games if p["status"] == "live")
+        said = {}
+        for page in ("games.html", "jadefall.html", "treasures.html", "llms.txt"):
+            with open(os.path.join(HERE, page), encoding="utf-8") as f:
+                text = f.read()
+            for word in re.findall(r"\b(%s) (?:games|lines|doors)\b" % "|".join(en[2:]), text, re.I):
+                said.setdefault((page, "total"), set()).add(en.index(word.lower()))
+            for word in re.findall(r"\b(%s)(?: JadeFall lines are)? live on their own sites" % "|".join(en[2:]), text, re.I):
+                said.setdefault((page, "live"), set()).add(en.index(word.lower()))
+            for word in re.findall(r"([一二三四五六七八九十]{2,})(?:款遊戲|隻遊戲|道門|條線(?!喺))", text):
+                said.setdefault((page, "total"), set()).add(zh.index(word))
+            for word in re.findall(r"([一二三四五六七八九十]{2,})條線喺自己個站上線", text):
+                said.setdefault((page, "live"), set()).add(zh.index(word))
+        self.assertGreaterEqual(len(said), 6)
+        for (page, kind), got in said.items():
+            self.assertEqual(got, {total if kind == "total" else live}, "%s: %s count in the copy" % (page, kind))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
