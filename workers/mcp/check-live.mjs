@@ -16,6 +16,8 @@ const rpc = async (body) => {
 const getJson = async (url) => {
   const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (r.status !== 200) throw new Error("HTTP " + r.status);
+  // The edge must not hold a copy of these files: a HIT means a deploy can be served stale.
+  if (r.headers.get("cf-cache-status") === "HIT") throw new Error("served from the edge cache");
   return r.json();
 };
 

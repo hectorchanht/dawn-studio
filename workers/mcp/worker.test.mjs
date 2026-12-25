@@ -82,3 +82,14 @@ test("upstream failure is a tool error, not a crash", async () => {
   const r = await handle(post({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_products" } }), async () => { throw new Error("boom"); });
   assert.equal((await r.json()).result.isError, true);
 });
+test("manifest mirrors the server's tools; ARD lists the server card", () => {
+  const m = JSON.parse(readFileSync(root + ".well-known/mcp.json", "utf8"));
+  assert.equal(m.name, "dawn-studio");
+  assert.equal(m.url, "https://mcp.dawnstudio.app/");
+  assert.equal(m.transport, "streamable-http");
+  assert.deepEqual(m.tools, TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })));
+  const ard = JSON.parse(readFileSync(root + ".well-known/ard.json", "utf8"));
+  const e = ard.entries.find((x) => x.type === "application/mcp-server-card+json");
+  assert.equal(e.url, "https://dawnstudio.app/.well-known/mcp.json");
+  assert.equal(readFileSync(root + ".well-known/ai-catalog.json", "utf8"), readFileSync(root + ".well-known/ard.json", "utf8"), "ai-catalog.json is the same catalogue as ard.json");
+});

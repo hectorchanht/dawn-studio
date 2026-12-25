@@ -33,6 +33,14 @@ The blog at `/blog` runs on `openblog.py`, the first cut of `@dawn-studio/blog` 
 - Publish: `python3 openblog.py publish <slug> --approved-by <name>` - only a reviewed, unchanged draft; then commit + push.
 - Gates: `python3 openblog.py check` (offline, in CI), `python3 -m unittest test_openblog` (seam tests, in CI), `python3 openblog.py verify` (live, after deploy).
 
+## MCP server
+
+`workers/mcp/` is the public read-only MCP server at `https://mcp.dawnstudio.app/` (streamable-http, no auth): `list_products`, `get_pricing`, `get_changelog`. It reads `products.json`, `pricing.json` and `changelog.md` from the live site on each call, so changing those files needs no Worker deploy. `.well-known/mcp.json` describes it; `ard.json` / `ai-catalog.json` list it.
+
+- `node --test workers/mcp/worker.test.mjs` - seam tests, in CI; the manifest must equal the server's tools
+- Push to `main` deploys it (`.github/workflows/mcp.yml`): seam tests, a real workerd smoke, deploy, live gate
+- `node workers/mcp/check-live.mjs` - live gate; also runs every 6 h
+
 ## Deployment
 
 Deployed to Cloudflare Pages (project `dawn-studio`) by direct upload — pushing this repo does not deploy the site. The deployed file set is exactly the files in this repo root (plus `project-logos/`).

@@ -1,0 +1,34 @@
+{
+  "name": "dawn-studio",
+  "title": "Dawn Studio",
+  "description": "Read-only public MCP server for Dawn Studio: products, pricing and the progress journal. No authentication, no writes, no user data.",
+  "url": "https://mcp.dawnstudio.app/",
+  "transport": "streamable-http",
+  "auth": { "type": "none" },
+  "documentationUrl": "https://dawnstudio.app/llms.txt",
+  "tools": [
+    {
+      "name": "list_products",
+      "description": "List every Dawn Studio product on the public shelf with name, URL, status (live / trial / building), price and pricing model. price is null when the pricing table does not list the product.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    },
+    {
+      "name": "get_pricing",
+      "description": "Get the Dawn Studio pricing table (currency, products, membership tiers). Optionally filter by product name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "product": { "type": "string", "description": "Product name, case-insensitive substring (e.g. 'huntsteals')." } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_changelog",
+      "description": "Get the latest N entries of the Dawn Studio progress journal (changelog), newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "limit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 5, "description": "How many entries (1-50, default 5)." } },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

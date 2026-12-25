@@ -22,6 +22,10 @@
 - [Gateway](https://dawnstudio.app/gateway): Dawn Free Port — the official-address checker for Dawn free apps; every *.dawnstudio.app address is official
 - [Privacy](https://dawnstudio.app/privacy): no accounts, no cookies, anonymous PostHog analytics with a real opt-out
 
+## For agents
+
+- [MCP server](https://mcp.dawnstudio.app/): read-only, no sign-in, streamable-http — tools list_products, get_pricing, get_changelog ([manifest](https://dawnstudio.app/.well-known/mcp.json))
+
 ## Apps
 
 - [OpenMusic](https://openmusic.dawnstudio.app): music player across Chinese and independent sources, web + Android

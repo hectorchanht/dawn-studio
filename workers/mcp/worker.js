@@ -149,7 +149,7 @@ export async function handle(request, fetchText) {
 export default {
   async fetch(request) {
     const fetchText = async (path) => {
-      const r = await fetch(SITE + path, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 300, "300-599": 0 } } });
+      const r = await fetch(SITE + path);
       if (!r.ok) throw new Error(path + " -> HTTP " + r.status);
       return r.text();
     };

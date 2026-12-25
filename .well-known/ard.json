@@ -55,6 +55,18 @@
       "trustManifest": { "identity": "did:web:dawnstudio.app", "identityType": "did" }
     },
     {
+      "identifier": "urn:air:dawnstudio.app:mcp:server",
+      "displayName": "Dawn Studio MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://dawnstudio.app/.well-known/mcp.json",
+      "description": "Read-only public MCP server (streamable-http) at https://mcp.dawnstudio.app/. Tools: list_products, get_pricing, get_changelog. No authentication.",
+      "tags": ["mcp", "tools", "products", "pricing", "changelog"],
+      "capabilities": ["read", "list", "call"],
+      "representativeQueries": ["list Dawn Studio products via MCP", "get Dawn Studio pricing", "latest Dawn Studio changelog"],
+      "auth": { "status": "none" },
+      "trustManifest": { "identity": "did:web:dawnstudio.app", "identityType": "did" }
+    },
+    {
       "identifier": "urn:air:dawnstudio.app:doc:sitemap",
       "displayName": "Dawn Studio sitemap",
       "type": "application/xml",
