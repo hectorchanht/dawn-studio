@@ -197,6 +197,15 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
       <div class="grid" id="grid-games"></div>
     </section>
 
+    <section id="sec-appgames" aria-labelledby="appgames-title">
+      <div class="sec-head">
+        <h2 id="appgames-title" data-i18n="appTitle">Games inside Dawn apps</h2>
+        <span class="sec-sub" data-i18n="appSub">Play modes built into a Dawn app — open the app and you are in</span>
+        <span class="sec-count" id="count-appgames"></span>
+      </div>
+      <div class="grid" id="grid-appgames"></div>
+    </section>
+
     <div class="empty" id="empty"><span data-i18n="empty">Nothing matches — try a different keyword.</span></div>
 
     <div class="xband">
@@ -225,6 +234,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
   </main>
 
   <script>
+    /* @shelf:begin games - GENERATED from products.json by shelf.py; do not hand-edit */
     var ITEMS = [
       { logo:"project-logos/nighthunt.png", zh:"夜獵", en:"Night Hunt", domain:"nighthunt.dawnstudio.app", anchor:"night-hunt", genreZh:"即時競技場", genreEn:"Real-time arena", descZh:"玉降競技場即時對戰：入夜開獵，喺場上同其他獵手一決高下。", descEn:"Real-time arena battles in the JadeFall world — the hunt opens at nightfall.", status:"live", url:"https://nighthunt.dawnstudio.app/play/", keys:"夜獵 night hunt nighthunt 競技 對戰 arena" },
       { logo:"project-logos/orbfall.png", zh:"連珠", en:"Orbfall", domain:"orbfall.dawnstudio.app", anchor:"orbfall", genreZh:"落珠解謎", genreEn:"Orb-link puzzle", descZh:"落珠連線解謎：睇準玉珠點落、點連，一線通關。", descEn:"Falling-orb link puzzles — read the drop, chain the jade orbs, clear the line.", status:"trial", url:"https://orbfall.dawnstudio.app/", keys:"連珠 orbfall 解謎 puzzle orbs" },
@@ -239,6 +249,12 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
       { logo:"project-logos/nightdetective.png", zh:"夜案", en:"Night Detective", domain:"nightdetective.dawnstudio.app", anchor:"night-detective", genreZh:"推理查案", genreEn:"Deduction mystery", descZh:"夜半查案：喺玉降世界嘅夜色入面，逐條線索破案。", descEn:"Cases after dark — follow every clue through the JadeFall night and crack the case.", status:"live", url:"https://nightdetective.dawnstudio.app/", keys:"夜案 night detective nightdetective 推理 查案 detective mystery" },
       { logo:"project-logos/goldenseam.png", zh:"金縷玉甲", en:"Goldenseam", domain:"goldenseam.dawnstudio.app", anchor:"goldenseam", genreZh:"機甲決鬥", genreEn:"Mech-armour duels", descZh:"鑄造傳說中嘅金縷玉甲：一片玉一片金，砌出最強防線。", descEn:"Forge the legendary jade armour sewn with gold thread, plate by plate.", status:"live", url:"https://goldenseam.dawnstudio.app/", keys:"金縷玉甲 goldenseam 裝備 鑄造 armour forge" }
     ];
+    /* @shelf:end games */
+    /* @shelf:begin appgames - GENERATED from products.json by shelf.py; do not hand-edit */
+    var APP_GAMES = [
+      { logo:"project-logos/openmusic.svg", zh:"Song Beat 節奏遊戲", en:"Song Beat", host:"OpenMusic", hostPage:"/open", genreZh:"節奏遊戲", genreEn:"Rhythm game", descZh:"任何一首歌播放時跟住節拍撳：音符跟歌詞流落嚟，每條軌同時係一件樂器。四級難度，最高地獄。", descEn:"Tap the lanes in time with any song you play — notes follow the lyrics, every lane is also an instrument. Four difficulties up to Hell.", howZh:"打開 OpenMusic，播一首歌，喺播放中頁面撳「遊戲」。", howEn:"Open OpenMusic, play a song, then tap Game in Now Playing.", status:"live", url:"https://openmusic.dawnstudio.app/", keys:"song beat songbeat rhythm 節奏 音樂遊戲 music game openmusic" }
+    ];
+    /* @shelf:end appgames */
 
     var COPY = {
       en: {
@@ -246,6 +262,8 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         lede: "Twelve games, one world. Eleven JadeFall lines are live on their own sites and Orbfall is in playable preview — pick a door and you are playing. Each card also links into the JadeFall universe hub, where the line's place in the world is written down.",
         gamesTitle: "Games — The JadeFall Series",
         gamesSub: "Twelve games in the JadeFall world",
+        appTitle: "Games inside Dawn apps",
+        appSub: "Play modes built into a Dawn app — open the app and you are in",
         fAll: "All", fLive: "Live", fTrial: "Preview",
         searchPh: "Search games…",
         empty: "Nothing matches — try a different keyword.",
@@ -262,6 +280,8 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         lede: "十二款遊戲，一個世界。玉降十一條線喺自己個站上線，連珠 Orbfall 試玩中 — 揀一道門，入去就玩得。每張卡仲連去玉降宇宙 hub，寫明嗰條線喺世界入面嘅位置。",
         gamesTitle: "遊戲 — 玉降系列",
         gamesSub: "玉降世界旗下十二款遊戲",
+        appTitle: "Dawn App 入面嘅遊戲",
+        appSub: "做咗入 Dawn App 嘅玩法 — 打開個 App 就玩得",
         fAll: "全部", fLive: "已上線", fTrial: "試玩中",
         searchPh: "搜尋遊戲名…",
         empty: "搵唔到符合嘅項目 — 試下另一個關鍵字。",
@@ -302,24 +322,46 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         "<div class='card-foot'>" + foot + "</div></article>";
     }
 
+    function appCardHTML(it) {
+      var S = COPY[lang], zh = lang === "zh";
+      var title = esc(zh ? it.zh : it.en) + (it.zh !== it.en && !zh ? " <span class='sub'>" + esc(it.zh.replace(it.en, "").trim()) + "</span>" : "");
+      var foot = "<a class='go' href='" + esc(it.url) + "' target='_blank' rel='noopener'>" + S.go + " <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg></a>" +
+        "<a class='hub' href='" + esc(it.hostPage) + "'>" + esc(it.host) + "</a>";
+      return "<article class='card' data-kind='game' data-status='" + it.status + "' title='" + esc(zh ? it.descZh : it.descEn) + "' data-keys='" + esc((it.keys + " " + it.zh + " " + it.en + " " + it.host).toLowerCase()) + "'>" +
+        "<div class='card-top'><div class='glyph'><img src='" + esc(it.logo) + "' alt='' width='46' height='46' loading='lazy'></div>" +
+        "<span class='status " + it.status + "'>" + S[it.status] + "</span></div>" +
+        "<h3>" + title + "</h3>" +
+        "<p class='genre'>" + esc(zh ? it.genreZh : it.genreEn) + "</p>" +
+        "<p class='domain'>" + esc(it.host) + "</p>" +
+        "<p class='desc'>" + esc(zh ? it.howZh : it.howEn) + "</p>" +
+        "<div class='card-foot'>" + foot + "</div></article>";
+    }
+
     function render() {
       document.getElementById("grid-games").innerHTML = ITEMS.map(cardHTML).join("");
-      var live = ITEMS.filter(function (i) { return i.status === "live"; }).length;
-      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, live);
+      document.getElementById("grid-appgames").innerHTML = APP_GAMES.map(appCardHTML).join("");
+      var all = ITEMS.concat(APP_GAMES);
+      var live = all.filter(function (i) { return i.status === "live"; }).length;
+      document.getElementById("counts").innerHTML = COPY[lang].counts(all.length, live);
       applyFilter();
     }
 
     function applyFilter() {
       var q = document.getElementById("q").value.trim().toLowerCase();
       var visible = 0, visibleLive = 0;
-      Array.prototype.forEach.call(document.getElementById("grid-games").children, function (card) {
-        var ok = (filter === "all" || card.getAttribute("data-status") === filter) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
-        card.classList.toggle("hidden", !ok);
-        if (ok) { visible++; if (card.getAttribute("data-status") === "live") visibleLive++; }
+      ["games", "appgames"].forEach(function (id) {
+        var shown = 0;
+        Array.prototype.forEach.call(document.getElementById("grid-" + id).children, function (card) {
+          var ok = (filter === "all" || card.getAttribute("data-status") === filter) && (!q || card.getAttribute("data-keys").indexOf(q) !== -1);
+          card.classList.toggle("hidden", !ok);
+          if (ok) { shown++; if (card.getAttribute("data-status") === "live") visibleLive++; }
+        });
+        document.getElementById("count-" + id).textContent = shown + " " + COPY[lang].shown;
+        document.getElementById("sec-" + id).classList.toggle("hidden", shown === 0);
+        visible += shown;
       });
-      document.getElementById("count-games").textContent = visible + " " + COPY[lang].shown;
       // T30 live numbers: header follows the filter (shown / total, live among shown)
-      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length, visibleLive, visible);
+      document.getElementById("counts").innerHTML = COPY[lang].counts(ITEMS.length + APP_GAMES.length, visibleLive, visible);
       document.getElementById("empty").classList.toggle("show", visible === 0);
     }
 

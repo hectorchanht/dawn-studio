@@ -44,7 +44,8 @@ need('aria-live="polite"' in gw and "Copy failed" in gw and ".catch(failed)" in 
 need(".catch(done)" not in gw, "gateway.html: copy failure must not report Copied")
 
 # status truth: index FLEET vs apps/open ITEMS
-fleet = dict(re.findall(r'\{ name: "([^"]+)", url: "[^"]+", status: "(\w+)" \}', read("index.html")))
+fleet = dict(re.findall(r'\{ name:\s*"([^"]+)", url:\s*"[^"]+", status:\s*"(\w+)" \}', read("index.html")))
+need(len(fleet) > 20, "index.html: FLEET not readable - the status-truth check would be blind")
 for page in ("apps.html", "open.html", "games.html"):
     s = read(page)
     need('i.status === "live"' in s, f"{page}: live count must use status===live, not !!url")

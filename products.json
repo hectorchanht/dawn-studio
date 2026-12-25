@@ -285,7 +285,8 @@
    "status": "live",
    "descEn": "A clear portfolio tracker — holdings, transactions and live market prices in one view.",
    "descZh": "清清楚楚嘅投資組合追蹤：持倉、交易同即時市價，一版睇晒。",
-   "keys": "holdr portfolio 投資 組合 stocks"
+   "keys": "holdr portfolio 投資 組合 stocks",
+   "shot": "appshots/holdr.webp"
   },
   {
    "slug": "pennyvest",
@@ -297,7 +298,9 @@
    "status": "live",
    "descEn": "Investment strategies explained clearly, with real-time news for context.",
    "descZh": "投資策略講到明明白白，再配即時新聞做背景。",
-   "keys": "pennyvest invest 投資 strategy news"
+   "keys": "pennyvest invest 投資 strategy news",
+   "shot": "appshots/pennyvest.webp",
+   "logoBg": "#f5f9fb"
   },
   {
    "slug": "clipbin",
@@ -309,7 +312,8 @@
    "status": "live",
    "descEn": "Your private clipboard, on cloud or local — keep the text and images you don't want to lose.",
    "descZh": "你嘅私人剪貼簿，雲端或者本機 — 唔想唔見嘅文字同圖片，放低喺度。",
-   "keys": "clipbin clipboard 剪貼簿 copy paste"
+   "keys": "clipbin clipboard 剪貼簿 copy paste",
+   "shot": "appshots/clipbin.webp"
   },
   {
    "slug": "jadefall",

@@ -47,7 +47,7 @@ class ShelfSeams(unittest.TestCase):
         with open(path, encoding="utf-8") as f:
             src = f.read()
         with open(path, "w", encoding="utf-8") as f:
-            f.write(src.replace('status:"live"', 'status:"dev"', 1))
+            f.write(src.replace('status:"live"', 'status:"landing"', 1))
         code, out = self.gate()
         self.assertEqual(code, 1)
         self.assertIn("apps.html: product list drifted", out)
@@ -57,7 +57,7 @@ class ShelfSeams(unittest.TestCase):
         with open(os.path.join(self.tmp, "index.html"), encoding="utf-8") as f:
             featured = set(re.findall(r'data-product="([a-z0-9-]+)"', f.read()))
         slug = next(p["slug"] for p in products
-                    if p["shelf"] == "open" and p["status"] == "live" and p["slug"] not in featured)
+                    if p["shelf"] == "open" and p["status"] == "live" and p["slug"] not in featured and shelf.logo_of(p))
         for p in products:
             if p["slug"] == slug:
                 p["status"] = "building"
@@ -68,7 +68,7 @@ class ShelfSeams(unittest.TestCase):
         self.assertEqual(self.gate()[0], 0)
         with open(os.path.join(self.tmp, "open.html"), encoding="utf-8") as f:
             line = next(l for l in f if '"https://%s.dawnstudio.app/"' % slug in l)
-        self.assertIn('status:"dev"', line)
+        self.assertIn('status:"landing"', line)
 
     def test_bad_status_and_naming_fail(self):
         products = shelf.load()
@@ -100,13 +100,13 @@ class ShelfSeams(unittest.TestCase):
         self.assertTrue(any("openmusic" in e for e in shelf.featured_errors(products)))
 
     def test_open_now_counts_come_from_status(self):
-        # Building products have a url too, so "open now" must count by status, never by url.
+        # Building products have a url too, and a landing is not open, so "open now" counts status === "live" only.
         for page in ("apps.html", "open.html", "games.html", "jadefall.html"):
             with open(os.path.join(HERE, page), encoding="utf-8") as f:
                 src = f.read()
             m = re.search(r"var live = \w+\.filter\(function \((\w)\) \{ return ([^;]+); \}\)", src)
             if m:
-                self.assertEqual(m.group(2), '%s.status !== "dev"' % m.group(1), page)
+                self.assertEqual(m.group(2), '%s.status === "live"' % m.group(1), page)
                 continue
             # T30: filtered shelves count "open now" inside applyFilter, over the visible cards
             m = re.search(r"if \((\w+(?:\[\w+\])+)\.status !== \"dev\"\) live\+\+", src)

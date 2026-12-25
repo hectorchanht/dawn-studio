@@ -27,6 +27,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+LOGO_ROOT = ROOT
 REGISTRY = os.path.join(ROOT, "products.json")
 STATUSES = ("live", "trial", "building", "gelled")
 SHELVES = ("hub", "open", "studio", "game")
@@ -68,6 +69,15 @@ def on_site(p):
     return p["status"] != "gelled"
 
 
+def logo_of(p):
+    """The product's real mark, project-logos/<slug>.svg|png, or None. A card never shows a text glyph (Hector 2026-12-23)."""
+    for ext in ("svg", "png"):
+        rel = "project-logos/%s.%s" % (p["slug"], ext)
+        if os.path.isfile(os.path.join(LOGO_ROOT, rel)):
+            return rel
+    return None
+
+
 def fleet(products):
     rows = [p for p in products if on_site(p) and p["shelf"] != "game"]
     rows.sort(key=lambda p: 0 if p["status"] == "live" else 1)
@@ -75,19 +85,22 @@ def fleet(products):
 
 
 def card_status(p):
-    return {"live": "live", "trial": "trial", "building": "dev"}[p["status"]]
+    # building = public home up, roadmap public -> the "landing" label on /apps and /open
+    return {"live": "live", "trial": "trial", "building": "dev" if p["shelf"] == "game" else "landing"}[p["status"]]
 
 
 def apps(products, shelves):
-    rows = [p for p in products if on_site(p) and p["shelf"] in shelves]
+    # no real logo yet -> no card (it stays in the index fleet strip); check prints who is waiting
+    rows = [p for p in products if on_site(p) and p["shelf"] in shelves and logo_of(p)]
     rows.sort(key=lambda p: {"live": 0, "trial": 1, "building": 2}[p["status"]])
-    return [js_obj([("glyph", p["glyph"]), ("en", p["name"]), ("domain", p["domain"]), ("descZh", p["descZh"]),
+    extra = lambda p: [(k, p[k]) for k in ("logoBg", "shot") if p.get(k)]
+    return [js_obj([("logo", logo_of(p))] + extra(p) + [("en", p["name"]), ("domain", p["domain"]), ("descZh", p["descZh"]),
                     ("descEn", p["descEn"]), ("status", card_status(p)), ("url", p["url"]), ("keys", p["keys"]),
                     ("family", "open" if p["shelf"] == "open" else "studio")]) for p in rows]
 
 
 def games(products):
-    return [js_obj([("glyph", p["glyph"]), ("zh", p["zh"]), ("en", p["name"]), ("domain", p["domain"]), ("anchor", p["anchor"]),
+    return [js_obj([("logo", logo_of(p)), ("zh", p["zh"]), ("en", p["name"]), ("domain", p["domain"]), ("anchor", p["anchor"]),
                     ("genreZh", p["genreZh"]), ("genreEn", p["genreEn"]), ("descZh", p["descZh"]), ("descEn", p["descEn"]),
                     ("status", card_status(p)), ("url", p["url"]), ("keys", p["keys"])])
             for p in products if on_site(p) and p["shelf"] == "game"]
@@ -103,7 +116,7 @@ def app_games(products):
     """Games that live inside a Dawn app (e.g. Song Beat in OpenMusic). The host product
     owns them in products.json ("games": [...]), so they are never a second registry row
     and never a JadeFall line (check-jadefall-series.py reads shelf == "game" only)."""
-    return [js_obj([("glyph", g["glyph"]), ("zh", g["zh"]), ("en", g["name"]), ("host", p["name"]), ("hostPage", "/open" if p["shelf"] == "open" else "/apps"),
+    return [js_obj([("logo", logo_of(p)), ("zh", g["zh"]), ("en", g["name"]), ("host", p["name"]), ("hostPage", "/open" if p["shelf"] == "open" else "/apps"),
                     ("genreZh", g["genreZh"]), ("genreEn", g["genreEn"]), ("descZh", g["descZh"]), ("descEn", g["descEn"]),
                     ("howZh", g["howZh"]), ("howEn", g["howEn"]), ("status", card_status(p)), ("url", g["url"]), ("keys", g["keys"])])
             for p in products if on_site(p) for g in p.get("games", [])]
@@ -189,6 +202,8 @@ def validate(products):
             for k in need_card:
                 if not p.get(k):
                     errs.append("%s: missing %s (every shelf language must be filled)" % (tag, k))
+        if p["status"] != "gelled" and (p["shelf"] == "game" or p.get("games")) and not logo_of(p):
+            errs.append("%s: no project-logos/%s.png|svg - a games card needs the real mark" % (tag, p["slug"]))
         if p["shelf"] == "game":
             for k in need_game:
                 if not p.get(k):
@@ -243,6 +258,9 @@ def check(products):
         return 1
     live = sum(1 for p in products if p["status"] == "live")
     print("OK shelf registry: %d products (%d live), every page generated from products.json" % (len(products), live))
+    bare = [p["slug"] for p in products if on_site(p) and p["shelf"] in ("open", "studio") and not logo_of(p)]
+    if bare:
+        print("NOTE %d products have no card until project-logos/<slug>.png exists: %s" % (len(bare), ", ".join(bare)))
     return 0
 
 
