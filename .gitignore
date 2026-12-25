@@ -7,3 +7,4 @@ plans/
 
 blog/drafts/
 __pycache__/
+.wrangler/

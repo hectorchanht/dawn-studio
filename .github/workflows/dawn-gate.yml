@@ -92,3 +92,13 @@ jobs:
         run: python3 shelf.py check && python3 test_shelf.py
       - name: JadeFall series-name check selftest (fails if the series label rule breaks)
         run: python3 check-jadefall-series.py --selftest
+
+  mcp:
+    name: MCP server seam tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Handshake, tools, registry + pricing join (workers/mcp)
+        run: node --test workers/mcp/worker.test.mjs

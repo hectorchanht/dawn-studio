@@ -1,0 +1,7 @@
+# Dawn Studio public MCP server (read-only). Deploy: `wrangler deploy` from this dir.
+name = "dawn-studio-mcp"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = false
+
+routes = [{ pattern = "mcp.dawnstudio.app", custom_domain = true }]
