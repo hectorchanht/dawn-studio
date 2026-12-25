@@ -82,6 +82,38 @@ jobs:
       - name: Sign-in email carries link + code in HTML and text (fails if either is dropped)
         run: node workers/dawn-admin/signin-pair.test.mjs
 
+  coverage:
+    # Offline seam tests of the admin Worker, the page scripts and the gates themselves.
+    # Open product bugs print BUG and do not fail; a new break does.
+    name: coverage seam tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Admin sign-in, session and rate limits
+        if: always()
+        run: node workers/dawn-admin/auth-flow.test.mjs
+      - name: Admin money routes (Gumroad token, sales, refund, license keys, spends)
+        if: always()
+        run: node workers/dawn-admin/money-routes.test.mjs
+      - name: Admin pages (analytics summary, outside text shown as text)
+        if: always()
+        run: node workers/dawn-admin/admin-pages.test.mjs
+      - name: Service worker + blog language switch
+        if: always()
+        run: node test_browser_scripts.js
+      - name: Gateway checker, GitHub heatmap, changelog filter
+        if: always()
+        run: node test_page_scripts.js
+      - name: Game chrome T21 seam tests
+        if: always()
+        run: node lib/dawn-game-chrome/v1/t21.test.js
+      - name: Gate selftests, DNS cutover script (fake zone), published facts agree
+        if: always()
+        run: python3 -m unittest test_gates test_ops_scripts test_published_faces
+
   shelf:
     # Own job so it reports even while another dawn-gate step is red.
     name: shelf registry
