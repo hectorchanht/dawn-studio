@@ -490,7 +490,7 @@ var OFFICIAL = {
    (openmusic.dawnstudio.app included) — the checker must never flag the
    studio's own domain as a copycat. */
 function officialName(v){
-  if(OFFICIAL[v]) return OFFICIAL[v];
+  if(Object.prototype.hasOwnProperty.call(OFFICIAL, v)) return OFFICIAL[v];
   if(v === "dawnstudio.app" || v.slice(-15) === ".dawnstudio.app") return "Dawn Studio";
   return null;
 }

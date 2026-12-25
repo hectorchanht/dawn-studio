@@ -123,7 +123,7 @@ async function t(name, fn, { known = false } = {}) {
   await t("gateway: a word that is not an address is never called official", () => {
     const check = checker();
     for (const a of ["constructor", "__proto__"]) assert.notEqual(check(a), "ok", a);
-  }, { known: true }); // OFFICIAL[v] also finds names every JS object inherits
+  });
 
   await t("heatmap: live data shows the latest year, unlabelled, and is kept for later", async () => {
     const h = await heatmap({ reply: TWO_YEARS });

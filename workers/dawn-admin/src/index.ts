@@ -51,7 +51,8 @@ function getCookie(req: Request, name: string): string | null {
   const h = req.headers.get('Cookie') || '';
   for (const part of h.split(';')) {
     const [k, ...v] = part.trim().split('=');
-    if (k === name) return decodeURIComponent(v.join('='));
+    // A cookie we did not write may not be valid URI encoding: read it as absent, not as a crash.
+    if (k === name) { try { return decodeURIComponent(v.join('=')); } catch { return null; } }
   }
   return null;
 }
@@ -634,42 +635,11 @@ async function handleAnalyticsSummary(env: Env): Promise<Response> {
 }
 
 
-// ---------- Spends (Hector's own recurring + one-off, seeded from verified sources) ----------
-
-const SPENDS_SEED_RECURRING: any[] = [
-  { vendor: 'Cloudflare', amount: 5, currency: 'USD', cadence: 'monthly', status: 'active', category: 'Hosting', last_charged: '2026-10-09', next_renewal: 'Monthly (~9th)', notes: 'Workers Paid US$5 fixed + usage. Latest invoice IN-82964257 US$7.25 (incl. R2/AI usage), paid.' },
-  { vendor: 'Google One — Google AI Plus 2 TB', amount: 799, currency: 'HKD', cadence: 'yearly', status: 'active', category: 'Storage / AI', last_charged: '2026-07-18', next_renewal: '2027-07-18', notes: 'Auto-renewing. Order SOP.3398-6124-1713-45134.' },
-  { vendor: 'Porkbun domains (12)', amount: null, currency: 'USD', cadence: 'yearly', status: 'active', category: 'Domains', last_charged: '', next_renewal: 'moneyrate.lol expires 2026-11-10', notes: 'Auto-renew ON: moneyrate.lol, realufo.org (2027-05-21), ownerledgr.com, globalnewsshorts.com, watchthenight.com, strangedocs.com, dawnstudio.app, hectorchan.com. OFF: pennyvest.space, openmusic.lol, holdr.lol, clipbin.lol. Renewal amounts not in audit — verify per domain.' },
-  { vendor: 'X Developer Platform', amount: 10, currency: 'USD', cadence: 'monthly', status: 'unverified', category: 'API', last_charged: '2026-10-02', next_renewal: '', notes: 'US$10 paid 2026-10-02 (receipt 1724-5095, ~CA$14.62). Recurring plan vs pay-per-use credits UNVERIFIED. X bot paused.' },
-  { vendor: 'ElevenLabs Starter', amount: 6, currency: 'USD', cadence: 'monthly', status: 'cancelled', category: 'AI voice', last_charged: '2026-10-03', next_renewal: '', notes: 'Cancelled after the Oct 2026 subscription audit. First month was US$1.05 promo.' },
-];
-const SPENDS_SEED_ONEOFF: any[] = [
-  { spent_on: '2026-10-07', vendor: 'Visions Electronics', amount: 284.30, currency: 'CAD', category: 'other', subject: 'Visions Electronics Electronic Invoice' },
-  { spent_on: '2026-10-08', vendor: 'Epic Games', amount: 0, currency: 'HKD', category: 'Games', subject: 'Your Epic Games Receipt - TerraScape' },
-  { spent_on: '2026-10-08', vendor: 'Epic Games', amount: 0, currency: 'HKD', category: 'Games', subject: 'Your Epic Games Receipt - Out of Sight' },
-  { spent_on: '2026-10-09', vendor: 'Cloudflare', amount: 7.25, currency: 'USD', category: 'Hosting', subject: 'Your invoice is available' },
-  { spent_on: '2026-10-17', vendor: 'Epic Games', amount: 0, currency: 'HKD', category: 'Games', subject: 'Your Epic Games Receipt - Bad Cheese' },
-  { spent_on: '2026-10-17', vendor: 'Epic Games', amount: 0, currency: 'HKD', category: 'Games', subject: 'Your Epic Games Receipt - Agent A: A puzzle in disguise' },
-  { spent_on: '2026-10-24', vendor: 'Pizza 73', amount: 31.39, currency: 'CAD', category: 'Food', subject: 'Pizza 73 Order Confirmation' },
-];
+// ---------- Spends (Hector's own recurring + one-off). The rows live only in dawn-admin-db: this repo is public, never put one here. ----------
 
 async function ensureSpends(env: Env): Promise<void> {
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS spends_recurring (id TEXT PRIMARY KEY, vendor TEXT NOT NULL, amount REAL, currency TEXT, cadence TEXT, status TEXT NOT NULL DEFAULT 'active', category TEXT, last_charged TEXT, next_renewal TEXT, notes TEXT, created_at INTEGER NOT NULL)`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS spends_oneoff (id TEXT PRIMARY KEY, spent_on TEXT, vendor TEXT NOT NULL, amount REAL, currency TEXT, category TEXT, subject TEXT, created_at INTEGER NOT NULL)`).run();
-  const c: any = await env.DB.prepare('SELECT COUNT(*) AS n FROM spends_recurring').first();
-  if (!c || !c.n) {
-    for (const r of SPENDS_SEED_RECURRING) {
-      await env.DB.prepare('INSERT INTO spends_recurring (id, vendor, amount, currency, cadence, status, category, last_charged, next_renewal, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(randomToken(12), r.vendor, r.amount, r.currency, r.cadence, r.status, r.category, r.last_charged, r.next_renewal, r.notes, Date.now()).run();
-    }
-  }
-  const c2: any = await env.DB.prepare('SELECT COUNT(*) AS n FROM spends_oneoff').first();
-  if (!c2 || !c2.n) {
-    for (const r of SPENDS_SEED_ONEOFF) {
-      await env.DB.prepare('INSERT INTO spends_oneoff (id, spent_on, vendor, amount, currency, category, subject, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(randomToken(12), r.spent_on, r.vendor, r.amount, r.currency, r.category, r.subject, Date.now()).run();
-    }
-  }
 }
 
 async function handleSpendsList(env: Env): Promise<Response> {
@@ -679,12 +649,21 @@ async function handleSpendsList(env: Env): Promise<Response> {
   return json({ recurring: rec.results, oneoff: one.results });
 }
 
+const BAD_AMOUNT = 'Amount must be a number, such as 12.50.';
+/** Blank means unknown (null). NaN means the text is not a number: refuse it, D1 would store it as NULL. */
+function parseAmount(v: unknown): number | null {
+  if (v === null || v === undefined || String(v).trim() === '') return null;
+  const n = typeof v === 'number' || typeof v === 'string' ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : NaN;
+}
+
 async function handleSpendsCreate(req: Request, env: Env, kind: string): Promise<Response> {
   await ensureSpends(env);
   let body: any; try { body = await req.json(); } catch { return json({ error: 'Invalid JSON.' }, 400); }
   const vendor = String(body.vendor || '').trim().slice(0, 160);
   if (!vendor) return json({ error: 'Vendor required.' }, 400);
-  const amount = body.amount === null || body.amount === '' || body.amount === undefined ? null : Number(body.amount);
+  const amount = parseAmount(body.amount);
+  if (Number.isNaN(amount)) return json({ error: BAD_AMOUNT }, 400);
   const id = randomToken(12);
   if (kind === 'recurring') {
     await env.DB.prepare('INSERT INTO spends_recurring (id, vendor, amount, currency, cadence, status, category, last_charged, next_renewal, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
@@ -704,15 +683,15 @@ async function handleSpendsModify(req: Request, env: Env, kind: string, id: stri
     return json({ ok: true });
   }
   let body: any; try { body = await req.json(); } catch { return json({ error: 'Invalid JSON.' }, 400); }
+  const hasAmount = body.amount === undefined ? 0 : 1;
+  const amount = parseAmount(body.amount);
+  if (Number.isNaN(amount)) return json({ error: BAD_AMOUNT }, 400);
   if (kind === 'recurring') {
-    let amt: any = null; let hasAmt = false;
-    if (body.amount !== undefined) { hasAmt = true; amt = (body.amount === null || body.amount === '') ? null : Number(body.amount); }
-    else { const cur: any = await env.DB.prepare('SELECT amount FROM spends_recurring WHERE id = ?').bind(id).first(); amt = cur ? cur.amount : null; hasAmt = true; }
-    await env.DB.prepare('UPDATE spends_recurring SET status = COALESCE(?, status), amount = ?, vendor = COALESCE(?, vendor), notes = COALESCE(?, notes), next_renewal = COALESCE(?, next_renewal) WHERE id = ?')
-      .bind(body.status !== undefined ? String(body.status).slice(0, 20) : null, hasAmt ? amt : null, body.vendor !== undefined ? String(body.vendor).slice(0, 160) : null, body.notes !== undefined ? String(body.notes).slice(0, 600) : null, body.next_renewal !== undefined ? String(body.next_renewal).slice(0, 80) : null, id).run();
+    await env.DB.prepare('UPDATE spends_recurring SET status = COALESCE(?, status), amount = CASE WHEN ? THEN ? ELSE amount END, vendor = COALESCE(?, vendor), notes = COALESCE(?, notes), next_renewal = COALESCE(?, next_renewal) WHERE id = ?')
+      .bind(body.status !== undefined ? String(body.status).slice(0, 20) : null, hasAmount, amount, body.vendor !== undefined ? String(body.vendor).slice(0, 160) : null, body.notes !== undefined ? String(body.notes).slice(0, 600) : null, body.next_renewal !== undefined ? String(body.next_renewal).slice(0, 80) : null, id).run();
   } else {
-    await env.DB.prepare('UPDATE spends_oneoff SET vendor = COALESCE(?, vendor), category = COALESCE(?, category), spent_on = COALESCE(?, spent_on) WHERE id = ?')
-      .bind(body.vendor !== undefined ? String(body.vendor).slice(0, 160) : null, body.category !== undefined ? String(body.category).slice(0, 60) : null, body.spent_on !== undefined ? String(body.spent_on).slice(0, 20) : null, id).run();
+    await env.DB.prepare('UPDATE spends_oneoff SET vendor = COALESCE(?, vendor), amount = CASE WHEN ? THEN ? ELSE amount END, category = COALESCE(?, category), spent_on = COALESCE(?, spent_on) WHERE id = ?')
+      .bind(body.vendor !== undefined ? String(body.vendor).slice(0, 160) : null, hasAmount, amount, body.category !== undefined ? String(body.category).slice(0, 60) : null, body.spent_on !== undefined ? String(body.spent_on).slice(0, 20) : null, id).run();
   }
   return json({ ok: true });
 }

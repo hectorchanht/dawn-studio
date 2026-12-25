@@ -236,7 +236,7 @@ await t('a malformed (non-URI) session cookie is treated as signed out, not a cr
   try { r = await call(env, '/api/me', { cookie: '__ds_admin=%E0%A4%A' }); }
   catch (e) { throw new Error('fetch() threw ' + e.name + ' (Worker would answer 500): ' + e.message); }
   assert.equal(r.status, 401);
-}, { known: true }); // getCookie() calls decodeURIComponent unguarded (src/index.ts getCookie)
+});
 
 Date.now = realNow;
 if (failed) { console.log(`${failed} failed`); process.exit(1); }

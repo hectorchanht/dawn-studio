@@ -71,6 +71,21 @@ jobs:
       - name: Dawn 404 fleet-check selftest (soft-200, private page, copied stub and stale list entries each fail)
         run: node lib/dawn-404/v1/fleet-check.js --selftest
 
+  publish-allowlist:
+    # Pages uploads this whole repo. _routes.json is the allowlist; everything else answers 404.
+    name: publish allowlist
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: No repo-only file is published, no spends row in the source
+        run: node test_publish_allowlist.mjs
+      - name: Live - repo-only paths answer 404 and the site still answers
+        if: github.ref == 'refs/heads/main'
+        run: node check-private-live.mjs --wait=420
+
   signin-pair:
     # conv-467: the dawn-admin sign-in email carries magic link + 6-digit code together.
     name: dawn-admin sign-in pair

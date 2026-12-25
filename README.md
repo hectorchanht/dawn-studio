@@ -43,12 +43,17 @@ The blog at `/blog` runs on `openblog.py`, the first cut of `@dawn-studio/blog` 
 
 ## Deployment
 
-Deployed to Cloudflare Pages (project `dawn-studio`) by direct upload — pushing this repo does not deploy the site. The deployed file set is exactly the files in this repo root (plus `project-logos/`).
+Cloudflare Pages builds and deploys this site from this repo on every push to `main`.
+
+Pages uploads the whole repo, so publishing is default-deny: `exclude` in `_routes.json` is the list of published paths, and `functions/_middleware.js` answers 404 for everything else (Workers, workflows, scripts, tests). A new site file outside the listed folders needs a line there.
+
+- `node test_publish_allowlist.mjs` - gate, in CI: no repo-only file published, no unlisted file, no spends row in the source
+- `node check-private-live.mjs` - live gate, after each push to `main`
+
+The admin Worker (`workers/dawn-admin/`) deploys by its own workflow when its folder changes. Its data lives only in D1.
 
 ## Licence
 
 This software is licensed under the PolyForm Noncommercial License 1.0.0 - see [LICENSE](LICENSE).
 
 Commercial or business use of this software requires the prior written acknowledgement of Dawn Studio.
-
-Deploys: Cloudflare Pages builds and deploys this site automatically from this repo on every push to `main` (git-connected, verified 2026-11-30).

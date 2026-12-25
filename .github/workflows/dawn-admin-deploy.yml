@@ -1,12 +1,20 @@
 name: dawn-admin-deploy
 # Deploy the Dawn Studio admin portal (Worker + D1) with the repo's API token.
-# Source lives in workers/dawn-admin/ on branch main.
+# Source lives in workers/dawn-admin/ on branch main. A push that changes it deploys it,
+# after its seam tests pass and only if the publish gate finds no spends row in the source.
 on:
+  push:
+    branches: [main]
+    paths: [workers/dawn-admin/**, .github/workflows/dawn-admin-deploy.yml]
   workflow_dispatch:
     inputs:
       skip_schema:
         description: "Skip D1 schema apply (true/false)"
         default: "false"
+permissions:
+  contents: read
+concurrency:
+  group: dawn-admin-deploy
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -14,8 +22,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: "main" }
-      - run: npm i -g wrangler
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Seam tests + publish gate (gate before production)
+        run: |
+          set -e
+          node test_publish_allowlist.mjs
+          for f in workers/dawn-admin/*.test.mjs; do node "$f"; done
+      - run: npm i -g wrangler@4.177.0
       - run: |
+          set -e
           if [ "${{ github.event.inputs.skip_schema }}" != "true" ]; then
             echo "=== applying D1 schema ==="
             wrangler d1 execute dawn-admin-db --remote --file=workers/dawn-admin/schema.sql
@@ -25,3 +41,14 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Live - sign-in page up, spends closed to strangers, a broken cookie is 401 not 500
+        run: |
+          code() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+          for i in $(seq 1 12); do
+            a=$(code https://dawnstudio.app/admin/login); b=$(code https://dawnstudio.app/admin/api/spends)
+            c=$(code -H 'cookie: __ds_admin=%E0%A4%A' https://dawnstudio.app/admin/api/spends)
+            echo "login $a, spends $b, broken cookie $c"
+            [ "$a $b $c" = "200 401 401" ] && exit 0
+            sleep 5
+          done
+          exit 1

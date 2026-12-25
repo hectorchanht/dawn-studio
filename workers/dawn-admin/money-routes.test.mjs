@@ -150,12 +150,18 @@ await t('keys: revoke and delete touch only the key named; revoke keeps its labe
 });
 
 // ---------------- spends ----------------
-await t('spends: seeded once, not again on every load', async () => {
+await t('spends: an empty ledger stays empty - the source carries no rows of its own', async () => {
   const { call } = signedIn();
+  assert.deepEqual((await call('GET', '/api/spends')).body, { recurring: [], oneoff: [] });
+});
+
+await t('spends: rows already in the database are listed, unchanged on every load', async () => {
+  const { call } = signedIn();
+  await call('POST', '/api/spends/recurring', { vendor: 'R', amount: 3 });
+  await call('POST', '/api/spends/oneoff', { vendor: 'O', amount: 4 });
   const one = (await call('GET', '/api/spends')).body;
-  const two = (await call('GET', '/api/spends')).body;
-  assert.ok(one.recurring.length && one.oneoff.length);
-  assert.deepEqual(two, one);
+  assert.deepEqual([one.recurring.map((r) => r.vendor), one.oneoff.map((r) => r.vendor)], [['R'], ['O']]);
+  assert.deepEqual((await call('GET', '/api/spends')).body, one);
 });
 
 await t('spends: 0 stays 0, blank means unknown, and a missing vendor is refused', async () => {
@@ -187,14 +193,17 @@ await t('spends: an amount that is not a number is refused, not saved as "unknow
   const row = (await call('GET', '/api/spends')).body.recurring.find((x) => x.id === id);
   assert.equal(row.amount, 12.5, `PATCH answered ${r.status} and the stored amount became ${row.amount}`);
   assert.equal(r.status, 400);
-}, { known: true }); // Number('12,50') is NaN, which the database stores as NULL
+  for (const kind of ['recurring', 'oneoff'])
+    assert.equal((await call('POST', `/api/spends/${kind}`, { vendor: 'V', amount: 'abc' })).status, 400, kind);
+});
 
 await t('spends: deleting the last row leaves the list empty', async () => {
   const { call } = signedIn();
+  await call('POST', '/api/spends/oneoff', { vendor: 'V', amount: 5 });
   for (const r of (await call('GET', '/api/spends')).body.oneoff) await call('DELETE', `/api/spends/oneoff/${r.id}`);
   const left = (await call('GET', '/api/spends')).body.oneoff.length;
-  assert.equal(left, 0, `${left} deleted seed rows came back`);
-}, { known: true }); // ensureSpends() re-seeds whenever the table is empty
+  assert.equal(left, 0, `${left} deleted rows came back`);
+});
 
 await t('spends: a one-off amount edit is saved, or refused - not answered ok and dropped', async () => {
   const { call } = signedIn();
@@ -202,7 +211,10 @@ await t('spends: a one-off amount edit is saved, or refused - not answered ok an
   const r = await call('PATCH', `/api/spends/oneoff/${id}`, { amount: 9 });
   const row = (await call('GET', '/api/spends')).body.oneoff.find((x) => x.id === id);
   assert.ok(r.status >= 400 || row.amount === 9, `PATCH answered ${r.status} but the amount is still ${row.amount}`);
-}, { known: true }); // handleSpendsModify's one-off UPDATE has no amount column
+  await call('PATCH', `/api/spends/oneoff/${id}`, { vendor: 'W' });
+  const after = (await call('GET', '/api/spends')).body.oneoff.find((x) => x.id === id);
+  assert.deepEqual([after.vendor, after.amount], ['W', 9]);
+});
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log(knownOpen ? `all passed (${knownOpen} known bugs open)` : 'all passed');

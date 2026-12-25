@@ -10,7 +10,7 @@ const settle = () => new Promise(r => setTimeout(r, 5));
 
 /* A page under the service worker: net maps path -> body string | {status, body} | undefined (offline). */
 function swWorld() {
-  const store = new Map([["dawnstudio-v1", new Map()]]), on = {}, w = { net: {}, store, claimed: false };
+  const store = new Map([["dawnstudio-v2", new Map()]]), on = {}, w = { net: {}, store, claimed: false };
   const key = r => (typeof r === "string" ? ORIGIN + r : r.url);
   const caches = {
     keys: async () => [...store.keys()],
@@ -102,9 +102,9 @@ async function t(name, fn, { known = false } = {}) {
   });
   await t("sw: activating drops caches from older versions and takes over open pages", async () => {
     const w = swWorld();
-    w.store.set("dawnstudio-v0", new Map());
+    w.store.set("dawnstudio-v1", new Map());
     await w.activate();
-    assert.deepEqual([...w.store.keys()], ["dawnstudio-v1"]);
+    assert.deepEqual([...w.store.keys()], ["dawnstudio-v2"]);
     assert.ok(w.claimed);
   });
   /* dawnstudio.app/admin* is a private Worker on the same origin, so it is inside this worker's scope. */
@@ -113,10 +113,14 @@ async function t(name, fn, { known = false } = {}) {
     w.net["/admin/api/keys"] = "active"; await w.get("/admin/api/keys");
     w.net["/admin/api/keys"] = "revoked";
     const second = await w.get("/admin/api/keys");
-    const stored = [...w.store.get("dawnstudio-v1").keys()].filter(k => k.includes("/admin"));
+    const stored = [...w.store.get("dawnstudio-v2").keys()].filter(k => k.includes("/admin"));
     assert.ok(second === undefined || second.body === "revoked", `reload after a change still shows "${second && second.body}"`);
     assert.deepEqual(stored, []);
-  }, { known: true });
+    w.net["/admin"] = "signed in"; await w.get("/admin", { mode: "navigate" });
+    w.net = { "/administrators": "site page" };
+    assert.equal(await w.get("/admin", { mode: "navigate" }), undefined);
+    assert.equal((await w.get("/administrators")).body, "site page");
+  });
 
   await t("lang: English by default; only one language block shows", () => {
     const p = langPage(undefined);
