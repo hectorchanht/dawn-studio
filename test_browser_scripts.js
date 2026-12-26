@@ -4,6 +4,7 @@
  * Run: node test_browser_scripts.js */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert/strict");
+const { seamTests } = require("./scripts/seam-test.cjs");
 const read = f => fs.readFileSync(path.join(__dirname, f), "utf8");
 const ORIGIN = "https://dawnstudio.app";
 const settle = () => new Promise(r => setTimeout(r, 5));
@@ -55,15 +56,7 @@ function langPage(saved, { storageThrows = false } = {}) {
     pressed: () => LANGS.filter(l => buttons[l].attrs["aria-pressed"] === "true") };
 }
 
-let failed = 0, knownOpen = 0;
-/* known: a bug reported but not yet fixed in the product file. Prints BUG without failing the run. */
-async function t(name, fn, { known = false } = {}) {
-  try { await fn(); console.log(`ok   ${name}${known ? " (known bug now passes - drop the known flag)" : ""}`); }
-  catch (e) {
-    if (known) { knownOpen++; console.log(`BUG  ${name}\n     ${e.message}`); }
-    else { failed++; console.log(`FAIL ${name}\n     ${e.message}`); }
-  }
-}
+const { t, finish } = seamTests();
 
 (async () => {
   await t("sw: a page visit shows the new deploy, never the cached copy", async () => {
@@ -140,6 +133,5 @@ async function t(name, fn, { known = false } = {}) {
     assert.deepEqual(langPage("en", { storageThrows: true }).shown(), ["en"]);
   });
 
-  if (failed) { console.log(`${failed} failed`); process.exit(1); }
-  console.log(knownOpen ? `all passed (${knownOpen} known bug open)` : "all passed");
+  finish();
 })();

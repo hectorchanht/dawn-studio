@@ -5,6 +5,7 @@
  * Run: node test_page_scripts.js */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert/strict");
+const { seamTests } = require("./scripts/seam-test.cjs");
 const read = f => fs.readFileSync(path.join(__dirname, f), "utf8");
 const settle = () => new Promise(r => setImmediate(r));
 function inlineScript(file, marker) {
@@ -85,15 +86,7 @@ function journal(query = "") {
     pressed: () => chips.filter(c => c.attrs["aria-pressed"] === "true").map(c => c.attrs["data-filter"]) };
 }
 
-let failed = 0, knownOpen = 0;
-/* known: a bug reported but not yet fixed in the page. Prints BUG without failing the run. */
-async function t(name, fn, { known = false } = {}) {
-  try { await fn(); console.log(`ok   ${name}${known ? " (known bug now passes - drop the known flag)" : ""}`); }
-  catch (e) {
-    if (known) { knownOpen++; console.log(`BUG  ${name}\n     ${e.message}`); }
-    else { failed++; console.log(`FAIL ${name}\n     ${e.message}`); }
-  }
-}
+const { t, finish } = seamTests();
 
 (async () => {
   await t("gateway: an official address passes however it is pasted", () => {
@@ -192,6 +185,5 @@ async function t(name, fn, { known = false } = {}) {
     for (const f of pages) for (const m of fs.readFileSync(path.join(__dirname, f), "utf8").matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) assert.ok(!own.test(m[1]), `${f} paints its own button`);
   });
 
-  if (failed) { console.log(`${failed} failed`); process.exit(1); }
-  console.log(knownOpen ? `all passed (${knownOpen} known bugs open)` : "all passed");
+  finish();
 })();

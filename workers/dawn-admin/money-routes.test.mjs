@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { worker, makeD1 } from './test-harness.mjs';
+import { seamTests } from '../../scripts/seam-test.cjs';
 
 const GUM = 'https://api.gumroad.com/v2';
 let gumCalls = [];
@@ -37,18 +38,7 @@ function signedIn() {
   return { call, token, connect };
 }
 
-let failed = 0;
-let knownOpen = 0;
-// known: a bug reported but not yet fixed in src/index.ts. Prints BUG without failing the run.
-const t = async (name, fn, { known = false } = {}) => {
-  try {
-    await fn();
-    console.log(known ? `ok   ${name} (known bug now passes - drop the known flag)` : `ok   ${name}`);
-  } catch (e) {
-    if (known) { knownOpen++; console.log(`BUG  ${name}\n     ${e.message}`); return; }
-    failed++; console.log(`FAIL ${name}\n     ${e.message}`);
-  }
-};
+const { t, finish } = seamTests();
 
 // ---------------- Gumroad token ----------------
 await t('token: stored only after Gumroad accepts it, and never sent back to the browser', async () => {
@@ -216,5 +206,4 @@ await t('spends: a one-off amount edit is saved, or refused - not answered ok an
   assert.deepEqual([after.vendor, after.amount], ['W', 9]);
 });
 
-if (failed) { console.log(`${failed} failed`); process.exit(1); }
-console.log(knownOpen ? `all passed (${knownOpen} known bugs open)` : 'all passed');
+finish();

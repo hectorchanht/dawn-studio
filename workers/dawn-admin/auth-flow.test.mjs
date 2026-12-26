@@ -8,6 +8,7 @@
 // Run: node workers/dawn-admin/auth-flow.test.mjs   (Node >= 22.13, node:sqlite)
 import assert from 'node:assert/strict';
 import { src, worker, makeD1 } from './test-harness.mjs';
+import { seamTests } from '../../scripts/seam-test.cjs';
 
 const allow = src.match(/const ALLOWLIST = new Set\(\['([^']+)'/);
 assert.ok(allow, 'ALLOWLIST not found in src/index.ts');
@@ -54,19 +55,7 @@ async function requestMail(env, email = ADMIN) {
 }
 const cookieFrom = (res) => (res.headers.get('set-cookie') || '').split(';')[0];
 
-let failed = 0;
-let knownOpen = 0;
-// known: a bug this test exposed that is reported but not yet fixed in src/index.ts. It prints
-// BUG and does not fail the run; once fixed it prints "now passes - drop the known flag".
-const t = async (name, fn, { known = false } = {}) => {
-  try {
-    await fn();
-    console.log(known ? `ok   ${name} (known bug now passes - drop the known flag)` : `ok   ${name}`);
-  } catch (e) {
-    if (known) { knownOpen++; console.log(`BUG  ${name}\n     ${e.message}`); return; }
-    failed++; console.log(`FAIL ${name}\n     ${e.message}`);
-  }
-};
+const { t, finish } = seamTests();
 
 // ---------------- session gate ----------------
 await t('no session: every /api/* route answers 401, pages redirect to /login', async () => {
@@ -239,5 +228,4 @@ await t('a malformed (non-URI) session cookie is treated as signed out, not a cr
 });
 
 Date.now = realNow;
-if (failed) { console.log(`${failed} failed`); process.exit(1); }
-console.log(knownOpen ? `all passed (${knownOpen} known bug open)` : 'all passed');
+finish();
