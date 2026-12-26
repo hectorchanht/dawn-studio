@@ -1,4 +1,6 @@
 {
   "_note": "Shelf products that still serve repo files, each with its reason. The list only shrinks: an entry whose site is clean fails.",
-  "pending": {}
+  "pending": {
+    "nighthunt": "its scope gate (agent-board grant-policy.json) does not allow functions/**, so no session may add the guard until that cap is widened in a reviewed commit; board todo nighthunt-publish-allowlist-cap-2026-12-25"
+  }
 }

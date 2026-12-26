@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**, lib/dawn-404/**]
+    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**, lib/dawn-404/**, lib/dawn-publish/**]
 
 jobs:
   probe:
@@ -32,3 +32,6 @@ jobs:
       - name: Every adopted surface serves the ONE shared Dawn Chrome live; every other one is listed with its reason
         if: always()
         run: node lib/dawn-chrome/v1/dawn-chrome.mjs live
+      - name: No shelf product serves its own repo (README.md, .github/, package.json) - a new site that does goes red here
+        if: always()
+        run: node lib/dawn-publish/v1/dawn-publish.mjs fleet
