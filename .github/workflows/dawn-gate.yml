@@ -77,13 +77,21 @@ jobs:
     # Pages uploads this whole repo. _routes.json is the allowlist; everything else answers 404.
     name: publish allowlist
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      checks: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - name: No repo-only file is published, no spends row in the source
         run: node test_publish_allowlist.mjs
+      - name: Preview - the same on this commit's Pages preview, before it reaches main
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node lib/dawn-publish/v1/dawn-publish.mjs preview .
       - name: Live - repo-only paths answer 404 and the site still answers
         if: github.ref == 'refs/heads/main'
         run: node check-private-live.mjs --wait=420
