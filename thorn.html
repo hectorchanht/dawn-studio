@@ -32,6 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="alternate" type="application/rss+xml" title="Dawn Studio Changelog" href="/changelog/feed.xml" />
+  <link rel="stylesheet" href="/buttons.css">
   <style>
     :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --amber: #f3a23b; --green: #35a66f; --teal: #2e9c95; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
     @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --green: #52c28c; --teal: #55bdb5; } }
@@ -61,8 +62,6 @@
     .counts .dot { color: var(--green); }
     .toolbar { display: flex; justify-content: flex-end; padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
     .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-    .lang-switch button { appearance: none; cursor: pointer; border: none; background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 0 14px; min-height: 44px; }
-    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
     section { margin-top: 40px; }
     section h2 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 12px; }
     section > p { color: var(--muted); max-width: 720px; margin: 0 0 12px; }
@@ -75,7 +74,6 @@
     .lines time { font: 500 12px/1.9 "IBM Plex Mono", monospace; color: var(--teal); flex: none; }
     .ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
     .ctrl input[type=range] { flex: 1 1 200px; accent-color: var(--theme); }
-    .ctrl button { appearance: none; cursor: pointer; border: 1px solid var(--line-strong); background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; border-radius: 10px; padding: 0 16px; min-height: 44px; }
     .clock { font: 500 13px "IBM Plex Mono", monospace; min-width: 7ch; }
     .engine { margin: 12px 0 0; font: 500 12px/1.5 "IBM Plex Mono", monospace; color: var(--teal); }
     .engine.err { color: var(--theme); font-weight: 700; }

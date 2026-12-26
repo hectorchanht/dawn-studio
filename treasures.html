@@ -32,6 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="alternate" type="application/rss+xml" title="Dawn Studio Changelog" href="/changelog/feed.xml" />
+  <link rel="stylesheet" href="/buttons.css">
   <style>
     :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --amber: #f3a23b; --green: #35a66f; --teal: #2e9c95; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
     @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --green: #52c28c; --teal: #55bdb5; } }
@@ -61,8 +62,6 @@
 
     .toolbar { display: flex; justify-content: flex-end; padding: 16px 0 14px; margin-top: 22px; border-bottom: 1px solid var(--line); }
     .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-    .lang-switch button { appearance: none; cursor: pointer; border: none; background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 0 14px; min-height: 44px; }
-    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
     section { margin-top: 40px; }
     .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }

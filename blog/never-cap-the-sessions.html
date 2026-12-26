@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/buttons.css">
   <style>
     :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --theme: #E8590C; --tag: #B34700; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
     @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --tag: #FF9A52; } }
@@ -94,9 +95,7 @@
       .prose table { display: block; overflow-x: auto; }
     }
 
-    .lang-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-    .lang-switch button { min-width: 48px; min-height: 34px; padding: 5px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-weight: 600; }
-    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    .lang-switch { --lang-weight: 600; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
     [hidden] { display: none !important; }
     html[lang^="zh"] h1 { letter-spacing: -.01em; line-height: 1.15; }
     html[lang^="zh"] .prose h2 { letter-spacing: 0; }

@@ -1,0 +1,40 @@
+/* The one place dawnstudio.app buttons get their look (conv-676). A page may size or place a button; it never paints its own. */
+
+/* Buttons and button-shaped links on the shelf and the 404 page. */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 6px; text-decoration: none; font-weight: 600; transition: background-color .3s var(--ease), color .3s var(--ease), transform .5s var(--ease); }
+.button.primary { background: var(--ink); color: var(--bg); }
+.button.secondary { background: transparent; }
+.button:hover { transform: translateY(-2px); }
+.button.secondary:hover { background: var(--surface); }
+.button .btn-glyph { font-size: .95em; line-height: 1; }
+.button.icon-only { width: 48px; min-width: 48px; padding: 0; flex: none; }
+
+/* EN / 中文: a pill in the page header, a square pair in a toolbar. */
+.lang-switch button { min-width: 48px; min-height: 34px; padding: 5px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-weight: var(--lang-weight, inherit); cursor: pointer; }
+.toolbar .lang-switch button { appearance: none; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 0; background: var(--surface); font-size: 14px; font-weight: 700; }
+.lang-switch button[aria-pressed="true"], .toolbar .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* Filters. */
+.chip-btn { appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 14.5px; font-weight: 600; border-radius: 999px; padding: 0 18px; min-height: 44px; transition: background .15s, color .15s, border-color .15s; }
+.chip-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+.chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* Copy a command. */
+.copy-btn { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--bg); opacity: .55; cursor: pointer; padding: 0; }
+.copy-btn:hover { opacity: 1; background: rgba(128, 128, 128, .22); }
+.copy-btn svg { width: 15px; height: 15px; display: block; }
+.copy-btn.copied { opacity: 1; color: #3ddc84; }
+
+/* Player controls. */
+.ctrl button { appearance: none; cursor: pointer; border: 1px solid var(--line-strong); background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; border-radius: 10px; padding: 0 16px; min-height: 44px; }
+
+.button:active, .lang-switch button:active, .copy-btn:active { transform: scale(.98); }
+
+/* The gateway has its own palette. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-size:15px;background:none;color:inherit}
+.btn-primary{background:var(--orange);color:white}
+.btn-primary:hover{background:var(--orange-dark)}
+.btn-ghost{background:transparent;color:#FFF7ED;border-color:rgba(255,255,255,.35)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-sm{min-height:44px;padding:0 16px;font-size:14px}

@@ -184,6 +184,14 @@ async function t(name, fn, { known = false } = {}) {
     assert.equal(k.cats().length, k.all());
   });
 
+  await t("buttons: every page takes its look from /buttons.css and keeps no copy", () => {
+    const own = /^\s*(\.button|\.btn|\.btn-[\w-]+|\.chip-btn|\.copy-btn|\.lang-switch button|\.ctrl button)\b[^{]*\{[^}]*(background|border|border-radius)\s*:/m;
+    const pages = ["", "blog/"].flatMap(d => fs.readdirSync(path.join(__dirname, d)).filter(f => f.endsWith(".html")).map(f => d + f));
+    const linked = pages.filter(f => fs.readFileSync(path.join(__dirname, f), "utf8").includes('href="/buttons.css"'));
+    assert.ok(linked.length >= 21, `only ${linked.length} pages link it`);
+    for (const f of pages) for (const m of fs.readFileSync(path.join(__dirname, f), "utf8").matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) assert.ok(!own.test(m[1]), `${f} paints its own button`);
+  });
+
   if (failed) { console.log(`${failed} failed`); process.exit(1); }
   console.log(knownOpen ? `all passed (${knownOpen} known bugs open)` : "all passed");
 })();

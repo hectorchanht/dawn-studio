@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/buttons.css">
   <style>
     :root { color-scheme: light dark; --bg: #f7f8f5; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --theme: #E8590C; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
     @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; } }
@@ -47,8 +48,6 @@
     .updated { font-size: .875rem; }
     p { max-width: 58ch; }
     .lang-switch { display: inline-flex; float: right; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
-    .lang-switch button { min-width: 48px; min-height: 34px; padding: 5px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
-    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
     [data-lang-block][hidden] { display: none; }
     ::selection { background: color-mix(in srgb, var(--theme) 28%, transparent); color: var(--ink); }
   

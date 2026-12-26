@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/buttons.css">
   <style>
     :root { color-scheme: light dark; --bg: #f7f8f5; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --theme: #E8590C; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
     @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; } }
@@ -40,12 +41,7 @@
     img { width: 64px; height: 64px; border-radius: 12px; }
     h1 { font-size: 3rem; line-height: 1; letter-spacing: -.04em; margin: 24px 0 16px; text-wrap: balance; }
     p { color: var(--muted); margin: 0 0 32px; max-width: 480px; text-wrap: pretty; }
-    .button { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; transition: background-color .3s var(--ease), color .3s var(--ease), transform .5s var(--ease); }
-    .button:hover { transform: translateY(-2px); }
-    .button:active { transform: scale(.98); }
     .lang-switch { display: inline-flex; float: right; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
-    .lang-switch button { min-width: 48px; min-height: 34px; padding: 5px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
-    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
     [data-lang-block][hidden] { display: none; }
     ::selection { background: color-mix(in srgb, var(--theme) 28%, transparent); color: var(--ink); }
     :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
@@ -103,12 +99,12 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
     <div data-lang-block="en" lang="en">
     <h1>This page is not here.</h1>
     <p>The link may be old, or the page may have moved. Everything Dawn Studio makes lives on the app shelf.</p>
-    <a class="button" href="/">Back to the app shelf</a>
+    <a class="button primary" href="/">Back to the app shelf</a>
     </div>
     <div data-lang-block="zh" lang="zh-Hant" hidden>
     <h1>找不到這一頁。</h1>
     <p>連結可能已過時，或頁面已經搬走。Dawn Studio 所有作品都在 App 一覽。</p>
-    <a class="button" href="/">返回 App 一覽</a>
+    <a class="button primary" href="/">返回 App 一覽</a>
     </div>
   </main>
   <script>

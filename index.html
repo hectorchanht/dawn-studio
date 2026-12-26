@@ -36,6 +36,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Dawn Studio","url":"https://dawnstudio.app/","logo":"https://dawnstudio.app/logo.png","description":"Dawn Studio is an independent software studio building focused apps for UAP research, music, steal hunting, learning, numerology and currency conversion, plus open-source libraries."}
   </script>
+  <link rel="stylesheet" href="/buttons.css">
   <style>
     :root {
       color-scheme: light dark;
@@ -136,20 +137,6 @@
       border-radius: 999px;
       background: var(--surface);
     }
-    .lang-switch button {
-      min-width: 48px;
-      min-height: 34px;
-      padding: 5px 12px;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .lang-switch button[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--bg);
-    }
 
     .hero {
       position: relative;
@@ -185,24 +172,6 @@
       gap: 12px;
       margin-top: 32px;
     }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 8px 12px;
-      border: 1px solid var(--ink);
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: background-color .3s var(--ease), color .3s var(--ease), transform .5s var(--ease);
-    }
-    .button.primary { background: var(--ink); color: var(--bg); }
-    .button.secondary { background: transparent; }
-    .button:hover { transform: translateY(-2px); }
-    .button.secondary:hover { background: var(--surface); }
-    .button .btn-glyph { font-size: .95em; line-height: 1; }
     .hero-quiet { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; }
     .hero-quiet a { color: var(--muted); font-weight: 600; text-decoration: none; padding-block: 6px; }
     .hero-quiet a:hover { color: var(--ink); }
@@ -618,7 +587,6 @@
       border: 1px solid var(--line-strong); border-radius: 999px;
     }
     .project-link:hover { border-color: var(--theme); }
-    .button.icon-only { width: 48px; min-width: 48px; padding: 0; flex: none; }
     @media (max-width: 620px) { .hero-actions .button.icon-only { width: 48px; } }
     .project-link:hover svg { transform: translate(3px, -3px); }
 
@@ -672,23 +640,6 @@
       white-space: nowrap;
       overflow-x: auto;
     }
-    .copy-btn {
-      flex: none;
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--bg);
-      opacity: .55;
-      cursor: pointer;
-      padding: 0;
-    }
-    .copy-btn:hover { opacity: 1; background: rgba(128, 128, 128, .22); }
-    .copy-btn svg { width: 15px; height: 15px; display: block; }
-    .copy-btn.copied { opacity: 1; color: #3ddc84; }
     .lib-links {
       display: flex;
       gap: 18px;
@@ -1092,7 +1043,6 @@
     }
     .skip-link:focus-visible { top: 12px; }
     :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
-    .button:active, .lang-switch button:active, .copy-btn:active { transform: scale(.98); }
     .project-link { transition: color .3s var(--ease); }
     .project-link:hover { color: var(--theme); }
     .lib { transition: border-color .3s var(--ease), transform .5s var(--ease); }
