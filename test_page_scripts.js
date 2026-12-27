@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Seam tests for page scripts a visitor relies on that had none: the address checker on /gateway,
- * the GitHub heatmap on the homepage, the category filter on /changelog. Each page's own inline
+ * the GitHub heatmap on the homepage, the category filter on /changelog; plus page CSS seams. Each page's own inline
  * script runs unmodified in a vm with a small fake DOM. No network.
  * Run: node test_page_scripts.js */
 "use strict";
@@ -183,6 +183,15 @@ const { t, finish } = seamTests();
     const linked = pages.filter(f => fs.readFileSync(path.join(__dirname, f), "utf8").includes('href="/buttons.css"'));
     assert.ok(linked.length >= 21, `only ${linked.length} pages link it`);
     for (const f of pages) for (const m of fs.readFileSync(path.join(__dirname, f), "utf8").matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) assert.ok(!own.test(m[1]), `${f} paints its own button`);
+  });
+
+  /* conv-684: a flex item is never narrower than its longest word unless told so; the status pill then left the 320px card.
+   * The rendered check is agent-board tools/design-lint/overflow.js (T40). */
+  await t("jadefall: a long line title shrinks and breaks, so the status pill stays in the card", () => {
+    const rule = read("jadefall.html").match(/^\s*\.line h3 \{([^}]*)\}/m);
+    assert.ok(rule, "no .line h3 rule - test needs updating");
+    assert.match(rule[1], /min-width:\s*0\b/);
+    assert.match(rule[1], /overflow-wrap:\s*anywhere/);
   });
 
   finish();
