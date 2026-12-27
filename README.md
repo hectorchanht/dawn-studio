@@ -1,59 +1,61 @@
 # Dawn Studio
 
-The portfolio site for [dawnstudio.app](https://dawnstudio.app) — Dawn Studio, an independent software studio.
+**[繁體中文](README.md) | [English](README.en.md)**
 
-A single self-contained static site: `index.html` plus its icons, PWA and SEO files. No build step.
+[dawnstudio.app](https://dawnstudio.app) 的作品集網站 — Dawn Studio，獨立軟件工作室。
 
-## Structure
+單一、自足的靜態網站：`index.html` 加上圖示、PWA 及 SEO 檔案。沒有 build 步驟。
 
-- `index.html` — the whole site (EN / 繁中）
-- `privacy.html`, `404.html`
-- `sw.js`, `site.webmanifest`, `robots.txt`, `sitemap.xml` — PWA + SEO
-- `logo.png`, favicons, `icon-maskable-*`, `android-chrome-*` — brand icons
-- `project-logos/` — logos for the apps in the shelf
+## 結構
 
-## Product registry (the shelf)
+- `index.html` — 整個網站（EN / 繁中）
+- `privacy.html`、`404.html`
+- `sw.js`、`site.webmanifest`、`robots.txt`、`sitemap.xml` — PWA + SEO
+- `logo.png`、favicon、`icon-maskable-*`、`android-chrome-*` — 品牌圖示
+- `project-logos/` — shelf 上各 app 的 logo
 
-`products.json` is the one canon of what Dawn has (served at `/products.json`). Every product list on the site — the homepage fleet, `apps`, `open`, `games`, `jadefall` — is a `@shelf` block generated from it by `shelf.py`; never hand-edit those blocks.
+## 產品 registry（the shelf）
 
-- `python3 shelf.py set <slug> status=live` — change a product; registry and every page update in one motion, then the gate runs
-- `python3 shelf.py add domain=x.dawnstudio.app name=X shelf=open status=building ...` — add a product
-- `python3 shelf.py check` + `python3 test_shelf.py` — offline gate, run in CI (`dawn-gate` / `shelf registry` job)
-- `python3 shelf.py probe` — proves every status against the product's own live page; runs every 6 h in CI (`shelf-probe`) and goes red when the shelf would lie
+`products.json` 是 Dawn 所有產品的唯一 canon（於 `/products.json` 提供）。網站上每份產品清單 — 首頁 fleet、`apps`、`open`、`games`、`jadefall` — 都是由 `shelf.py` 從它生成的 `@shelf` 區塊；切勿手改這些區塊。
 
-Statuses: `live` shipped and usable · `trial` playable preview · `building` public home up, first release not out · `gelled` canonised idea, kept off the shelf.
+- `python3 shelf.py set <slug> status=live` — 更改產品；registry 與所有頁面一次過更新，隨後執行 gate
+- `python3 shelf.py add domain=x.dawnstudio.app name=X shelf=open status=building ...` — 新增產品
+- `python3 shelf.py check` + `python3 test_shelf.py` — 離線 gate，在 CI 執行（`dawn-gate` / `shelf registry` job）
+- `python3 shelf.py probe` — 以產品自己的線上頁面核實每個狀態；在 CI 每 6 小時執行一次（`shelf-probe`），shelf 一旦與事實不符即轉紅
+
+狀態：`live` 已推出並可使用 · `trial` 可試玩的預覽 · `building` 公開主頁已上線，首個版本未推出 · `gelled` 已納入 canon 的構思，不放上 shelf。
 
 ## Blog - OpenBlog v0
 
-The blog at `/blog` runs on `openblog.py`, the first cut of `@dawn-studio/blog` ([OpenBlog](https://openblog.dawnstudio.app)):
+`/blog` 的 blog 由 `openblog.py` 運行，即 `@dawn-studio/blog`（[OpenBlog](https://openblog.dawnstudio.app)）的第一版：
 
-- `blog/posts.json` owns every published post's index entry (title + summary in EN / 粵語 / 普通話（繁）/ 普通話（簡）, date) and its sitemap entry. `blog.html` and `sitemap.xml` carry them only between `@openblog` markers - never hand-edit those blocks.
-- Edit: `python3 openblog.py new <slug>` - a draft in `blog/drafts/` (git-ignored, so it can never deploy).
-- Review: `python3 openblog.py review <slug>` - the post gate; records the reviewed file's MD5.
-- Publish: `python3 openblog.py publish <slug> --approved-by <name>` - only a reviewed, unchanged draft; then commit + push.
-- Gates: `python3 openblog.py check` (offline, in CI), `python3 -m unittest test_openblog` (seam tests, in CI), `python3 openblog.py verify` (live, after deploy).
+- `blog/posts.json` 擁有每篇已發佈文章的索引條目（EN / 粵語 / 普通話（繁）/ 普通話（簡）的標題 + 摘要、日期）及其 sitemap 條目。`blog.html` 與 `sitemap.xml` 只在 `@openblog` 標記之間載有這些內容 — 切勿手改這些區塊。
+- 編輯：`python3 openblog.py new <slug>` — 在 `blog/drafts/` 建立草稿（已被 git 忽略，因此絕不會 deploy）。
+- 審閱：`python3 openblog.py review <slug>` — 文章 gate；記錄已審閱檔案的 MD5。
+- 發佈：`python3 openblog.py publish <slug> --approved-by <name>` — 只接受已審閱而未再改動的草稿；然後 commit + push。
+- Gate：`python3 openblog.py check`（離線，在 CI 執行）、`python3 -m unittest test_openblog`（seam test，在 CI 執行）、`python3 openblog.py verify`（線上，deploy 後執行）。
 
 ## MCP server
 
-`workers/mcp/` is the public read-only MCP server at `https://mcp.dawnstudio.app/` (streamable-http, no auth): `list_products`, `get_pricing`, `get_changelog`. It reads `products.json`, `pricing.json` and `changelog.md` from the live site on each call, so changing those files needs no Worker deploy. `.well-known/mcp.json` describes it; `ard.json` / `ai-catalog.json` list it.
+`workers/mcp/` 是位於 `https://mcp.dawnstudio.app/` 的公開唯讀 MCP server（streamable-http，無需 auth）：`list_products`、`get_pricing`、`get_changelog`。每次呼叫都會從線上網站讀取 `products.json`、`pricing.json` 及 `changelog.md`，因此改動這些檔案毋須 deploy Worker。`.well-known/mcp.json` 描述此 server；`ard.json` / `ai-catalog.json` 將其列出。
 
-- `node --test workers/mcp/worker.test.mjs` - seam tests, in CI; the manifest must equal the server's tools
-- Push to `main` deploys it (`.github/workflows/mcp.yml`): seam tests, a real workerd smoke, deploy, live gate
-- `node workers/mcp/check-live.mjs` - live gate; also runs every 6 h
+- `node --test workers/mcp/worker.test.mjs` — seam test，在 CI 執行；manifest 必須與 server 的 tool 一致
+- Push 到 `main` 即 deploy（`.github/workflows/mcp.yml`）：seam test、真實 workerd smoke、deploy、線上 gate
+- `node workers/mcp/check-live.mjs` — 線上 gate；亦每 6 小時執行一次
 
-## Deployment
+## Deploy
 
-Cloudflare Pages builds and deploys this site from this repo on every push to `main`.
+每次 push 到 `main`，Cloudflare Pages 都會從本 repo build 並 deploy 此網站。
 
-Pages uploads the whole repo, so publishing is default-deny: `exclude` in `_routes.json` is the list of published paths, and `functions/_middleware.js` answers 404 for everything else (Workers, workflows, scripts, tests). A new site file outside the listed folders needs a line there.
+Pages 會上傳整個 repo，因此發佈採用 default-deny：`_routes.json` 內的 `exclude` 即已發佈路徑的清單，其餘一切（Worker、workflow、script、測試）由 `functions/_middleware.js` 回應 404。新的網站檔案若不在所列資料夾之內，須在該處加一行。
 
-- `node test_publish_allowlist.mjs` - gate, in CI: no repo-only file published, no unlisted file, no spends row in the source
-- `node check-private-live.mjs` - live gate, after each push to `main`
+- `node test_publish_allowlist.mjs` — gate，在 CI 執行：沒有發佈 repo-only 檔案、沒有未列出的檔案、原始碼中沒有支出資料行
+- `node check-private-live.mjs` — 線上 gate，每次 push 到 `main` 後執行
 
-The admin Worker (`workers/dawn-admin/`) deploys by its own workflow when its folder changes. Its data lives only in D1.
+管理用 Worker（`workers/dawn-admin/`）在其資料夾有改動時由自己的 workflow deploy。其資料只存在於 D1。
 
-## Licence
+## 授權條款
 
-This software is licensed under the PolyForm Noncommercial License 1.0.0 - see [LICENSE](LICENSE).
+本軟件以 PolyForm Noncommercial License 1.0.0 授權 — 見 [LICENSE](LICENSE)。
 
-Commercial or business use of this software requires the prior written acknowledgement of Dawn Studio.
+將本軟件作商業或業務用途，須事先取得 Dawn Studio 的書面確認。
