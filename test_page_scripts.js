@@ -2,6 +2,8 @@
 /* Seam tests for page scripts a visitor relies on that had none: the address checker on /gateway,
  * the GitHub heatmap on the homepage, the category filter on /changelog; plus page CSS seams. Each page's own inline
  * script runs unmodified in a vm with a small fake DOM. No network.
+ * Also the language switch of every EN / 繁中 page, and the homepage's product routes and fleet strip, over
+ * elements read from the page's real markup.
  * Run: node test_page_scripts.js */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert/strict");
@@ -86,6 +88,56 @@ function journal(query = "") {
     pressed: () => chips.filter(c => c.attrs["aria-pressed"] === "true").map(c => c.attrs["data-filter"]) };
 }
 
+/* ---- EN / 繁中 switch, homepage routes and fleet strip: the elements are read from the page's own markup ---- */
+const BLOCK_PAGES = ["404.html", "pricing.html", "privacy.html"]; // one [data-lang-block] per language
+const COPY_PAGES = ["index.html", "apps.html", "open.html", "games.html", "jadefall.html", "treasures.html", "thorn.html"]; // [data-i18n] + a COPY table
+const text = s => s.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&middot;/g, "·").replace(/&mdash;/g, "—").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n));
+function node(attrs = {}, own = "") {
+  const n = el(attrs), on = {};
+  let html = own;
+  n.addEventListener = (t, f) => { (on[t] ||= []).push(f); };
+  n.fire = (t, ev = {}) => (on[t] || []).forEach(f => f({ type: t, target: n, ...ev }));
+  Object.assign(n, { hidden: "hidden" in attrs, focused: 0, style: { setProperty() {} }, focus: () => { n.focused++; },
+    appendChild: c => { n.children.push(c); return c; }, closest: () => null, cloneNode: () => n, querySelector: () => node() });
+  Object.defineProperty(n, "innerHTML", { get: () => html, set: h => { html = String(h); n.children = []; } });
+  Object.defineProperty(n, "textContent", { get: () => text(html) + n.children.map(c => c.textContent).join(""), set: v => { html = String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;"); n.children = []; } });
+  return n;
+}
+function openPage(file, { browser = "en-CA", saved, hash = "" } = {}) {
+  const src = read(file), store = saved === undefined ? {} : { "dawn-lang": saved };
+  const p = tab(`https://dawnstudio.app/${file}${hash}`, { store });
+  const nodes = [], timers = [];
+  const markup = src.replace(/<script\b[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->/g, "");
+  for (const m of markup.matchAll(/<([a-z][\w-]*)\b([^>]*?)\/?>/g)) {
+    const attrs = Object.fromEntries([...m[2].matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map(a => [a[1], a[2] ?? ""]));
+    if (!("id" in attrs || Object.keys(attrs).some(k => /^data-(lang|i18n|product)/.test(k)))) continue;
+    const from = m.index + m[0].length, end = markup.indexOf(`</${m[1]}>`, from);
+    const n = node(attrs, end < 0 ? "" : markup.slice(from, end));
+    n.tag = m[1]; n.className = attrs.class || "";
+    nodes.push(n); if (attrs.id) p.byId[attrs.id] = n;
+  }
+  const all = s => { const m = /^(?:\.([\w-]+))?\[([\w-]+)\]$/.exec(s); return m ? nodes.filter(n => m[2] in n.attrs && (!m[1] || n.classList.contains(m[1]))) : []; };
+  Object.assign(p.document, { querySelectorAll: all, querySelector: () => null, body: node(),
+    getElementById: id => p.byId[id] || null, createElement: () => node(), createTextNode: v => { const n = node(); n.textContent = v; return n; } });
+  Object.assign(p.ctx, { navigator: { language: browser }, performance, requestAnimationFrame() {}, setTimeout: f => { timers.push(f); } });
+  const winOn = {};
+  Object.assign(p.ctx.window, { ThornLrc: { load: () => new Promise(() => {}) }, scrollTo() {}, requestAnimationFrame() {}, addEventListener: (t, f) => { winOn[t] = f; } });
+  vm.createContext(p.ctx);
+  vm.runInContext(inlineScript(file, "function setLanguage"), p.ctx, { filename: file });
+  if (file === "index.html") vm.runInContext(inlineScript(file, "var FLEET"), p.ctx, { filename: file });
+  const buttons = all("[data-lang]");
+  return { ...p, all,
+    lang: () => p.document.documentElement.lang,
+    pressed: () => buttons.filter(b => b.attrs["aria-pressed"] === "true").map(b => b.attrs["data-lang"]),
+    blocks: () => all("[data-lang-block]").filter(b => !b.hidden).map(b => b.attrs["data-lang-block"]),
+    words: () => all("[data-i18n]").map(n => [n.attrs["data-i18n"], n.textContent.trim()]),
+    pick: l => { buttons.find(b => b.attrs["data-lang"] === l).fire("click"); while (timers.length) timers.shift()(); },
+    go: h => { p.loc.hash = h; winOn.hashchange({ type: "hashchange" }); } };
+}
+/* Words that are the same in both languages on purpose, by data-i18n key. */
+const SAME_IN_BOTH = /^(ufoTag2|pageTitle)$/;
+const PRODUCTS = JSON.parse(read("products.json")).products;
+
 const { t, finish } = seamTests();
 
 (async () => {
@@ -112,7 +164,7 @@ const { t, finish } = seamTests();
     const own = JSON.parse(read("products.json")).products.filter(p => ["OpenMusic", "OpenMovies"].includes(p.name)).map(p => p.url);
     assert.equal(own.length, 2);
     for (const a of own) assert.equal(check(a), "ok", `${a} (from products.json)`);
-  }, { known: true }); // OFFICIAL has openmusic.lol only; products.json and every shelf link to openmusic.dawnstudio.app
+  });
   await t("gateway: a word that is not an address is never called official", () => {
     const check = checker();
     for (const a of ["constructor", "__proto__"]) assert.notEqual(check(a), "ok", a);
@@ -193,6 +245,91 @@ const { t, finish } = seamTests();
     assert.match(rule[1], /min-width:\s*0\b/);
     assert.match(rule[1], /overflow-wrap:\s*anywhere/);
   });
+
+  for (const file of [...BLOCK_PAGES, ...COPY_PAGES]) {
+    await t(`language: /${file} follows the browser, and a saved choice beats the browser`, () => {
+      const cases = [[{ browser: "en-CA" }, "en"], [{ browser: "zh-HK" }, "zh"], [{ browser: "fr" }, "en"],
+        [{ browser: "zh-HK", saved: "en" }, "en"], [{ browser: "en-CA", saved: "zh" }, "zh"]];
+      for (const [opts, want] of cases) {
+        const p = openPage(file, opts), why = JSON.stringify(opts);
+        assert.deepEqual([p.lang(), p.pressed()], [want === "zh" ? "zh-Hant" : "en", [want]], why);
+        if (BLOCK_PAGES.includes(file)) assert.deepEqual(p.blocks(), [want], why);
+      }
+    });
+    await t(`language: /${file} switches to 繁中 and back, and keeps the choice`, () => {
+      const p = openPage(file), english = p.words();
+      p.pick("zh");
+      assert.deepEqual([p.lang(), p.pressed(), p.store["dawn-lang"]], ["zh-Hant", ["zh"], "zh"]);
+      if (BLOCK_PAGES.includes(file)) assert.deepEqual(p.blocks(), ["zh"]);
+      else {
+        assert.ok(english.length > 5, "no [data-i18n] words found - test needs updating");
+        assert.deepEqual(p.words().filter(([k, w], i) => w === english[i][1] && !/[\u4e00-\u9fff]/.test(w) && !SAME_IN_BOTH.test(k)), [], "still English in 繁中");
+      }
+      p.pick("en");
+      assert.deepEqual([p.lang(), p.pressed(), p.store["dawn-lang"]], ["en", ["en"], "en"]);
+      const back = ws => ws.filter(([k]) => k !== "openNumerology").map(([k, w]) => [k, w.replace(/^← /, "")]); // its own test below; the arrow is screen-reader text
+      assert.deepEqual(back(p.words()), back(english), "English did not come back as the page first showed it");
+    });
+  }
+  await t("language: home back in English has no Chinese button label", () => {
+    const p = openPage("index.html");
+    p.pick("zh"); p.pick("en");
+    assert.deepEqual(p.words().filter(([k, w]) => /^open/.test(k) && /[\u4e00-\u9fff]/.test(w)), []);
+  }, { known: true }); // copy.en.openNumerology is "Open 洛書命理"; the markup says "Open Numerology"
+
+  /* blog/lang.js shares the key "dawn-lang" and saves "cmn" / "cmns" for its two 普通話 stops. */
+  for (const file of [...BLOCK_PAGES, ...COPY_PAGES])
+    await t(`language: /${file} still shows its text after a visitor picked 普通話 on the blog`, () => {
+      for (const saved of ["cmn", "cmns"]) {
+        const p = openPage(file, { saved });
+        if (BLOCK_PAGES.includes(file)) assert.equal(p.blocks().length, 1, `saved "${saved}": ${p.blocks().length} language blocks visible - the page is blank`);
+        else assert.ok(p.words().length > 5 && p.words().every(([, w]) => w), `saved "${saved}": empty words`);
+      }
+    }, { known: [...BLOCK_PAGES, "thorn.html"].includes(file) });
+
+  await t("home: every card on the shelf opens its own product page, in both languages", () => {
+    const cards = openPage("index.html").all(".project[data-product]").map(c => c.attrs["data-product"]);
+    assert.ok(cards.length >= 8, `${cards.length} cards`);
+    for (const slug of cards) for (const saved of ["en", "zh"]) {
+      const p = openPage("index.html", { hash: "#" + slug, saved });
+      assert.equal(p.byId["product-page"].hidden, false, `#${slug} does not open`);
+      assert.ok(p.document.title.endsWith(" · Dawn Studio"), slug);
+      assert.match(p.byId["product-open"].href, /^https:\/\//, slug);
+      for (const id of ["product-title", "product-kicker", "product-pitch", "product-detail"]) assert.ok(p.byId[id].textContent && p.byId[id].textContent !== "undefined", `${slug} ${saved}: ${id} is empty`);
+      if (saved === "zh") assert.match(p.byId["product-pitch"].textContent, /[\u4e00-\u9fff]/, slug);
+    }
+  });
+  await t("home: moving between a product and the shelf updates page, title and focus; an unknown name shows the shelf", () => {
+    const p = openPage("index.html"), page = p.byId["product-page"];
+    assert.deepEqual([page.hidden, p.document.title], [true, "Dawn Studio"]);
+    p.go("#OpenQ");
+    assert.deepEqual([page.hidden, p.document.title, p.byId["product-title"].focused], [false, "OpenQ · Dawn Studio", 1]);
+    p.pick("zh");
+    assert.match(p.byId["product-pitch"].textContent, /[\u4e00-\u9fff]/);
+    for (const h of ["#apps", "#no-such-product"]) { p.go("#openq"); p.go(h); assert.deepEqual([page.hidden, p.document.title], [true, "Dawn Studio"], h); }
+  });
+  await t("home: a hash that names a built-in object property shows the shelf", () => {
+    assert.equal(openPage("index.html", { hash: "#constructor" }).byId["product-page"].hidden, true);
+  }, { known: true }); // products["constructor"] is Object's own constructor, so route() takes it for a product and throws
+  await t("home: the fleet strip shows every registry product once, with the registry's own counts, in both languages", () => {
+    const want = PRODUCTS.filter(p => p.status !== "gelled" && p.shelf !== "game"), live = want.filter(p => p.status === "live");
+    const p = openPage("index.html"), id = p.byId, urls = g => id[g].children.map(c => c.href).sort();
+    for (const [lang, line] of [["en", `${want.length} projects · ${live.length} live · ${want.length - live.length} initialized`],
+      ["zh", `${want.length} 個項目 · ${live.length} 個已上線 · ${want.length - live.length} 個已初始化`]]) {
+      p.pick(lang);
+      assert.equal(id["fleet-counts"].textContent, line);
+      assert.deepEqual([id["fleet-live-count"].textContent, id["fleet-landing-count"].textContent], [String(live.length), String(want.length - live.length)]);
+      assert.deepEqual(urls("fleet-live-grid"), live.map(x => x.url).sort());
+      assert.deepEqual(urls("fleet-landing-grid"), want.filter(x => x.status !== "live").map(x => x.url).sort());
+    }
+  });
+  const said = (p, key) => +/\d+/.exec(p.words().find(([k]) => k === key)[1])[0];
+  await t("home: \"Show all N apps\" says how many cards the shelf has", () => {
+    for (const saved of ["en", "zh"]) { const p = openPage("index.html", { saved }); assert.equal(said(p, "shelfMore"), p.all(".project[data-product]").length); }
+  });
+  await t("home: \"Show all N projects\" says how many projects the fleet strip has", () => {
+    for (const saved of ["en", "zh"]) { const p = openPage("index.html", { saved }); assert.equal(said(p, "fleetMore"), PRODUCTS.filter(x => x.status !== "gelled" && x.shelf !== "game").length); }
+  }, { known: true }); // the number is typed into the copy table; the strip under it is generated
 
   finish();
 })();

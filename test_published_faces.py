@@ -5,9 +5,13 @@
 - the progress journal: changelog.html, changelog.md, changelog/feed.xml
 - addresses: every own link or image on a page, in sitemap.xml, llms.txt and .well-known resolves
   to a file in this repo; every page is in the sitemap
+- apps: the "Apps" list in llms.txt, against products.json
+
+A test marked @known is an open product bug: it prints BUG and does not fail the run.
 
 Run: python3 -m unittest test_published_faces -v
 """
+import functools
 import glob
 import html
 import json
@@ -43,6 +47,19 @@ def resolves(path):
 
 def own_paths(text):
     return [p or "/" for p in re.findall(re.escape(SITE) + r"(/[^\s\"'<>)\\]*|(?=[\s\"'<>)]))", text)]
+
+
+def known(test):
+    """An open product bug, reported and not yet fixed (same rule as scripts/seam-test.cjs)."""
+    @functools.wraps(test)
+    def run(self):
+        try:
+            test(self)
+        except AssertionError as e:
+            print("BUG  %s\n     %s" % (test.__name__, str(e).splitlines()[0]))
+        else:
+            print("%s: known bug now passes - drop @known" % test.__name__)
+    return run
 
 
 class Pricing(unittest.TestCase):
@@ -152,6 +169,30 @@ class Addresses(unittest.TestCase):
     def test_app_icons_exist(self):
         for icon in json.loads(read("site.webmanifest"))["icons"]:
             self.assertTrue(resolves(icon["src"]), icon["src"])
+
+
+class AgentAppList(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        section = re.search(r"^## Apps\n(.*?)(?=^## |\Z)", read("llms.txt"), re.M | re.S).group(1)
+        cls.listed = re.findall(r"^- \[(.+?)\]\((.+?)\)", section, re.M)
+        cls.products = {p["name"]: p for p in json.loads(read("products.json"))["products"]}
+
+    def test_every_listed_app_is_live_at_the_registry_address(self):
+        self.assertGreater(len(self.listed), 5)
+        for name, url in self.listed:
+            p = self.products.get(name, {})
+            self.assertEqual((url.rstrip("/"), "live"), (p.get("url", "").rstrip("/"), p.get("status")), name)
+
+    @known
+    def test_no_app_is_listed_twice(self):
+        names = [n for n, _ in self.listed]
+        self.assertEqual(sorted({n for n in names if names.count(n) > 1}), [])
+
+    @known
+    def test_every_live_app_is_listed(self):
+        live = {n for n, p in self.products.items() if p["status"] == "live" and p["shelf"] in ("open", "studio")}
+        self.assertEqual(sorted(live - {n for n, _ in self.listed}), [])
 
 
 if __name__ == "__main__":

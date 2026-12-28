@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Seam tests for scripts/cf-free-vercel-hostnames.sh - the one script here that deletes live DNS.
+"""Seam tests for the two things here that change live state outside this repo's files:
+
+- scripts/cf-free-vercel-hostnames.sh, which deletes live DNS (FreeVercelHostnames)
+- workers/dawn-admin/schema.sql, which every admin deploy runs on the live D1 database (AdminSchema)
 
 The real script runs unmodified; `curl` is a fake first on PATH that serves a DNS zone from a JSON
 file and logs every request. No network, no token. Needs bash and jq (both on ubuntu-latest).
@@ -8,7 +11,9 @@ Run: python3 -m unittest test_ops_scripts -v
 """
 import json
 import os
+import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -119,6 +124,64 @@ class FreeVercelHostnames(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("CLOUDFLARE_API_TOKEN not set", out)
         self.assertEqual(log, [])
+
+
+class AdminSchema(unittest.TestCase):
+    """dawn-admin-deploy.yml runs schema.sql on the live database at every deploy, so it must never lose a row."""
+
+    def setUp(self):
+        with open(os.path.join(ROOT, "workers", "dawn-admin", "schema.sql"), encoding="utf-8") as f:
+            self.schema = f.read()
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+
+    def tables(self, db):
+        return {t: [c[1:] for c in db.execute("PRAGMA table_info(%s)" % t)]
+                for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+
+    def fill(self):
+        for table, cols in self.tables(self.db).items():
+            names = [c[0] for c in cols]
+            self.db.execute("INSERT INTO %s (%s) VALUES (%s)" % (table, ", ".join(names), ", ".join("?" * len(names))), [7] * len(names))
+
+    def rows(self):
+        return {t: self.db.execute("SELECT * FROM %s" % t).fetchall() for t in self.tables(self.db)}
+
+    def test_applying_it_again_keeps_every_row(self):
+        self.db.executescript(self.schema)
+        self.fill()
+        before = self.rows()
+        self.assertGreaterEqual(len(before), 7)
+        self.assertTrue(all(len(r) == 1 for r in before.values()))
+        self.db.executescript(self.schema)
+        self.assertEqual(self.rows(), before)
+
+    def test_it_applies_over_a_database_older_than_the_sign_in_code(self):
+        # magic_tokens before the 6-digit code; the Worker adds the two columns itself on first use.
+        self.db.execute("CREATE TABLE magic_tokens (token_hash TEXT PRIMARY KEY, email TEXT NOT NULL, expires_at INTEGER NOT NULL, used_at INTEGER)")
+        self.db.execute("INSERT INTO magic_tokens VALUES ('h', 'a@example.com', 1, NULL)")
+        self.db.executescript(self.schema)
+        self.assertEqual(self.rows()["magic_tokens"], [("h", "a@example.com", 1, None)])
+        fresh = sqlite3.connect(":memory:")
+        self.addCleanup(fresh.close)
+        fresh.executescript(self.schema)
+        with open(os.path.join(ROOT, "workers", "dawn-admin", "src", "index.ts"), encoding="utf-8") as f:
+            for alter in re.findall(r"ALTER TABLE magic_tokens ADD COLUMN [^']+", f.read()):
+                self.db.execute(alter)
+        self.assertEqual(self.tables(self.db)["magic_tokens"], self.tables(fresh)["magic_tokens"])
+
+    def test_the_tables_the_worker_creates_itself_match(self):
+        self.db.executescript(self.schema)
+        with open(os.path.join(ROOT, "workers", "dawn-admin", "src", "index.ts"), encoding="utf-8") as f:
+            own = re.findall(r"`(CREATE TABLE IF NOT EXISTS [^`]+)`", f.read())
+        self.assertTrue(own, "the Worker no longer creates tables itself - test needs updating")
+        worker = sqlite3.connect(":memory:")
+        self.addCleanup(worker.close)
+        for sql in own:
+            worker.execute(sql)
+        want = self.tables(self.db)
+        for table, cols in self.tables(worker).items():
+            self.assertEqual(cols, want.get(table), table)
 
 
 if __name__ == "__main__":
