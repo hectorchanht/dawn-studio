@@ -33,6 +33,8 @@ jobs:
         run: node check-shelf-counts.js --selftest
       - name: Homepage focus seam (two hero entries, shelf+fleet folded, no product link lost)
         run: python3 check-home-focus.py --selftest
+      - name: Repo claims drift tests (READMEs, config and llms.txt against the files; a fixed drift must drop its @drift mark)
+        run: python3 -m unittest test_repo_claims -v
       - name: Link media card check (homepage)
         run: python3 check-media-card.py
       - name: Toast accent border check (all pages)
