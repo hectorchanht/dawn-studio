@@ -1,0 +1,7 @@
+{
+  "name": "dawn-studio",
+  "private": true,
+  "scripts": {
+    "test": "node test_all.mjs"
+  }
+}
