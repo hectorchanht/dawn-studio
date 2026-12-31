@@ -28,7 +28,7 @@ def fill_draft(root, slug):
 class Repo(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp(prefix="openblog-test-")
-        for f in ("blog.html", "sitemap.xml", "og.png", ".gitignore"):
+        for f in ("blog.html", "sitemap.xml", "llms.txt", "og.png", ".gitignore"):
             shutil.copy(os.path.join(HERE, f), self.root)
         shutil.copytree(os.path.join(HERE, "blog"), os.path.join(self.root, "blog"),
                         ignore=shutil.ignore_patterns("drafts"))
@@ -69,6 +69,7 @@ class TestPipeline(Repo):
         self.assertNotIn("noindex", html)
         self.assertIn('href="/blog/%s"' % slug, open(self.path("blog.html"), encoding="utf-8").read())
         self.assertIn("<loc>https://dawnstudio.app/blog/%s</loc>" % slug, open(self.path("sitemap.xml"), encoding="utf-8").read())
+        self.assertIn("(https://dawnstudio.app/blog/%s)" % slug, open(self.path("llms.txt"), encoding="utf-8").read())
         reg = ob.load_registry(self.root)["posts"]
         self.assertEqual((reg[0]["slug"], reg[0]["approvedBy"], reg[0]["status"]), (slug, "Hector", "published"))
         self.assertFalse(os.path.exists(self.path("blog", "drafts", slug + ".html")))

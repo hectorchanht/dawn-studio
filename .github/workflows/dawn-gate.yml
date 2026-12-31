@@ -130,6 +130,9 @@ jobs:
       - name: Admin pages (analytics summary, outside text shown as text)
         if: always()
         run: node workers/dawn-admin/admin-pages.test.mjs
+      - name: Admin live check (portal down or open, OpenMusic schema change each fail)
+        if: always()
+        run: node workers/dawn-admin/check-live.test.mjs
       - name: Service worker + blog language switch
         if: always()
         run: node test_browser_scripts.js

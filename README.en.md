@@ -16,7 +16,7 @@ A single self-contained static site: `index.html` plus its icons, PWA and SEO fi
 
 ## Product registry (the shelf)
 
-`products.json` is the one canon of what Dawn has (served at `/products.json`). Every product list on the site — the homepage fleet, `apps`, `open`, `games`, `jadefall` — is a `@shelf` block generated from it by `shelf.py`; never hand-edit those blocks.
+`products.json` is the one canon of what Dawn has (served at `/products.json`). Every product list on the site — the homepage fleet, `apps`, `open`, `games`, `jadefall`, `llms.txt` — is a `@shelf` block generated from it by `shelf.py`; never hand-edit those blocks.
 
 - `python3 shelf.py set <slug> status=live` — change a product; registry and every page update in one motion, then the gate runs
 - `python3 shelf.py add domain=x.dawnstudio.app name=X shelf=open status=building ...` — add a product
@@ -29,7 +29,7 @@ Statuses: `live` shipped and usable · `trial` playable preview · `building` pu
 
 The blog at `/blog` runs on `openblog.py`, the first cut of `@dawn-studio/blog` ([OpenBlog](https://openblog.dawnstudio.app)):
 
-- `blog/posts.json` owns every published post's index entry (title + summary in EN / 粵語 / 普通話（繁）/ 普通話（簡）, date) and its sitemap entry. `blog.html` and `sitemap.xml` carry them only between `@openblog` markers - never hand-edit those blocks.
+- `blog/posts.json` owns every published post's index entry (title + summary in EN / 粵語 / 普通話（繁）/ 普通話（簡）, date) and its sitemap entry. `blog.html`, `sitemap.xml` and `llms.txt` carry them only between `@openblog` markers - never hand-edit those blocks.
 - Edit: `python3 openblog.py new <slug>` - a draft in `blog/drafts/` (git-ignored, so it can never deploy).
 - Review: `python3 openblog.py review <slug>` - the post gate; records the reviewed file's MD5.
 - Publish: `python3 openblog.py publish <slug> --approved-by <name>` - only a reviewed, unchanged draft; then commit + push.
@@ -52,7 +52,12 @@ Pages uploads the whole repo, so publishing is default-deny: `exclude` in `_rout
 - `node test_publish_allowlist.mjs` - gate, in CI: no repo-only file published, no unlisted file, no spends row in the source
 - `node check-private-live.mjs` - live gate, after each push to `main`
 
-The admin Worker (`workers/dawn-admin/`) deploys by its own workflow when its folder changes. Its data lives only in D1.
+The admin Worker (`workers/dawn-admin/`) deploys by its own workflow when its folder changes: seam tests, deploy, live check, and a roll back to the version from before if the live check is red. Its data lives only in D1.
+
+`.github/workflows/site-probe.yml` watches the live site every hour:
+
+- `node check-private-live.mjs` - every page answers, repo-only files are 404
+- `node workers/dawn-admin/check-live.mjs` - the admin portal is up and closed to strangers; `--schema` also proves its analytics queries still compile on OpenMusic's databases
 
 ## Licence
 

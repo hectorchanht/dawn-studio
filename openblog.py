@@ -10,14 +10,14 @@ The manual trilingual blog ritual, productised as one pipeline:
              -> runs the post gate; on pass records status=review + the reviewed file's MD5
     publish  python3 openblog.py publish <slug> --approved-by <name>
              -> only a reviewed, unchanged draft; moves it to blog/<slug>.html, adds it to
-                blog/posts.json, regenerates the index + sitemap blocks
+                blog/posts.json, regenerates the index + sitemap + llms.txt blocks
     build    python3 openblog.py build        regenerate the generated blocks from posts.json
     check    python3 openblog.py check        offline gate (CI): blocks fresh + every post passes
     verify   python3 openblog.py verify       live gate: every published post, card image,
                                               index link and sitemap entry is really served
 
 One owner per fact: blog/posts.json owns the index entries and the sitemap's post entries
-(blog.html / sitemap.xml carry them only between @openblog markers); each post file owns its
+(blog.html / sitemap.xml / llms.txt carry them only between @openblog markers); each post file owns its
 own body and card. Drafts never enter the deployed tree: blog/drafts/ is git-ignored, and
 Cloudflare Pages deploys from git, so an unreviewed post cannot go live.
 Languages: en / yue (粵語 Traditional) / cmn (普通話 Traditional) / cmns (普通話 Simplified,
@@ -34,6 +34,8 @@ INDEX_BEGIN = "<!-- @openblog:begin index - GENERATED from blog/posts.json by op
 INDEX_END = "<!-- @openblog:end index -->"
 MAP_BEGIN = "<!-- @openblog:begin sitemap - GENERATED from blog/posts.json by openblog.py; do not hand-edit -->"
 MAP_END = "<!-- @openblog:end sitemap -->"
+LLMS_BEGIN = "<!-- @openblog:begin llms - GENERATED from blog/posts.json by openblog.py; do not hand-edit -->"
+LLMS_END = "<!-- @openblog:end llms -->"
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 TODO = "TODO"
 
@@ -114,6 +116,10 @@ def sitemap_entry(post):
     ])
 
 
+def llms_entry(post):
+    return "- [%s](%s/blog/%s): %s" % (post["title"]["en"], BASE, post["slug"], post["summary"]["en"])
+
+
 def splice(src, begin, end, body, indent, name):
     pat = re.compile(r"[ \t]*" + re.escape(begin) + r".*?" + re.escape(end), re.S)
     if len(pat.findall(src)) != 1:
@@ -127,9 +133,11 @@ def render(root, posts):
     live = ordered(posts)
     index = read(p(root, "blog.html"))
     smap = read(p(root, "sitemap.xml"))
+    llms = read(p(root, "llms.txt"))
     return {
         "blog.html": splice(index, INDEX_BEGIN, INDEX_END, "\n".join(index_entry(x) for x in live), "    ", "blog.html"),
         "sitemap.xml": splice(smap, MAP_BEGIN, MAP_END, "\n".join(sitemap_entry(x) for x in live), "  ", "sitemap.xml"),
+        "llms.txt": splice(llms, LLMS_BEGIN, LLMS_END, "\n".join(llms_entry(x) for x in live), "", "llms.txt"),
     }
 
 
@@ -457,7 +465,7 @@ def main(argv=None):
             errs = check(ROOT)
             if errs:
                 print("FAIL openblog gate:"); [print("  " + e) for e in errs]; return 1
-            print("OK openblog gate: %d published posts, index + sitemap generated from blog/posts.json" % len(load_registry(ROOT)["posts"]))
+            print("OK openblog gate: %d published posts, index + sitemap + llms.txt generated from blog/posts.json" % len(load_registry(ROOT)["posts"]))
         elif args.cmd == "verify":
             errs = verify(ROOT, args.base.rstrip("/"))
             if errs:

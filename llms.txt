@@ -16,8 +16,6 @@
 - [Changelog](https://dawnstudio.app/changelog): what shipped, dated, newest first (also as [Markdown](https://dawnstudio.app/changelog.md) and [RSS](https://dawnstudio.app/changelog/feed.xml))
 - [Blog](https://dawnstudio.app/blog): notes on building in the open — how RealUFO was rebuilt in 6 days, building OpenMusic, the Muse review agent, OpenTeacher (a free AI teacher), and 人機共生 (human–AI symbiosis, in Cantonese)
 - [Products](https://dawnstudio.app/products.json): the product registry — every Dawn product with its link, shelf and status (live / trial / building / gelled); every shelf on this site is generated from it
-- [Canon](https://dawnstudio.app/canon): the Dawn canon of canons
-- [Free Port](https://dawnstudio.app/gateway): Dawn Free Port — free apps, official links only
 - [Canon](https://dawnstudio.app/canon): the public essence of Dawn Studio — compound growth, the Gate and the Ratchet, the Adaptation Layer
 - [Gateway](https://dawnstudio.app/gateway): Dawn Free Port — the official-address checker for Dawn free apps; every *.dawnstudio.app address is official
 - [Privacy](https://dawnstudio.app/privacy): no accounts, no cookies, anonymous PostHog analytics with a real opt-out
@@ -26,21 +24,43 @@
 
 - [MCP server](https://mcp.dawnstudio.app/): read-only, no sign-in, streamable-http — tools list_products, get_pricing, get_changelog ([manifest](https://dawnstudio.app/.well-known/mcp.json))
 
+## Blog posts
+
+<!-- @openblog:begin llms - GENERATED from blog/posts.json by openblog.py; do not hand-edit -->
+- [人機共生 — Human–AI symbiosis, from intern to god (in Cantonese)](https://dawnstudio.app/blog/human-ai-symbiosis): I pour water into the bucket and drink from the pipe beneath. Every AI starts as an intern; becoming a god is not magic inside the model — it is a loop that only turns upward. Written in Cantonese.
+- [OpenTeacher: everything you want to learn, handed to you](https://dawnstudio.app/blog/openteacher): A free AI teacher, not an answer machine. Name what you want to learn and OpenTeacher turns verified canon into a path you play — from 3 to 90.
+- [Canon Night — one brain, one school, and a supplement 2,500 years in the waiting](https://dawnstudio.app/blog/canon-night): One night we set the canon: one brain, one school, and eight characters that complete a 2,500-year-old sentence — the machine abides so the human doesn't have to.
+- [Why I'm in Canada](https://dawnstudio.app/blog/why-im-in-canada): The Hong Kong Pathway is why the door existed. Chan Tong-kai is why the door had to exist at all. One programme, one man, and a chant Hong Kong has known by heart for years.
+- [Never cap the sessions](https://dawnstudio.app/blog/never-cap-the-sessions): One architect, a wall of AI sessions, 52 GB of RAM gone. People say running that many AIs at once is hard. It is. The answer is not fewer sessions.
+- [The Scavenger Economy](https://dawnstudio.app/blog/the-scavenger-economy): Cyberpunk 2077 and Ready Player One end the same way: whoever owns the essentials sets the rent, and everyone else picks through scraps. The hedge is small and boring: own something.
+- [Muse ships while I sleep](https://dawnstudio.app/blog/muse-ai-review): I handed all my repos to Muse AI — 1,256 real commits across 7 repos in 7 days, and I checked every one. Why end-to-end agentic beats the Claude Code plan-prove-click loop, and why it's the biggest steal in AI right now.
+- [I built a free music streaming app — and I still can't believe it works](https://dawnstudio.app/blog/openmusic): openmusic: one search box across eight music catalogs. Type almost any song, it plays. Free, no account.
+- [How I rebuilt RealUFO in 6 days with Claude](https://dawnstudio.app/blog/hackathon): I paused RealUFO for two months. Then a stranger posted in the discussion board — and I shipped 797 commits in 6 days.
+<!-- @openblog:end llms -->
+
 ## Apps
 
-- [OpenMusic](https://openmusic.dawnstudio.app): music player across Chinese and independent sources, web + Android
-- [RealUFO](https://realufo.org): living archive of declassified UFO cases, with API and MCP server
-- [Numerology](https://numerology.dawnstudio.app): Bazi and Ziwei chart casting with AI-assisted, evidence-backed interpretation
-- [ZhConvert](https://zhconvert.dawnstudio.app): Simplified <-> Traditional Chinese conversion for text, Markdown, subtitles and JSON
-- [MoneyRate](https://moneyrate.dawnstudio.app): currency converter and toolkit for people who live across currencies
-- [ClipBin](https://clipbin.dawnstudio.app): a compact home for clipboard text and images
-- [Holdr](https://holdr.dawnstudio.app): portfolio tracker with allocation, cost basis and multi-currency display
-- [OpenQ](https://openq.dawnstudio.app/): live Q&A rooms with QR join and upvoting
-- [HuntSteals](https://huntsteals.dawnstudio.app): steal hunting — deal scanning past a dynamic steal line
-- [Pennyvest](https://pennyvest.dawnstudio.app): bilingual investment education with model strategies
-- [OpenTeacher](https://openteacher.dawnstudio.app): free AI teacher — verified canon turned into a playable learning path
-- [OpenMovies](https://openmovies.dawnstudio.app): front door to films — find what to watch and get straight to it
-- [HuntSteals](https://huntsteals.dawnstudio.app): steal hunting across resale marketplaces, past a dynamic steal line (Free / City Hunter / Global Hunter)
+<!-- @shelf:begin llms - GENERATED from products.json by shelf.py; do not hand-edit -->
+- [OpenMusic](https://openmusic.dawnstudio.app/): Free music listening and sharing — tell the AI what you feel like, get the playlist.
+- [OpenTeacher](https://openteacher.dawnstudio.app/): An AI teacher that tutors you one-on-one, on anything, until it clicks.
+- [OpenMovies](https://openmovies.dawnstudio.app/): Your front door to films — find what to watch and get straight to it.
+- [RealUFO](https://realufo.org/): A serious UAP / UFO research platform — sightings, files and research, properly organised.
+- [HuntSteals](https://huntsteals.dawnstudio.app/): Steal hunting — scans for deals so good they're steals, and pings you past the steal line.
+- [Numerology](https://numerology.dawnstudio.app/): Numerology readings from your birth date — your numbers, worked out properly.
+- [MoneyRate](https://moneyrate.dawnstudio.app/): Currency conversion — travelling or shopping abroad, know the rate in one tap.
+- [ZhConvert](https://zhconvert.dawnstudio.app/): Traditional ⇄ Simplified Chinese conversion for whole passages, in one click.
+- [OpenQ](https://openq.dawnstudio.app/): Open questions, open answers — ask in public and let the knowledge stay public.
+- [OpenPaper](https://openpaper.dawnstudio.app/): A public paper library — full texts, openly shelved, each one open to checking.
+- [OpenLaw](https://openlaw.dawnstudio.app/): Legal information written so everyone can actually understand it.
+- [OpenHealth](https://openhealth.dawnstudio.app/): Health information and tracking — your body, made clear to you.
+- [OpenBible](https://openbible.dawnstudio.app/): Bible study with the text open to everyone — read and look up anytime.
+- [OpenSchool](https://openschool.dawnstudio.app/): An open school — a classroom with no walls, everyone can come and learn.
+- [Holdr](https://holdr.dawnstudio.app/): A clear portfolio tracker — holdings, transactions and live market prices in one view.
+- [Pennyvest](https://pennyvest.dawnstudio.app/): Investment strategies explained clearly, with real-time news for context.
+- [ClipBin](https://clipbin.dawnstudio.app/): Your private clipboard, on cloud or local — keep the text and images you don't want to lose.
+- [GlobalNewsShorts](https://globalnewsshorts.dawnstudio.app/): The important USA and world news in short videos — daily clips, straight to the point.
+- [StrangeDocs](https://strangedocs.dawnstudio.app/): An evidence-first archive of declassified documents, court records and FOIA releases.
+<!-- @shelf:end llms -->
 
 ## Open-source libraries
 

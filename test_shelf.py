@@ -24,7 +24,7 @@ class ShelfSeams(unittest.TestCase):
     def setUp(self):
         # Work on a throwaway copy of the site so the real pages are never touched.
         self.tmp = tempfile.mkdtemp()
-        for page in list(shelf.TARGETS) + ["products.json"]:
+        for page in list(shelf.TARGETS) + ["products.json", "llms.txt"]:
             shutil.copy(os.path.join(HERE, page), self.tmp)
         self._root, self._reg = shelf.ROOT, shelf.REGISTRY
         shelf.ROOT, shelf.REGISTRY = self.tmp, os.path.join(self.tmp, "products.json")
@@ -51,6 +51,19 @@ class ShelfSeams(unittest.TestCase):
         code, out = self.gate()
         self.assertEqual(code, 1)
         self.assertIn("apps.html: product list drifted", out)
+
+    def test_app_missing_from_llms_txt_fails_then_build_restores_it(self):
+        path = os.path.join(self.tmp, "llms.txt")
+        with open(path, encoding="utf-8") as f:
+            src = f.read()
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(re.sub(r"- \[OpenLaw\].*\n", "", src))
+        code, out = self.gate()
+        self.assertEqual(code, 1)
+        self.assertIn("llms.txt: product list drifted", out)
+        self.assertEqual(shelf.build(shelf.load()), ["llms.txt"])
+        with open(path, encoding="utf-8") as f:
+            self.assertEqual(f.read(), src)
 
     def test_registry_change_without_build_fails_then_set_fixes(self):
         products = shelf.load()

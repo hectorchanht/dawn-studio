@@ -200,6 +200,15 @@ class AnalyticsInlineGate(GateCase):
                 return
         self.skipTest("no root page inlines the analytics module")
 
+    def test_page_without_analytics_fails(self):
+        text = self.read("games.html")
+        self.write("games.html", text[:text.index("<!-- Dawn Analytics")] + "</body>\n</html>\n")
+        self.assertFailsWith("send no pageview", "games.html")
+
+    def test_page_that_never_starts_analytics_fails(self):
+        self.edit("treasures.html", "  DA.track('pageview'", "  void ('pageview'")
+        self.assertFailsWith("send no pageview", "treasures.html")
+
 
 if __name__ == "__main__":
     unittest.main()

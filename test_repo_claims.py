@@ -64,6 +64,21 @@ class Readme(unittest.TestCase):
 
 
 class Ci(unittest.TestCase):
+    def test_admin_deploy_tests_first_and_rolls_back_a_red_live_check(self):
+        text = workflow("dawn-admin-deploy")
+        order = [text.index(x) for x in ("*.test.mjs", "wrangler deployments status", "wrangler d1 execute",
+                                         "run: wrangler deploy ", "node workers/dawn-admin/check-live.mjs", "wrangler rollback")]
+        self.assertEqual(order, sorted(order))
+        rollback = text[text.index("- name: Roll back"):]
+        self.assertIn("if: failure() && steps.deploy.outcome == 'success'", rollback)
+        self.assertIn('wrangler rollback "${{ steps.before.outputs.version }}"', rollback)
+
+    def test_a_schedule_watches_the_site_the_admin_and_the_openmusic_schema(self):
+        text = workflow("site-probe")
+        self.assertRegex(text, r'schedule:\n\s+- cron: "')
+        for check in ("check-private-live.mjs", "check-live.mjs --wait", "check-live.mjs --schema"):
+            self.assertIn(check, text)
+
     @drift
     def test_lib_readme_checks_said_to_run_in_dawn_gate_do(self):
         line = next(l for l in read("lib/README.md").splitlines() if l.startswith("Check: "))
@@ -118,7 +133,6 @@ class PublicWords(unittest.TestCase):
         days = re.search(r"in (\d+) days", post["title"]["en"]).group(1)
         self.assertEqual(re.search(r"RealUFO was rebuilt in (\d+) days", read("llms.txt")).group(1), days)
 
-    @drift
     def test_llms_txt_links_every_address_once(self):
         links = re.findall(r"\]\((https?://[^)]+?)/?\)", read("llms.txt"))
         self.assertEqual(sorted({l for l in links if links.count(l) > 1}), [])

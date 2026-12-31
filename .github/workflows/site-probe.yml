@@ -1,0 +1,39 @@
+# Site probe - the live monitor of dawnstudio.app and its admin portal, every hour.
+# Red (emailed to the repo owner) when a page is down, a repo-only file is served, the admin portal
+# is down or open to strangers, or OpenMusic changed a table the admin analytics page reads.
+name: site-probe
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/site-probe.yml, workers/dawn-admin/check-live.mjs]
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Every page answers, every repo-only path is 404
+        run: node check-private-live.mjs --wait=240
+      - name: Admin portal is up and closed to strangers
+        if: always()
+        run: node workers/dawn-admin/check-live.mjs --wait=120
+  openmusic-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm i -g wrangler@4.177.0
+      - name: The admin analytics queries still compile on OpenMusic's live databases (reads no row)
+        run: node workers/dawn-admin/check-live.mjs --schema
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

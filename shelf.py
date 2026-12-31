@@ -132,6 +132,27 @@ TARGETS = {
 }
 
 
+LLMS_BEGIN = "<!-- @shelf:begin llms - GENERATED from products.json by shelf.py; do not hand-edit -->"
+LLMS_END = "<!-- @shelf:end llms -->"
+
+
+def llms_text(products):
+    """(current, wanted) text of llms.txt: its Apps list names every live app of the registry."""
+    with open(os.path.join(ROOT, "llms.txt"), encoding="utf-8") as f:
+        src = f.read()
+    pat = re.compile(re.escape(LLMS_BEGIN) + r".*?" + re.escape(LLMS_END), re.S)
+    if len(pat.findall(src)) != 1:
+        raise SystemExit("FAIL llms.txt: expected exactly one @shelf llms block")
+    rows = ["- [%s](%s): %s" % (p["name"], p["url"], p["descEn"])
+            for p in products if p["status"] == "live" and p["shelf"] in ("open", "studio")]
+    return src, pat.sub(lambda m: "\n".join([LLMS_BEGIN] + rows + [LLMS_END]), src)
+
+
+def generated(products):
+    """Every file with a generated product list: (name, current text, wanted text)."""
+    return [(page,) + page_text(page, products) for page in TARGETS] + [("llms.txt",) + llms_text(products)]
+
+
 def render_block(name, var, rows, indent):
     inner = indent + "  "
     return (BEGIN.format(name=name) + "\n" + indent + "var " + var + " = [\n" +
@@ -159,8 +180,7 @@ def page_text(page, products):
 
 def build(products):
     changed = []
-    for page in TARGETS:
-        old, new = page_text(page, products)
+    for page, old, new in generated(products):
         if old != new:
             with open(os.path.join(ROOT, page), "w", encoding="utf-8") as f:
                 f.write(new)
@@ -246,8 +266,7 @@ def featured_errors(products):
 def check(products):
     errs = validate(products)
     if not errs:
-        for page in TARGETS:
-            old, new = page_text(page, products)
+        for page, old, new in generated(products):
             if old != new:
                 errs.append("%s: product list drifted from products.json - run: python3 shelf.py build" % page)
         errs += featured_errors(products)

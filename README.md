@@ -16,7 +16,7 @@
 
 ## 產品 registry（the shelf）
 
-`products.json` 是 Dawn 所有產品的唯一 canon（於 `/products.json` 提供）。網站上每份產品清單 — 首頁 fleet、`apps`、`open`、`games`、`jadefall` — 都是由 `shelf.py` 從它生成的 `@shelf` 區塊；切勿手改這些區塊。
+`products.json` 是 Dawn 所有產品的唯一 canon（於 `/products.json` 提供）。網站上每份產品清單 — 首頁 fleet、`apps`、`open`、`games`、`jadefall`、`llms.txt` — 都是由 `shelf.py` 從它生成的 `@shelf` 區塊；切勿手改這些區塊。
 
 - `python3 shelf.py set <slug> status=live` — 更改產品；registry 與所有頁面一次過更新，隨後執行 gate
 - `python3 shelf.py add domain=x.dawnstudio.app name=X shelf=open status=building ...` — 新增產品
@@ -29,7 +29,7 @@
 
 `/blog` 的 blog 由 `openblog.py` 運行，即 `@dawn-studio/blog`（[OpenBlog](https://openblog.dawnstudio.app)）的第一版：
 
-- `blog/posts.json` 擁有每篇已發佈文章的索引條目（EN / 粵語 / 普通話（繁）/ 普通話（簡）的標題 + 摘要、日期）及其 sitemap 條目。`blog.html` 與 `sitemap.xml` 只在 `@openblog` 標記之間載有這些內容 — 切勿手改這些區塊。
+- `blog/posts.json` 擁有每篇已發佈文章的索引條目（EN / 粵語 / 普通話（繁）/ 普通話（簡）的標題 + 摘要、日期）及其 sitemap 條目。`blog.html`、`sitemap.xml` 與 `llms.txt` 只在 `@openblog` 標記之間載有這些內容 — 切勿手改這些區塊。
 - 編輯：`python3 openblog.py new <slug>` — 在 `blog/drafts/` 建立草稿（已被 git 忽略，因此絕不會 deploy）。
 - 審閱：`python3 openblog.py review <slug>` — 文章 gate；記錄已審閱檔案的 MD5。
 - 發佈：`python3 openblog.py publish <slug> --approved-by <name>` — 只接受已審閱而未再改動的草稿；然後 commit + push。
@@ -52,7 +52,12 @@ Pages 會上傳整個 repo，因此發佈採用 default-deny：`_routes.json` �
 - `node test_publish_allowlist.mjs` — gate，在 CI 執行：沒有發佈 repo-only 檔案、沒有未列出的檔案、原始碼中沒有支出資料行
 - `node check-private-live.mjs` — 線上 gate，每次 push 到 `main` 後執行
 
-管理用 Worker（`workers/dawn-admin/`）在其資料夾有改動時由自己的 workflow deploy。其資料只存在於 D1。
+管理用 Worker（`workers/dawn-admin/`）在其資料夾有改動時由自己的 workflow deploy：seam test、deploy、線上檢查；線上檢查見紅即 rollback 至之前的版本。其資料只存在於 D1。
+
+`.github/workflows/site-probe.yml` 每小時檢查線上網站：
+
+- `node check-private-live.mjs` — 每頁有回應，只屬 repo 的檔案為 404
+- `node workers/dawn-admin/check-live.mjs` — 管理後台在線，且不對外人開放；`--schema` 並證明其 analytics query 在 OpenMusic 的資料庫上仍可編譯
 
 ## 授權條款
 

@@ -17,6 +17,7 @@ import html
 import json
 import os
 import re
+import struct
 import unittest
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -160,8 +161,20 @@ class Addresses(unittest.TestCase):
         pages = {"/" if p == "index.html" else "/" + p[:-5] for p in PAGES} - {"/404"}
         self.assertEqual(pages - listed, set())
 
-    def test_robots_names_the_sitemap(self):
-        self.assertIn("Sitemap: %s/sitemap.xml" % SITE, read("robots.txt"))
+    def test_sitemap_lists_each_address_once_in_the_form_that_does_not_redirect(self):
+        # Pages answers /privacy.html and /blog/ with a 308, and a sitemap must not point at a redirect.
+        paths = own_paths(read("sitemap.xml"))
+        self.assertEqual([p for p in paths if p.endswith((".html", "/")) and p != "/"], [])
+        self.assertEqual(len(paths), len(set(paths)))
+
+    def test_llms_txt_names_every_page_of_the_sitemap(self):
+        self.assertEqual(sorted(set(own_paths(read("sitemap.xml"))) - set(own_paths(read("llms.txt")))), [])
+
+    def test_robots_names_the_sitemap_and_blocks_nothing(self):
+        lines = [l.strip() for l in read("robots.txt").splitlines()]
+        self.assertIn("Sitemap: %s/sitemap.xml" % SITE, lines)
+        self.assertIn("User-agent: *", lines)
+        self.assertEqual([l for l in lines if re.match(r"disallow:\s*\S", l, re.I)], [])
 
     def test_both_well_known_catalogs_are_the_same(self):
         self.assertEqual(*(json.loads(read(c)) for c in CATALOGS))
@@ -169,6 +182,10 @@ class Addresses(unittest.TestCase):
     def test_app_icons_exist(self):
         for icon in json.loads(read("site.webmanifest"))["icons"]:
             self.assertTrue(resolves(icon["src"]), icon["src"])
+            with open(os.path.join(ROOT, icon["src"].lstrip("/")), "rb") as f:
+                head = f.read(24)
+            self.assertEqual(head[:8], b"\x89PNG\r\n\x1a\n", icon["src"])
+            self.assertEqual("%dx%d" % struct.unpack(">II", head[16:24]), icon["sizes"], icon["src"])
 
 
 class AgentAppList(unittest.TestCase):
@@ -184,12 +201,10 @@ class AgentAppList(unittest.TestCase):
             p = self.products.get(name, {})
             self.assertEqual((url.rstrip("/"), "live"), (p.get("url", "").rstrip("/"), p.get("status")), name)
 
-    @known
     def test_no_app_is_listed_twice(self):
         names = [n for n, _ in self.listed]
         self.assertEqual(sorted({n for n in names if names.count(n) > 1}), [])
 
-    @known
     def test_every_live_app_is_listed(self):
         live = {n for n, p in self.products.items() if p["status"] == "live" and p["shelf"] in ("open", "studio")}
         self.assertEqual(sorted(live - {n for n, _ in self.listed}), [])
