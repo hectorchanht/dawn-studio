@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0d0e10" />
+  <script data-theme-init>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#0d0e10","light":"#f7f8f5"}[t]||{"dark":"#0d0e10","light":"#f7f8f5"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
+  <script type="module" src="/lib/dawn-theme/v1/switch.js"></script>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -34,26 +35,26 @@
   <link rel="alternate" type="application/rss+xml" title="Dawn Studio Changelog" href="/changelog/feed.xml" />
   <link rel="stylesheet" href="/buttons.css">
   <style>
-    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --amber: #f3a23b; --green: #35a66f; --teal: #2e9c95; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --green: #52c28c; --teal: #55bdb5; } }
+    :root { color-scheme: light; --bg: #f7f8f5; --surface: #fdfdfa; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --line-strong: #111214; --theme: #E8590C; --theme-text: #B34700; --amber: #7a4d00; --green: #1b6e45; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-theme="dark"] { color-scheme: dark; --theme-text: #FF9A52; --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --line-strong: #f4f5ef; --amber: #ffb34d; --green: #52c28c; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
     main { width: min(100% - 32px, 1180px); margin-inline: auto; padding-block: 48px 80px; }
     a { color: var(--ink); transition: color .3s var(--ease); }
-    a:hover { color: var(--theme); }
+    a:hover { color: var(--theme-text); }
     :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
     .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-block: 10px 2px; }
     .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
-    .topnav a:hover { color: var(--theme); }
+    .topnav a:hover { color: var(--theme-text); }
     footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
     footer p { margin: 0; color: var(--muted); }
     footer a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
-    footer a:hover { color: var(--theme); }
+    footer a:hover { color: var(--theme-text); }
 
     h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; text-wrap: balance; }
-    h1 .accent { color: var(--theme); }
+    h1 .accent { color: var(--theme-text); }
     .lede { color: var(--muted); font-size: 1.075rem; margin: 0; max-width: 640px; text-wrap: pretty; }
     .counts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font: 500 .78rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
     html[lang^="zh"] .counts { text-transform: none; letter-spacing: .04em; }
@@ -79,8 +80,7 @@
     /* card: fixed geometry — content never stretches the card (NO STRETCH) */
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; height: 254px; display: flex; flex-direction: column; overflow: hidden; }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .glyph { width: 46px; height: 46px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 21px; background: var(--bg); color: var(--theme); border: 1px solid var(--line); }
-    .card[data-kind="game"] .glyph { color: var(--teal); }
+    .glyph { width: 46px; height: 46px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 21px; background: var(--bg); color: var(--theme-text); border: 1px solid var(--line); }
     .glyph.latin { font-size: 15px; font-weight: 800; letter-spacing: .02em; }
     .status { flex: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; line-height: 1.5; white-space: nowrap; }
     .status.live { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
@@ -91,10 +91,8 @@
     .domain { font: 500 12.5px/1.5 "IBM Plex Mono", monospace; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0 8px; }
     .desc { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-foot { margin-top: auto; padding-top: 12px; }
-    .go { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: 14.5px; font-weight: 700; color: #fff; background: var(--theme); border-radius: 9px; padding: 0 16px; min-height: 38px; }
-    .go:hover { color: #fff; filter: brightness(1.08); }
-    .card[data-kind="game"] .go { background: var(--teal); }
-    @media (prefers-color-scheme: dark) { .card[data-kind="game"] .go { color: #07332f; } .card[data-kind="game"] .go:hover { color: #07332f; } }
+    .go { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: 14.5px; font-weight: 700; color: #111214; background: var(--theme); border-radius: 9px; padding: 0 16px; min-height: 38px; }
+    .go:hover { color: #111214; filter: brightness(1.08); }
     .go svg { flex: none; }
     .soon { display: inline-flex; align-items: center; font-size: 13.5px; color: var(--muted); border: 1px dashed var(--line); border-radius: 9px; padding: 0 14px; min-height: 38px; }
 
@@ -123,7 +121,7 @@
     .world p { color: var(--muted); max-width: 680px; margin: 0 0 12px; font-size: 1.02rem; text-wrap: pretty; }
     .world p b { color: var(--ink); }
     .line { display: flex; gap: 18px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 14px; }
-    .line .verb { width: 54px; height: 54px; flex: none; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; }
+    .line .verb { width: 54px; height: 54px; flex: none; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); color: var(--theme-text); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; }
     .line-body { min-width: 0; flex: 1; }
     .line-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .line h3 { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 19px; font-weight: 800; line-height: 1.35; }
@@ -131,7 +129,7 @@
     .line .role { color: var(--muted); font-size: 14.5px; margin: 6px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .line-links { display: flex; gap: 12px 20px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
     .line-links .cat { font-size: 13.5px; font-weight: 700; color: var(--muted); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-    .line-links .cat:hover { color: var(--theme); }
+    .line-links .cat:hover { color: var(--theme-text); }
     .toolbar-note { color: var(--muted); font-size: .92rem; margin-top: 22px; }
     @media (max-width: 560px) { .line { padding: 16px; gap: 14px; } .line .verb { width: 46px; height: 46px; font-size: 20px; } }
   </style>
@@ -164,10 +162,11 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 <body>
   <main>
     <!--dawn-chrome:header-->
-<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
+<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--theme-text);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
   <div class="dawn-header__inner">
     <a class="dawn-header__brand" href="/" aria-label="Dawn Studio home"><img src="/logo.png" alt="" width="40" height="40"><span>Dawn Studio</span></a>
     <nav class="dawn-header__nav" aria-label="Dawn Studio"><a href="/games">Games</a><a href="/apps">Apps</a><a href="/jadefall">JadeFall</a><a href="/open">Open Series</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a></nav>
+    <div class="dawn-header__actions"><button type="button" class="theme-switch" data-theme-switch aria-label="Light or dark theme · 淺色或深色"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
   </div>
 </header>
 <!--/dawn-chrome:header-->
@@ -216,7 +215,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
     <p class="colophon" data-i18n="colophon">Dawn Studio — one human + AI, building every piece in the open.</p>
 
     <!--dawn-chrome:footer-->
-<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme-text);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
   <div class="dawn-footer__inner">
     <p class="dawn-footer__product"><strong>Dawn Studio</strong> · Small tools. Real life.</p>
     <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/pricing">Pricing</a><a href="/canon">Canon</a></nav>

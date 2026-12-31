@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d0e10">
+  <script data-theme-init>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#0d0e10","light":"#f7f8f5"}[t]||{"dark":"#0d0e10","light":"#f7f8f5"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
+  <script type="module" src="/lib/dawn-theme/v1/switch.js"></script>
 <link rel="manifest" href="/site.webmanifest">
 <meta name="description" content="Dawn Free Port · 自由港 — the permanent home of Dawn Studio's free apps: OpenMusic, OpenMovies and whatever comes next. Official addresses only. Free forever, no ads, no fakes.">
 <link rel="canonical" href="https://dawnstudio.app/gateway">
@@ -34,13 +35,11 @@
 <link rel="stylesheet" href="/buttons.css">
 <style>
 :root{
-  --bg:#FFF7ED; --surface:#FFFFFF; --surface2:#FFF1DE; --ink:#171310; --muted:#6B5E52; --line:#EADBC8;
-  --orange:#E8590C; --orange-dark:#C44A08; --amber:#F59F00; --green:#0A7A4B; --green-bg:#E6F4EC; --red:#C92A2A; --red-bg:#FDECEC;
+  color-scheme:light; --bg:#FFF7ED; --surface:#FFFDF9; --surface2:#FFF1DE; --ink:#171310; --muted:#6B5E52; --line:#EADBC8;
+  --orange:#E8590C; --orange-text:#B34700; --panel:#171310; --amber:#F59F00; --green:#0A7A4B; --green-bg:#E6F4EC; --red:#C92A2A; --red-bg:#FDECEC;
   --radius:18px;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#131110; --surface:#1D1A17; --surface2:#26211C; --ink:#F7EFE6; --muted:#A99A8A; --line:#332C26; --green-bg:#123324; --red-bg:#3A1717; }
-}
+[data-theme="dark"] { color-scheme: dark; --bg:#131110; --surface:#1D1A17; --surface2:#26211C; --ink:#F7EFE6; --muted:#A99A8A; --line:#332C26; --green-bg:#123324; --red-bg:#3A1717; --orange-text:#FF9A52; --panel:#2E2822; --green:#52C28C; --red:#FF9B9B; }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.6}
@@ -48,8 +47,8 @@ a{color:inherit}
 .mono{font-family:"JetBrains Mono",monospace}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .topbar{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
-.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{margin-right:auto;display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}
 .record{width:36px;height:36px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex-shrink:0;animation:spin 7s linear infinite}
 .record i{width:12px;height:12px;border-radius:50%;background:var(--orange);display:block;border:2px solid var(--bg)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -59,10 +58,10 @@ a{color:inherit}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(10,122,75,.5);animation:p 2s infinite}
 @keyframes p{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .hero{padding:52px 0 8px}
-.eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-text);font-weight:700}
 h1,h2{font-family:"Bricolage Grotesque",sans-serif;line-height:.95;letter-spacing:-.03em;margin:0}
 h1{font-size:clamp(42px,7vw,76px);max-width:860px;margin-top:14px}
-h1 em{font-style:normal;color:var(--orange)}
+h1 em{font-style:normal;color:var(--orange-text)}
 .tldr{display:flex;align-items:baseline;gap:10px;margin:18px 0 0;max-width:720px;font-size:clamp(16px,2vw,18px);font-weight:700;line-height:1.45;text-wrap:pretty}
 .tldr-tag{flex:none;font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;padding:4px 7px;border:1px solid var(--orange);border-radius:4px;transform:translateY(-2px)}
 .lede{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:720px;margin:20px 0 0}
@@ -94,8 +93,8 @@ h1 em{font-style:normal;color:var(--orange)}
 .app-card.future{border-style:dashed;background:transparent}
 .app-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .app-glyph{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex-shrink:0}
-.glyph-music{background:var(--ink);color:#FFF7ED}
-.glyph-movies{background:var(--orange);color:#fff}
+.glyph-music{background:var(--panel);color:#FFF7ED}
+.glyph-movies{background:var(--orange);color:#171310}
 .glyph-future{background:var(--surface2);color:var(--muted);border:1px dashed var(--line)}
 .app-card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;letter-spacing:-.02em;margin:0;line-height:1.05}
 .app-card .app-sub{color:var(--muted);font-size:15px;margin:0}
@@ -106,7 +105,7 @@ h1 em{font-style:normal;color:var(--orange)}
 .app-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 
 /* ---------- SHARED COMPONENTS (from v1) ---------- */
-.gateway-card{margin-top:6px;background:var(--ink);color:#FFF7ED;border-radius:24px;padding:26px;position:relative;overflow:hidden}
+.gateway-card{margin-top:6px;background:var(--panel);color:#FFF7ED;border-radius:24px;padding:26px;position:relative;overflow:hidden}
 .gateway-card:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:var(--orange);opacity:.9}
 .gateway-card.movies:after{background:var(--amber)}
 .gateway-card>*{position:relative;z-index:1}
@@ -134,7 +133,7 @@ h2{font-size:clamp(28px,4vw,40px)}
 .tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;white-space:nowrap}
 .tag-live{background:var(--green-bg);color:var(--green)}
 .tag-build{background:#FFF4D6;color:#7A5200}
-.tag-gateway{background:#FFF1DE;color:#9A4A00}
+.tag-gateway,.domain-row .tag-gateway{background:#FFF1DE;color:#9A4A00}
 .tag-fake{background:var(--red-bg);color:var(--red);text-decoration:line-through}
 .note{font-size:13px;color:var(--muted);margin-top:12px}
 .checker{background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:22px}
@@ -144,10 +143,10 @@ h2{font-size:clamp(28px,4vw,40px)}
 .result.ok{display:block;background:var(--green-bg);color:var(--green)}
 .result.bad{display:block;background:var(--red-bg);color:var(--red)}
 .result.warn{display:block;background:#FFF4D6;color:#7A5200}
-@media (prefers-color-scheme: dark){.result.warn{background:#3A2E12;color:#F5C86B}}
+[data-theme="dark"] .result.warn{background:#3A2E12;color:#F5C86B}
 .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .principle{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
-.principle .num{font-family:"JetBrains Mono",monospace;color:var(--orange);font-weight:700;font-size:13px}
+.principle .num{font-family:"JetBrains Mono",monospace;color:var(--orange-text);font-weight:700;font-size:13px}
 .principle h3{margin:8px 0 6px;font-size:17px;line-height:1.2}
 .principle p{margin:0;color:var(--muted);font-size:14px}
 .timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:22px;display:grid;gap:20px}
@@ -156,8 +155,8 @@ h2{font-size:clamp(28px,4vw,40px)}
 .tl-item b{font-family:"JetBrains Mono",monospace}
 .tl-item p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.step{background:var(--ink);color:#FFF7ED;border-radius:16px;padding:20px}
-.step span{width:32px;height:32px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.step{background:var(--panel);color:#FFF7ED;border-radius:16px;padding:20px}
+.step span{width:32px;height:32px;border-radius:50%;background:var(--orange);color:#171310;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
 .step h3{margin:0 0 6px}.step p{margin:0;opacity:.8;font-size:14px}
 .scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .scope ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
@@ -181,6 +180,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .tab-list{border-radius:20px}
   .tab-btn{flex:1 1 42%;white-space:normal}
   .live-pill{font-size:12px;padding:7px 10px}
+  .topbar-in{flex-wrap:wrap;gap:8px 12px}
+  .topbar-in .theme-switch{order:1}
+  .topbar-in .live-pill{order:2}
 }
 a:focus-visible,button:focus-visible{outline:2px solid var(--orange,#E8590C);outline-offset:3px}
 </style>
@@ -189,6 +191,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange,#E8590C);out
 <header class="topbar"><div class="wrap topbar-in">
   <div class="brand"><div class="record"><i></i></div><div>Dawn Free Port<small>自由港 · Free Apps · Dawn Studio</small></div></div>
   <div class="live-pill"><span class="pulse"></span> 2 APPS · 1 FREE PORT</div>
+  <button type="button" class="theme-switch" data-theme-switch aria-label="Light or dark theme · 淺色或深色"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
 </div></header>
 
 <main class="wrap">
@@ -452,7 +455,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange,#E8590C);out
         <div style="display:grid;gap:12px">
           <div class="card"><h3>1 · Bookmark this free port</h3><p>Not the apps — this page. It's designed to stay put while everything behind it can move.</p></div>
           <div class="card"><h3>2 · No Discord — for now</h3><p>Dawn is run solo and there's no time to moderate a community server properly, so there is <strong>no official Discord</strong> right now. Any Discord using our names is not us. If a volunteer steps up as a free mod / admin, a community channel may open — and it will be announced here first, and only here.</p></div>
-          <div class="card"><h3>3 · Check Dawn Studio</h3><p>Every app here is a Dawn Studio project. If an app and this free port ever both look unfamiliar, verify via <a href="https://dawnstudio.app" target="_blank" rel="noopener" style="color:var(--orange);font-weight:700">dawnstudio.app</a> before logging in anywhere.</p></div>
+          <div class="card"><h3>3 · Check Dawn Studio</h3><p>Every app here is a Dawn Studio project. If an app and this free port ever both look unfamiliar, verify via <a href="https://dawnstudio.app" target="_blank" rel="noopener" style="color:var(--orange-text);font-weight:700">dawnstudio.app</a> before logging in anywhere.</p></div>
         </div>
       </div>
     </div>

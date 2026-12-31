@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0d0e10" />
+  <script data-theme-init>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#0d0e10","light":"#f7f8f5"}[t]||{"dark":"#0d0e10","light":"#f7f8f5"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
+  <script type="module" src="/lib/dawn-theme/v1/switch.js"></script>
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -39,14 +40,14 @@
   <link rel="stylesheet" href="/buttons.css">
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --bg: #f7f8f5;
-      --surface: #ffffff;
+      --surface: #fdfdfa;
       --ink: #111214;
       --muted: #555b62;
       --line: #c9cdd0;
       --line-strong: #111214;
-      --theme: #E8590C;
+      --theme: #E8590C; --theme-text: #B34700;
       --amber: #f3a23b;
       --coral: #eb6048;
       --blue: #3d7df2;
@@ -58,8 +59,9 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
+    [data-theme="dark"] {
+        color-scheme: dark;
+        --theme-text: #FF9A52;
         --bg: #0d0e10;
         --surface: #15171a;
         --ink: #f4f5ef;
@@ -74,7 +76,6 @@
         --teal: #55bdb5;
         --shadow: 0 20px 60px rgba(0, 0, 0, .34);
       }
-    }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -158,7 +159,7 @@
       letter-spacing: -.04em;
       font-weight: 700;
     }
-    .hero h1 .accent { color: var(--theme); }
+    .hero h1 .accent { color: var(--theme-text); }
     .hero p {
       max-width: 610px;
       margin: 32px 0 0;
@@ -310,7 +311,7 @@
     }
     .founder-role {
       margin: 5px 0 0;
-      color: var(--theme);
+      color: var(--theme-text);
       font: 600 .78rem/1.3 "IBM Plex Mono", monospace;
       letter-spacing: .07em;
       text-transform: uppercase;
@@ -341,7 +342,7 @@
     }
     a.founder-chip {
       border-color: var(--theme);
-      color: var(--theme);
+      color: var(--theme-text);
       font-weight: 700;
     }
     a.founder-chip:hover { background: color-mix(in srgb, var(--theme) 10%, transparent); }
@@ -383,7 +384,7 @@
       color: var(--muted);
       font-size: .92rem;
     }
-    .activity-total strong { color: var(--theme); font-weight: 700; }
+    .activity-total strong { color: var(--theme-text); font-weight: 700; }
     .activity-link { flex: none; }
     .activity-scroll {
       margin-top: 18px;
@@ -444,14 +445,12 @@
     .hm-year-pill[aria-selected="true"] {
       background: var(--theme);
       border-color: var(--theme);
-      color: #fff;
+      color: #111214;
     }
     .hm-year-pill:focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
-    @media (prefers-color-scheme: dark) {
-      .hm-cell.l1 { background: #8a4d16; }
-      .hm-cell.l2 { background: #c05f10; }
-      .hm-cell.l4 { background: #f07d2e; }
-    }
+    [data-theme="dark"] .hm-cell.l1 { background: #8a4d16; }
+    [data-theme="dark"] .hm-cell.l2 { background: #c05f10; }
+    [data-theme="dark"] .hm-cell.l4 { background: #f07d2e; }
     .activity-foot {
       display: flex;
       flex-wrap: wrap;
@@ -959,7 +958,7 @@
       line-height: .95;
       letter-spacing: -.04em;
     }
-    .studio-note h2 span { color: var(--theme); }
+    .studio-note h2 span { color: var(--theme-text); }
     .principles {
       margin: 0;
       padding: 0;
@@ -1044,7 +1043,7 @@
     .skip-link:focus-visible { top: 12px; }
     :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
     .project-link { transition: color .3s var(--ease); }
-    .project-link:hover { color: var(--theme); }
+    .project-link:hover { color: var(--theme-text); }
     .lib { transition: border-color .3s var(--ease), transform .5s var(--ease); }
     .lib:hover { border-color: var(--line-strong); transform: translateY(-2px); }
     .count, .votes, .q-rank { font-variant-numeric: tabular-nums; }
@@ -1075,11 +1074,11 @@
   
       .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
       .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
-      .topnav a:hover { color: var(--theme); }
+      .topnav a:hover { color: var(--theme-text); }
       footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
       footer p { margin: 0; color: var(--muted); }
       footer a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
-      footer a:hover { color: var(--theme); }
+      footer a:hover { color: var(--theme-text); }
 
     /* Built in the open — fleet strip (live-initialization sweep capstone, 2026-11-24) */
     .fleet-counts {
@@ -1100,7 +1099,7 @@
       color: var(--muted);
     }
     html[lang^="zh"] .fleet-group h3 { text-transform: none; letter-spacing: .2em; }
-    .fleet-group-count { color: var(--theme); font-variant-numeric: tabular-nums; }
+    .fleet-group-count { color: var(--theme-text); font-variant-numeric: tabular-nums; }
     .fleet-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .fleet-chip {
       display: inline-flex; align-items: center; gap: 9px;
@@ -1157,11 +1156,11 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <div class="page">
     <!--dawn-chrome:header-->
-<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
+<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--theme-text);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
   <div class="dawn-header__inner">
     <a class="dawn-header__brand" href="/" aria-label="Dawn Studio home"><img src="/logo.png" alt="" width="40" height="40"><span>Dawn Studio</span></a>
     <nav class="dawn-header__nav" aria-label="Dawn Studio"><a href="/games">Games</a><a href="/apps">Apps</a><a href="/jadefall">JadeFall</a><a href="/open">Open Series</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a></nav>
-    <div class="dawn-header__actions"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">繁中</button></div></div>
+    <div class="dawn-header__actions"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">繁中</button></div><button type="button" class="theme-switch" data-theme-switch aria-label="Light or dark theme · 淺色或深色"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
   </div>
 </header>
 <!--/dawn-chrome:header-->
@@ -1522,7 +1521,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 
     <p class="sr-only" id="copy-status" aria-live="polite"></p>
     <!--dawn-chrome:footer-->
-<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme-text);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line)">
   <div class="dawn-footer__inner">
     <p class="dawn-footer__product"><strong>Dawn Studio</strong> · Small tools. Real life.</p>
     <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/pricing">Pricing</a><a href="/canon">Canon</a></nav>

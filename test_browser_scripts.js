@@ -56,9 +56,36 @@ function langPage(saved, { storageThrows = false } = {}) {
     pressed: () => LANGS.filter(l => buttons[l].attrs["aria-pressed"] === "true") };
 }
 
+/* The theme: the head init script of a real page, then lib/dawn-theme/v1/switch.js and one click on the switch. */
+async function themePage(saved) {
+  const mem = { ...(saved && { "dawn-theme": saved }) }, attrs = {}, meta = {}, on = {}, btn = {};
+  const document = { documentElement: { style: {}, setAttribute: (n, v) => { attrs[n] = v; }, getAttribute: n => attrs[n] ?? null },
+    querySelector: s => (s.startsWith("meta") ? { setAttribute: (n, v) => { meta[n] = v; } } : null),
+    querySelectorAll: s => (s === "[data-theme-switch]" ? [{ addEventListener: (_, f) => { btn.click = f; } }] : []) };
+  const localStorage = { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } };
+  vm.runInNewContext(read("games.html").match(/<script data-theme-init>(.*?)<\/script>/s)[1], { document, localStorage });
+  const first = { theme: attrs["data-theme"], chrome: meta.content };
+  Object.assign(globalThis, { document, window: { localStorage, addEventListener: (k, f) => { on[k] = f; } } });
+  Object.defineProperty(globalThis, "localStorage", { value: localStorage, configurable: true, writable: true });
+  await import("./lib/dawn-theme/v1/switch.js?" + Math.random());
+  return { first, attrs, meta, mem, btn, on };
+}
+
 const { t, finish } = seamTests();
 
 (async () => {
+  await t("theme: the first visit is dark, a saved choice wins, a broken one falls back to dark", async () => {
+    assert.deepEqual((await themePage()).first, { theme: "dark", chrome: "#0d0e10" });
+    assert.deepEqual((await themePage("light")).first, { theme: "light", chrome: "#f7f8f5" });
+    assert.equal((await themePage("teal")).first.theme, "dark");
+  });
+  await t("theme: a click switches, saves and recolours the browser bar; another tab follows", async () => {
+    const p = await themePage();
+    p.btn.click();
+    assert.deepEqual([p.attrs["data-theme"], p.mem["dawn-theme"], p.meta.content], ["light", "light", "#f7f8f5"]);
+    p.on.storage({ key: "dawn-theme", newValue: "dark" });
+    assert.equal(p.attrs["data-theme"], "dark");
+  });
   await t("sw: a page visit shows the new deploy, never the cached copy", async () => {
     const w = swWorld();
     w.net["/apps"] = "v1"; await w.get("/apps", { mode: "navigate" });
