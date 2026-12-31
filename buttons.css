@@ -29,7 +29,7 @@
 .copy-btn { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--bg); opacity: .55; cursor: pointer; padding: 0; }
 .copy-btn:hover { opacity: 1; background: rgba(128, 128, 128, .22); }
 .copy-btn svg { width: 15px; height: 15px; display: block; }
-.copy-btn.copied { opacity: 1; color: #3ddc84; }
+.copy-btn.copied { opacity: 1; background: rgba(128, 128, 128, .22); }
 
 /* Player controls. */
 .ctrl button { appearance: none; cursor: pointer; border: 1px solid var(--line-strong); background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; border-radius: 10px; padding: 0 16px; min-height: 44px; }
