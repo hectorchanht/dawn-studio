@@ -22,6 +22,7 @@
 - `python3 shelf.py add domain=x.dawnstudio.app name=X shelf=open status=building ...` — 新增產品
 - `python3 shelf.py check` + `python3 test_shelf.py` — 離線 gate，在 CI 執行（`dawn-gate` / `shelf registry` job）
 - `python3 shelf.py probe` — 以產品自己的線上頁面核實每個狀態；在 CI 每 6 小時執行一次（`shelf-probe`），shelf 一旦與事實不符即轉紅
+- 若產品自己的頁面已寫明 release 上線，而 registry 仍為 `building`，probe 即轉紅：設 `status=live`；若他人仍未能使用，則填 `statusWhy="<原因>"`
 
 狀態：`live` 已推出並可使用 · `trial` 可試玩的預覽 · `building` 公開主頁已上線，首個版本未推出 · `gelled` 已納入 canon 的構思，不放上 shelf。
 

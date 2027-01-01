@@ -16,6 +16,9 @@ Status vocabulary (Hector 2026-11-21: live / building / gelled):
   trial     playable/usable preview (games)
   building  public home is up (goal + roadmap), first release not out yet
   gelled    canonised idea, no public home yet - in the registry, not on the shelf
+`probe` fails a live entry whose page says Founding, and a building entry whose page says
+a release is live. When such a page is right but the product is not usable by others yet,
+give the entry statusWhy="<reason>".
 Python 3 standard library only.
 """
 import json
@@ -209,6 +212,8 @@ def validate(products):
             errs.append("%s: slug must be the domain's first label (%s)" % (tag, slug_of(p["domain"])))
         if p["status"] not in STATUSES:
             errs.append("%s: status %r not in %s" % (tag, p["status"], STATUSES))
+        if "statusWhy" in p and (p["status"] != "building" or not p["statusWhy"]):
+            errs.append("%s: statusWhy says why an entry is still building; drop it on any other status" % tag)
         if p["shelf"] not in SHELVES:
             errs.append("%s: shelf %r not in %s" % (tag, p["shelf"], SHELVES))
         if p["domain"] != p["domain"].lower():
@@ -293,7 +298,14 @@ FOUNDING = re.compile(r"(STATUS|Status)\s*[—:·-]+\s*[^.]{0,60}?\b(Founding|Fo
                       r"|first release in (preparation|build)"
                       r"|狀態\s*[—:：·-]+\s*創建中"
                       r"|Live-initialized \d{4}-\d{2}-\d{2}"
-                      r"|\bv0 live-init\b")
+                      r"|\bv0 live-init\b(?![^.()]{0,60}\(done\))")
+# A product's own page states that a release is out: a STATUS line that says so, or the
+# house banners ("v1 live", "Three halls live"). "shipped" alone is not enough: an
+# internal engine ships too.
+RELEASED = re.compile(r"\bstatus\b(?:(?!\b(?:not|will)\b)(?:\.(?=\d)|[^.;])){0,90}?"
+                      r"\b(?:(?<!read )live\b(?!-)|first release\s*—|open to everyone\b|are open\b)"
+                      r"|\bv\d+(?:\.\d+)* (?:is )?live\b(?!-)"
+                      r"|\bhalls? live\b(?!-)", re.I)
 
 
 def fetch(url):
@@ -318,9 +330,15 @@ def probe_one(p):
         return p, "FAIL", "HTTP %s at %s" % (code or "unreachable", p["url"])
     if len(body) < 1500 or "<html" not in body.lower():
         return p, "FAIL", "not a real page (%d bytes)" % len(body)
-    founding = bool(FOUNDING.search(text_of(body)))
+    text = text_of(body)
+    founding = bool(FOUNDING.search(text))
     if p["status"] == "live" and founding:
         return p, "FAIL", "claims live but its own page declares Founding (status: building)"
+    if p["status"] == "building" and p.get("statusWhy"):
+        return p, "NOTE", "held at building: " + p["statusWhy"]
+    released = None if founding else RELEASED.search(text)
+    if p["status"] == "building" and released:
+        return p, "FAIL", "claims building but its own page says %r - set status=live, or statusWhy=<why it is not usable yet>" % released.group(0)
     if p["status"] == "building" and not founding:
         return p, "NOTE", "claims building; its page no longer declares Founding - promote to live if it shipped"
     return p, "OK", "200" + (" founding page" if founding else "")
@@ -377,6 +395,8 @@ def main(argv):
             if not hits:
                 raise SystemExit("no product %r in products.json" % slug)
             hits[0].update(kv)
+            if kv.get("status", "building") != "building":
+                hits[0].pop("statusWhy", None)
         else:
             kv = parse_kv(argv[1:])
             kv.setdefault("slug", slug_of(kv.get("domain", "")))

@@ -22,6 +22,7 @@ A single self-contained static site: `index.html` plus its icons, PWA and SEO fi
 - `python3 shelf.py add domain=x.dawnstudio.app name=X shelf=open status=building ...` — add a product
 - `python3 shelf.py check` + `python3 test_shelf.py` — offline gate, run in CI (`dawn-gate` / `shelf registry` job)
 - `python3 shelf.py probe` — proves every status against the product's own live page; runs every 6 h in CI (`shelf-probe`) and goes red when the shelf would lie
+- The probe also goes red when a product's own page says a release is live while the registry still says `building`: set `status=live`, or `statusWhy="<reason>"` if others cannot use it yet
 
 Statuses: `live` shipped and usable · `trial` playable preview · `building` public home up, first release not out · `gelled` canonised idea, kept off the shelf.
 

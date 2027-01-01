@@ -54,12 +54,34 @@
 - [OpenLaw](https://openlaw.dawnstudio.app/): Legal information written so everyone can actually understand it.
 - [OpenHealth](https://openhealth.dawnstudio.app/): Health information and tracking — your body, made clear to you.
 - [OpenBible](https://openbible.dawnstudio.app/): Bible study with the text open to everyone — read and look up anytime.
+- [OpenLanguage](https://openlanguage.dawnstudio.app/): Language learning, open to all — whatever the language, start speaking it.
 - [OpenSchool](https://openschool.dawnstudio.app/): An open school — a classroom with no walls, everyone can come and learn.
+- [OpenBook](https://openbook.dawnstudio.app/): An open book collection — books exist to be read, so here they are, open.
+- [OpenNews](https://opennews.dawnstudio.app/): News at a glance — what's happening in the world, on one page.
 - [Holdr](https://holdr.dawnstudio.app/): A clear portfolio tracker — holdings, transactions and live market prices in one view.
 - [Pennyvest](https://pennyvest.dawnstudio.app/): Investment strategies explained clearly, with real-time news for context.
 - [ClipBin](https://clipbin.dawnstudio.app/): Your private clipboard, on cloud or local — keep the text and images you don't want to lose.
 - [GlobalNewsShorts](https://globalnewsshorts.dawnstudio.app/): The important USA and world news in short videos — daily clips, straight to the point.
 - [StrangeDocs](https://strangedocs.dawnstudio.app/): An evidence-first archive of declassified documents, court records and FOIA releases.
+- [OpenAI / OpenLLM](https://openai.dawnstudio.app/): Dawn's flagship for learning to use AI — concepts first, across papers, apps, philosophy and skill cards.
+- [OpenCanon](https://opencanon.dawnstudio.app/): A canon brain anyone can run — a canonical database with CLI, MCP and JS API surfaces.
+- [OpenClassics](https://openclassics.dawnstudio.app/): The world's classics entered the human way — live a saint's life first, then open their classic.
+- [OpenDeFi](https://opendefi.dawnstudio.app/): Where the money goes — the Uniswap formula, staking and the traps, taught honestly. Education, never advice.
+- [OpenEarth](https://openearth.dawnstudio.app/): One living map of everything — geography, the Classic of Mountains and Seas, the oceans and space.
+- [OpenInsurance](https://openinsurance.dawnstudio.app/): Insurance opened with real data — Dawn sells no insurance and takes no commission. Education, never sales.
+- [OpenLove](https://openlove.dawnstudio.app/): Love, made into a flow that works — and then run every day.
+- [OpenMath](https://openmath.dawnstudio.app/): Make math simple again — curiosity first, formulas as seeds, not gates. Even a 3-year-old can love it.
+- [OpenMetaphysics](https://openmetaphysics.dawnstudio.app/): The most underestimated subject of the AI era — every AI question is, underneath, a metaphysics question.
+- [OpenMirror](https://openmirror.dawnstudio.app/): See yourself clearly through your own behaviour — a grounded reading of how you love, work and learn.
+- [OpenOracle](https://openoracle.dawnstudio.app/): Tags are fingers — the Oracle keeps Dawn's public face true, everywhere.
+- [OpenQuantum](https://openquantum.dawnstudio.app/): The quantum world, no longer mysterious — an everyday topic, even for kids.
+- [OpenRent](https://openrent.dawnstudio.app/): The renting platform people can trust — authenticated and original listings.
+- [OpenShort](https://openshort.dawnstudio.app/): Addicted to knowledge — short-form learning, the door into the school.
+- [OpenVehicle](https://openvehicle.dawnstudio.app/): Fact-check for everyone — every canonical fact citable, with sources and correction history.
+- [OneSpends](https://onespends.dawnstudio.app/): All your spends in one place — snap a receipt (OCR runs on your device), log by hand, import CSV, multi-currency.
+- [OpenDo](https://opendo.dawnstudio.app/): Knowledge, then the deed — every lesson ends with one prepared action that is truly yours.
+- [DawnSci](https://dawnsci.dawnstudio.app/): Verified numbers, or it says so — a constants oracle you can cite.
+- [Dawn Buddha](https://dawnbuddha.dawnstudio.app/): Buddhism you learn by playing — plant a thought, tend it, watch it grow.
 <!-- @shelf:end llms -->
 
 ## Open-source libraries

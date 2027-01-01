@@ -141,7 +141,8 @@
    "status": "building",
    "descEn": "Talk to an AI, publish a blog in any language — blogging for everyone.",
    "descZh": "同 AI 講完嘢，一鍵變成多語言發佈嘅網誌 — 人人都可以出 blog。",
-   "keys": "openblog 網誌 部落格 blog"
+   "keys": "openblog 網誌 部落格 blog",
+   "statusWhy": "v0 runs the blog of dawnstudio.app only; nobody else can publish with it yet"
   },
   {
    "slug": "openpaper",
@@ -198,7 +199,7 @@
    "domain": "openlanguage.dawnstudio.app",
    "url": "https://openlanguage.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Language learning, open to all — whatever the language, start speaking it.",
    "descZh": "學語言嘅地方：邊種語言都好，開口學就係。",
    "keys": "openlanguage 語言 學習 language"
@@ -222,7 +223,7 @@
    "domain": "openbook.dawnstudio.app",
    "url": "https://openbook.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "An open book collection — books exist to be read, so here they are, open.",
    "descZh": "開放書庫：書，係攞嚟俾人睇嘅 — 呢度開晒出嚟。",
    "keys": "openbook 書 閱讀 book reading"
@@ -246,7 +247,7 @@
    "domain": "opennews.dawnstudio.app",
    "url": "https://opennews.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "News at a glance — what's happening in the world, on one page.",
    "descZh": "新聞入口：世界發生咩事，一版睇清。",
    "keys": "opennews 新聞 news"
@@ -359,7 +360,7 @@
    "domain": "openai.dawnstudio.app",
    "url": "https://openai.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Dawn's flagship for learning to use AI — concepts first, across papers, apps, philosophy and skill cards.",
    "descZh": "Dawn 嘅旗艦：教人用 AI — 概念先行，橫跨論文、應用、哲學同技能卡。",
    "keys": "openai openllm ai llm 人工智能"
@@ -371,7 +372,7 @@
    "domain": "opencanon.dawnstudio.app",
    "url": "https://opencanon.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "A canon brain anyone can run — a canonical database with CLI, MCP and JS API surfaces.",
    "descZh": "人人都用得嘅 canon 大腦 — 一個有 CLI、MCP 同 JS API 嘅標準資料庫。",
    "keys": "opencanon canon 知識庫 database"
@@ -383,7 +384,7 @@
    "domain": "openclassics.dawnstudio.app",
    "url": "https://openclassics.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "The world's classics entered the human way — live a saint's life first, then open their classic.",
    "descZh": "先活一生，再讀其經 — 用人嘅方式入世界經典：佛陀、老子、惠能、耶穌、摩西。",
    "keys": "openclassics classics 經典 buddha laozi"
@@ -395,7 +396,7 @@
    "domain": "opendefi.dawnstudio.app",
    "url": "https://opendefi.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Where the money goes — the Uniswap formula, staking and the traps, taught honestly. Education, never advice.",
    "descZh": "錢去咗邊 — Uniswap 公式、staking 同陷阱，老老實實咁教。只係教育，永不係投資建議。",
    "keys": "opendefi defi crypto 加密 uniswap"
@@ -407,7 +408,7 @@
    "domain": "openearth.dawnstudio.app",
    "url": "https://openearth.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "One living map of everything — geography, the Classic of Mountains and Seas, the oceans and space.",
    "descZh": "一張活嘅地圖：地理、山海經、海洋同太空，乜嘢喺邊一睇就知。",
    "keys": "openearth map 地圖 earth 山海經"
@@ -431,7 +432,7 @@
    "domain": "openinsurance.dawnstudio.app",
    "url": "https://openinsurance.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Insurance opened with real data — Dawn sells no insurance and takes no commission. Education, never sales.",
    "descZh": "用真數據打開保險 — Dawn 唔賣保險、唔收佣金。只係教育，永不推銷。",
    "keys": "openinsurance insurance 保險"
@@ -443,7 +444,7 @@
    "domain": "openlove.dawnstudio.app",
    "url": "https://openlove.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Love, made into a flow that works — and then run every day.",
    "descZh": "將愛變成一個行得通嘅流程，然後日日行。",
    "keys": "openlove love 愛"
@@ -455,7 +456,7 @@
    "domain": "openmath.dawnstudio.app",
    "url": "https://openmath.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Make math simple again — curiosity first, formulas as seeds, not gates. Even a 3-year-old can love it.",
    "descZh": "令數學變返簡單 — 先好奇、先生趣；公式係種子，唔係閘門。3 歲小朋友都學得識。",
    "keys": "openmath math 數學"
@@ -467,7 +468,7 @@
    "domain": "openmetaphysics.dawnstudio.app",
    "url": "https://openmetaphysics.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "The most underestimated subject of the AI era — every AI question is, underneath, a metaphysics question.",
    "descZh": "AI 時代最被低估嘅學問 — 每條 AI 問題，骨子入面都係一條形上學問題。",
    "keys": "openmetaphysics metaphysics 形上學 philosophy"
@@ -479,7 +480,7 @@
    "domain": "openmirror.dawnstudio.app",
    "url": "https://openmirror.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "See yourself clearly through your own behaviour — a grounded reading of how you love, work and learn.",
    "descZh": "透過自己嘅行為，清清楚楚睇見自己 — 你點愛、點做嘢、點學習，有根有據。",
    "keys": "openmirror mirror 鏡 self"
@@ -491,7 +492,7 @@
    "domain": "openoracle.dawnstudio.app",
    "url": "https://openoracle.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Tags are fingers — the Oracle keeps Dawn's public face true, everywhere.",
    "descZh": "標籤係手指 — Oracle 令 Dawn 喺每一處嘅公開面貌都係真嘅。",
    "keys": "openoracle oracle metadata 標籤"
@@ -503,7 +504,7 @@
    "domain": "openquantum.dawnstudio.app",
    "url": "https://openquantum.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "The quantum world, no longer mysterious — an everyday topic, even for kids.",
    "descZh": "量子世界唔再神秘 — 變成日常話題，小朋友都傾得。",
    "keys": "openquantum quantum 量子 physics"
@@ -515,7 +516,7 @@
    "domain": "openrent.dawnstudio.app",
    "url": "https://openrent.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "The renting platform people can trust — authenticated and original listings.",
    "descZh": "人人信得過嘅租屋平台 — 已認證、原創嘅放盤。",
    "keys": "openrent rent 租屋 rental"
@@ -539,7 +540,7 @@
    "domain": "openshort.dawnstudio.app",
    "url": "https://openshort.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Addicted to knowledge — short-form learning, the door into the school.",
    "descZh": "對知識上癮 — 短片學習，入學校嘅大門。",
    "keys": "openshort shorts 短片 learning"
@@ -575,7 +576,7 @@
    "domain": "openvehicle.dawnstudio.app",
    "url": "https://openvehicle.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Fact-check for everyone — every canonical fact citable, with sources and correction history.",
    "descZh": "人人用得嘅事實查核 — 每條 canon 事實都有得引、有得查，附來源同修正紀錄。",
    "keys": "openvehicle fact-check 事實 查證"
@@ -815,7 +816,7 @@
    "domain": "onespends.dawnstudio.app",
    "url": "https://onespends.dawnstudio.app/",
    "shelf": "studio",
-   "status": "building",
+   "status": "live",
    "descEn": "All your spends in one place — snap a receipt (OCR runs on your device), log by hand, import CSV, multi-currency.",
    "descZh": "所有開支一個地方睇晒 — 影收據即刻入數（喺你部機完成，唔上傳）、手動記帳、CSV 匯入，多幣分開計。",
    "keys": "onespends spending 記帳 開支 receipt budget"
@@ -875,7 +876,7 @@
    "domain": "opendo.dawnstudio.app",
    "url": "https://opendo.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Knowledge, then the deed — every lesson ends with one prepared action that is truly yours.",
    "descZh": "知識之後，就係行動 — 每課以一件預備好、真正由你完成嘅事作結。",
    "keys": "opendo action deed 行動"
@@ -923,7 +924,7 @@
    "domain": "dawnsci.dawnstudio.app",
    "url": "https://dawnsci.dawnstudio.app/",
    "shelf": "studio",
-   "status": "building",
+   "status": "live",
    "descEn": "Verified numbers, or it says so — a constants oracle you can cite.",
    "descZh": "數字要經過查證，唔係就直講 — 一個有得引用嘅常數 oracle。",
    "keys": "dawnsci science 科學 constants numbers"
@@ -947,7 +948,7 @@
    "domain": "dawnbuddha.dawnstudio.app",
    "url": "https://dawnbuddha.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
+   "status": "live",
    "descEn": "Buddhism you learn by playing — plant a thought, tend it, watch it grow.",
    "descZh": "玩住學嘅佛法 — 種一個念頭，照顧佢，睇住佢生長。",
    "keys": "dawnbuddha buddha 佛 buddhism"

@@ -137,6 +137,59 @@ class ShelfSeams(unittest.TestCase):
         for text, founding in cases.items():
             self.assertEqual(bool(shelf.FOUNDING.search(text)), founding, text)
 
+    def test_finished_live_init_step_is_not_founding(self):
+        self.assertFalse(shelf.FOUNDING.search("ROADMAP v0 live-init + Deed of the Day slice (done) Deed-template canon"))
+        self.assertTrue(shelf.FOUNDING.search("ROADMAP v0 live-init + template index slice (this page) First 12 templates"))
+
+    def test_probe_reads_released_pages(self):
+        cases = {
+            "Status v0 is live: one read API and one MCP server": True,
+            "STATUS — v0 live — 2026-12-06": True,
+            "STATUS — v1.2 live": True,
+            "STATUS — First release — Japanese readings work now": True,
+            "Status: Daily loop live 2026-12-31.": True,
+            "Status: Halls 1 to 6 are open (2026-12-31), which completes v0.": True,
+            "Status: Open to everyone.": True,
+            "v1 live — living articles + RSS": True,
+            "Three halls live": True,
+            "STATUS — Founding — founded 2026-11-24": False,
+            "STATUS · Live-initialized 2026-11-25.": False,
+            "Status The recordings are not made yet. Watch live matches elsewhere.": False,
+            "Status The reader is not live yet": False,
+            "Status The reader will be live in May": False,
+            "the status above is our own registry entry, read live in your browser": False,
+            "Status Turn 1 v1 shipped: the engine ranks our own lookups": False,
+        }
+        for text, released in cases.items():
+            self.assertEqual(bool(shelf.RELEASED.search(text)), released, text)
+
+    def _probe(self, text, **entry):
+        page = "<html><body>%s%s</body></html>" % (text, " filler" * 300)
+        real, shelf.fetch = shelf.fetch, lambda url: (200, page)
+        try:
+            return shelf.probe_one(dict({"slug": "x", "url": "https://x.test/"}, **entry))[1]
+        finally:
+            shelf.fetch = real
+
+    def test_building_entry_whose_page_is_live_fails_the_probe(self):
+        said = "Status v0 is live: one read API."
+        self.assertEqual(self._probe(said, status="building"), "FAIL")
+        self.assertEqual(self._probe(said, status="live"), "OK")
+        self.assertEqual(self._probe(said, status="building", statusWhy="only our own blog runs on it"), "NOTE")
+        self.assertEqual(self._probe("A new thing.", status="building"), "NOTE")
+        self.assertEqual(self._probe("Status — Founding", status="live"), "FAIL")
+
+    def test_status_why_only_explains_a_building_entry(self):
+        products = shelf.load()
+        p = next(p for p in products if p["status"] == "live")
+        p["statusWhy"] = "left behind"
+        self.assertTrue(any("statusWhy" in e for e in shelf.validate(products)))
+        # Promoting an entry through `set` drops the reason it was held back for.
+        held = next(p for p in shelf.load() if p.get("statusWhy"))
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(shelf.main(["set", held["slug"], "status=live"]), 0)
+        self.assertNotIn("statusWhy", next(p for p in shelf.load() if p["slug"] == held["slug"]))
+
     # ---- Dawn Games hub (2026-12-07): games inside Dawn apps -------------------------
     def _openmusic(self, products):
         return [p for p in products if p["slug"] == "openmusic"][0]
