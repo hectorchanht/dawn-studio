@@ -415,15 +415,15 @@
   },
   {
    "slug": "opengoogle",
-   "name": "OpenGoogle",
-   "glyph": "OG",
+   "name": "DawnFind",
+   "glyph": "DF",
    "domain": "opengoogle.dawnstudio.app",
    "url": "https://opengoogle.dawnstudio.app/",
    "shelf": "open",
-   "status": "building",
-   "descEn": "Dawn's open search-and-ranking app — a PageRank-lineage engine, inspectable and curated.",
-   "descZh": "Dawn 嘅開放搜尋同排名 app — PageRank 一脈嘅引擎，睇得透、有人手精選。",
-   "keys": "opengoogle search 搜尋 ranking"
+   "status": "live",
+   "descEn": "Search every public Dawn page from one box. Each result says why it ranks, and no account is needed.",
+   "descZh": "單一搜尋欄，搜遍所有公開 Dawn 頁面。每項結果列明排名原因，無須帳戶。",
+   "keys": "dawnfind opengoogle search 搜尋 ranking"
   },
   {
    "slug": "openinsurance",

@@ -69,6 +69,7 @@
 - [OpenClassics](https://openclassics.dawnstudio.app/): The world's classics entered the human way — live a saint's life first, then open their classic.
 - [OpenDeFi](https://opendefi.dawnstudio.app/): Where the money goes — the Uniswap formula, staking and the traps, taught honestly. Education, never advice.
 - [OpenEarth](https://openearth.dawnstudio.app/): One living map of everything — geography, the Classic of Mountains and Seas, the oceans and space.
+- [DawnFind](https://opengoogle.dawnstudio.app/): Search every public Dawn page from one box. Each result says why it ranks, and no account is needed.
 - [OpenInsurance](https://openinsurance.dawnstudio.app/): Insurance opened with real data — Dawn sells no insurance and takes no commission. Education, never sales.
 - [OpenLove](https://openlove.dawnstudio.app/): Love, made into a flow that works — and then run every day.
 - [OpenMath](https://openmath.dawnstudio.app/): Make math simple again — curiosity first, formulas as seeds, not gates. Even a 3-year-old can love it.
