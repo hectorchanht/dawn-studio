@@ -136,6 +136,11 @@ class BlogSeamGate(GateCase):
         self.write(rel, text.replace("</article>", "<p>**[CORE PHRASE]**\nA line.</p></article>", 1))
         self.assertFailsWith(rel, "draft marker left in the text")
 
+    def test_post_without_highlight_fails(self):
+        rel, _ = first_post(self)
+        self.write(rel, re.sub(r"</?mark[^>]*>", "", self.read(rel)))
+        self.assertFailsWith(rel, "no highlighted central-thought phrase")
+
 
 class MediaCardGate(GateCase):
     gate = "check-media-card.py"

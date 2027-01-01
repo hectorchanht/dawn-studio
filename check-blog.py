@@ -62,6 +62,8 @@ for path in sorted(glob.glob("blog/*.html")):
     shown = re.sub(r"(?s)<!--.*?-->|<(script|style|pre|code)\b.*?</\1\s*>", "", html)
     leak = re.search(r"(?<!\w)\*\*(?=\S)[^*\n<]+(?<=\S)\*\*(?!\w)|\[[A-Z]{2,}(?: [A-Z]+)+\]", shown)
     if leak: bad(f"draft marker left in the text: {leak.group(0)}")
+    # Central thought (conv-666): a post carries one highlighted phrase. Per-language counts are judged by agent-board's lint.
+    if "<mark" not in shown: bad("no highlighted central-thought phrase")
     # Highlight rule (design lint T18, conv-459): a keyword <mark> keeps the text colour and is marked by an
     # accent underline only — no recolour, no background fill. One rule, identical on every post.
     for rule in re.findall(r"(?:^|[\s}])(?:\.prose\s+)?mark\s*\{([^}]*)\}", html):
