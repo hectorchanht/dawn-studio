@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Seam tests for the two scripts every visitor runs that had none: sw.js (service worker) and
- * blog/lang.js (language switch). Each runs unmodified in a vm with faked browser globals.
+/* Seam tests for scripts a visitor's browser runs: sw.js (service worker), blog/lang.js (language switch), the
+ * theme, and lib/dawn-map (the boards of every Dawn game). Browser scripts run unmodified in a vm with faked globals.
  * Run: node test_browser_scripts.js */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert/strict");
@@ -158,6 +158,34 @@ const { t, finish } = seamTests();
   await t("lang: an unknown saved value or blocked storage still shows English", () => {
     assert.deepEqual(langPage("klingon").shown(), ["en"]);
     assert.deepEqual(langPage("en", { storageThrows: true }).shown(), ["en"]);
+  });
+
+  /* lib/check-libs.js proves that good routes pass; these prove that bad ones do not. */
+  const M = require("./lib/dawn-map/v1/dawn-map.js");
+  await t("map: each way a route can be broken is reported", () => {
+    const says = (pts, min) => M.validate(pts, 16, 11, min).map(e => e.replace(/[ :]*-?\d.*$/, ""));
+    assert.deepEqual(says([[0, 1], [5, 1], [5, 4]]), []);
+    assert.deepEqual(says([[0, 1], [5, 4]]), ["diagonal waypoint step"]);
+    assert.deepEqual(says([[14, 1], [16, 1]]), ["out of bounds", "entrance not on an edge"]);
+    assert.deepEqual(says([[0, 1], [3, 1], [2, 1]]), ["repeats"]);
+    assert.deepEqual(says([[0, 1], [5, 1]], 22), ["too short"]);
+    assert.throws(() => M.route("no-such", 16, 11, M.rng(1)), /unknown template/);
+  });
+  await t("map: a level keeps its board - the same seed gives the same route in every game and every release", () => {
+    const draw = (id, seed) => JSON.stringify(M.route(id, 16, 11, M.rng(seed)));
+    for (const id of M.templateIds()) assert.equal(draw(id, 7), draw(id, 7), id);
+    assert.ok(new Set(Array.from({ length: 20 }, (_, i) => draw("double-bend", i))).size > 10, "seeds no longer vary the board");
+    /* games rebuild a level from its seed, so these exact numbers must not move */
+    const r = M.rng(7);
+    assert.deepEqual([r(), r(), r()].map(x => Math.floor(x * 1e6)), [11704, 61958, 976907]);
+    assert.equal(draw("double-bend", 7), "[[0,1],[6,1],[6,9],[11,9],[11,3],[15,3]]");
+  });
+  await t("map: a game cannot flip what a terrain means", () => {
+    const ok = tuning => M.checkTuning(tuning).length === 0;
+    assert.ok(ok({ water: { groundSpeedMul: 0.5 }, ice: { groundSpeedMul: 1.1 }, lava: { dotPerSec: 9 } }) && ok(undefined));
+    for (const bad of [{ water: { groundSpeedMul: 1 } }, { water: { groundSpeedMul: 0 } }, { ice: { groundSpeedMul: 0.9 } },
+      { lava: { dotPerSec: -1 } }, { lava: { dotPerSec: NaN } }, { lava: { dotPerSec: "3" } }, { rock: { rangeAdd: 1 } }, { void: {} }])
+      assert.ok(!ok(bad), JSON.stringify(bad));
   });
 
   finish();

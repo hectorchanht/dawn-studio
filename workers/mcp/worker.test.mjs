@@ -2,6 +2,7 @@
 // Run: node --test workers/mcp/
 import test from "node:test";
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { handle, TOOLS, parseChangelog } from "./worker.js";
@@ -92,4 +93,64 @@ test("manifest mirrors the server's tools; ARD lists the server card", () => {
   const e = ard.entries.find((x) => x.type === "application/mcp-server-card+json");
   assert.equal(e.url, "https://dawnstudio.app/.well-known/mcp.json");
   assert.equal(readFileSync(root + ".well-known/ai-catalog.json", "utf8"), readFileSync(root + ".well-known/ard.json", "utf8"), "ai-catalog.json is the same catalogue as ard.json");
+});
+
+// check-live.mjs decides if a deploy goes out and if the live server is healthy. It runs unmodified here; its fetch
+// answers from the real Worker code and this repo's files, with one fault at a time.
+const FAKE_NET = `
+import { readFileSync } from "node:fs";
+import { handle } from ${JSON.stringify(new URL("./worker.js", import.meta.url).href)};
+const root = ${JSON.stringify(root)}, fault = process.env.FAULT;
+const file = async (p) => readFileSync(root + p.slice(1), "utf8");
+globalThis.fetch = async (url, init) => {
+  const u = new URL(url);
+  if (u.origin === "https://dawnstudio.app") {
+    if (fault === "site-down") return new Response("x", { status: 503 });
+    let body = await file(u.pathname);
+    if (fault === "stale-manifest" && u.pathname.endsWith("mcp.json")) body = body.replace("get_pricing", "get_prices");
+    if (fault === "card-gone" && u.pathname.endsWith("ard.json")) body = '{"entries":[]}';
+    return new Response(body, { headers: fault === "edge-cached" ? { "cf-cache-status": "HIT" } : {} });
+  }
+  if (fault === "down") throw new TypeError("fetch failed");
+  const req = new Request(url, init), sent = await req.clone().json();
+  const res = await handle(req, file);
+  if (fault === "product-missing" && sent.params?.name === "list_products") {
+    const j = await res.json(), list = JSON.parse(j.result.content[0].text);
+    j.result.content[0].text = JSON.stringify(list.slice(1));
+    return Response.json(j);
+  }
+  if (fault === "tool-missing" && sent.method === "tools/list") {
+    const j = await res.json(); j.result.tools.pop();
+    return Response.json(j);
+  }
+  return res;
+};`;
+const gate = (fault, ...args) => new Promise((done) => execFile(process.execPath,
+  ["--import", "data:text/javascript," + encodeURIComponent(FAKE_NET), fileURLToPath(new URL("./check-live.mjs", import.meta.url)), ...args],
+  { env: { ...process.env, FAULT: fault }, timeout: 30000 },
+  (e, out) => done({ code: e ? e.code : 0, failed: out.split("\n").filter((l) => l.startsWith("FAIL ")).map((l) => l.slice(5).split(" -> ")[0]), out })));
+
+test("live gate: a healthy server passes every check", async () => {
+  const r = await gate("");
+  assert.deepEqual([r.code, r.failed], [0, []], r.out);
+  assert.equal(r.out.split("\n").filter((l) => l.startsWith("PASS ")).length, 9);
+});
+test("live gate: each fault turns it red and names the check", async () => {
+  for (const [fault, want] of [
+    ["product-missing", ["tools/call list_products"]],
+    ["stale-manifest", ["/.well-known/mcp.json"]],
+    ["card-gone", ["/.well-known/ard.json"]],
+    ["edge-cached", ["tools/call list_products", "/.well-known/mcp.json", "/.well-known/ard.json", "/.well-known/ai-catalog.json"]],
+    ["site-down", ["tools/call list_products", "/.well-known/mcp.json", "/.well-known/ard.json", "/.well-known/ai-catalog.json"]],
+    ["tool-missing", ["tools/list", "/.well-known/mcp.json"]],
+  ]) {
+    const r = await gate(fault);
+    assert.deepEqual([r.code, r.failed], [1, want], `${fault}: ${r.out}`);
+  }
+  const down = await gate("down");
+  assert.equal(down.code, 1);
+  assert.ok(down.failed.includes("initialize"));
+});
+test("live gate: --endpoint-only leaves the discovery files out, so a new tool can pass before its deploy", async () => {
+  assert.equal((await gate("stale-manifest", "http://127.0.0.1:8799/", "--endpoint-only")).code, 0);
 });
