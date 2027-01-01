@@ -93,6 +93,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
+      - name: The Dawn Seed leads back (hashes, page and file agree)
+        run: node test_seed.mjs
       - name: No repo-only file is published, no spends row in the source
         run: node test_publish_allowlist.mjs
       - name: Preview - the same on this commit's Pages preview, before it reaches main

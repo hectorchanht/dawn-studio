@@ -9,6 +9,7 @@
   "public": {
     "lib/": "shared libs: apps load them by URL, so the folder is published whole",
     "changelog.md": "markdown face of the public progress journal",
-    "pricing.md": "markdown face of the pricing page"
+    "pricing.md": "markdown face of the pricing page",
+    "seed/": "the Dawn Seed: seed.txt, public canon text and restore tools, fetched by URL and checked by hash"
   }
 }

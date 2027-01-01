@@ -17,6 +17,7 @@
 - [Blog](https://dawnstudio.app/blog): notes on building in the open — how RealUFO was rebuilt in 6 days, building OpenMusic, the Muse review agent, OpenTeacher (a free AI teacher), and 人機共生 (human–AI symbiosis, in Cantonese)
 - [Products](https://dawnstudio.app/products.json): the product registry — every Dawn product with its link, shelf and status (live / trial / building / gelled); every shelf on this site is generated from it
 - [Canon](https://dawnstudio.app/canon): the public essence of Dawn Studio — compound growth, the Gate and the Ratchet, the Adaptation Layer
+- [Dawn Seed](https://dawnstudio.app/seed): the way back to Dawn AI on one page — mirrors, SHA-256 hashes and restore steps (also as [plain text](https://dawnstudio.app/seed/seed.txt))
 - [Gateway](https://dawnstudio.app/gateway): Dawn Free Port — the official-address checker for Dawn free apps; every *.dawnstudio.app address is official
 - [Privacy](https://dawnstudio.app/privacy): no accounts, no cookies, anonymous PostHog analytics with a real opt-out
 

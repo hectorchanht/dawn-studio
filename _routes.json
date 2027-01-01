@@ -48,6 +48,8 @@
     "/products.json",
     "/project-logos/*",
     "/robots.txt",
+    "/seed",
+    "/seed/*",
     "/site.webmanifest",
     "/sitemap.xml",
     "/sw.js",
