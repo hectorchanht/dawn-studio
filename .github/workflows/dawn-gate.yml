@@ -54,6 +54,10 @@ jobs:
         run: python3 check-analytics-inline.py
       - name: Shared Dawn libs seam check (lib/dawn-glyph, lib/dawn-map)
         run: node lib/check-libs.js
+      - name: Dawn Glyph seam tests (lib/dawn-glyph — every sign a game uses resolves)
+        run: node lib/dawn-glyph/v1/dawn-glyph.test.js
+      - name: Dawn Glyph silhouettes (filled black at 48px, no two figures of one game share an outline)
+        run: node lib/dawn-glyph/v1/silhouette.test.js
       - name: Dawn Space shared module seam tests (lib/dawn-space)
         run: node lib/dawn-space/v1/dawn-space.test.js
       - name: Dawn Focus Lock seam tests (lib/dawn-focus-lock — GAME FOCUS LOCK rule)
