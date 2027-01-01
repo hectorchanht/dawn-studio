@@ -43,7 +43,8 @@ class Repo(unittest.TestCase):
         return ob.check(self.root)
 
     def draft_ready(self, slug="hello-openblog"):
-        ob.new(self.root, slug, "2026-12-06", None)
+        # far future: the fixture must stay the newest post whatever the real blog publishes
+        ob.new(self.root, slug, "2099-01-01", None)
         fill_draft(self.root, slug)
         return slug
 
