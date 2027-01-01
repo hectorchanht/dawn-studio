@@ -40,14 +40,14 @@ function swWorld() {
 }
 
 /* blog/lang.js on a tiny DOM: one block and one button per language. */
-function langPage(saved, { storageThrows = false } = {}) {
+function langPage(saved, { storageThrows = false, noSwitch = false } = {}) {
   const LANGS = ["en", "yue", "cmn", "cmns"], mem = { "dawn-lang": saved };
   const blocks = Object.fromEntries(LANGS.map(l => [l, { hidden: false }]));
   const buttons = Object.fromEntries(LANGS.map(l => [l, { attrs: { "data-lang": l }, getAttribute(n) { return this.attrs[n] ?? null; },
     setAttribute(n, v) { this.attrs[n] = v; }, addEventListener(_, f) { this.click = f; } }]));
   const document = { title: "original",
-    documentElement: { lang: "", getAttribute: n => ({ "data-title-en": "Title", "data-title-yue": "標題" })[n] ?? null },
-    querySelectorAll: s => (s === "[data-lang]" ? Object.values(buttons) : [blocks[s.replace(".i18n-", "")]]) };
+    documentElement: { lang: noSwitch ? "en" : "", getAttribute: n => ({ "data-title-en": "Title", "data-title-yue": "標題" })[n] ?? null },
+    querySelectorAll: s => (s === "[data-lang]" ? (noSwitch ? [] : Object.values(buttons)) : [blocks[s.replace(".i18n-", "")]]) };
   const boom = () => { throw new Error("storage blocked"); };
   const localStorage = storageThrows ? { getItem: boom, setItem: boom }
     : { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } };
@@ -85,6 +85,10 @@ const { t, finish } = seamTests();
     assert.deepEqual([p.attrs["data-theme"], p.mem["dawn-theme"], p.meta.content], ["light", "light", "#f7f8f5"]);
     p.on.storage({ key: "dawn-theme", newValue: "dark" });
     assert.equal(p.attrs["data-theme"], "dark");
+  });
+  await t("blog: a post in one language keeps its own <html lang> and the visitor's saved choice", async () => {
+    const p = langPage("cmn", { noSwitch: true });
+    assert.deepEqual([p.document.documentElement.lang, p.document.title, p.mem["dawn-lang"]], ["en", "original", "cmn"]);
   });
   await t("sw: a page visit shows the new deploy, never the cached copy", async () => {
     const w = swWorld();

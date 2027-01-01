@@ -3,8 +3,9 @@
 
 The manual trilingual blog ritual, productised as one pipeline:
 
-    edit     python3 openblog.py new <slug> [--date YYYY-MM-DD] [--from <published-slug>]
-             -> blog/drafts/<slug>.html (shared post chrome, 4-language skeleton)
+    edit     python3 openblog.py new <slug> [--date YYYY-MM-DD] [--from <published-slug>] [--lang en]
+             -> blog/drafts/<slug>.html (shared post chrome, 4-language skeleton; with --lang, one
+                language only: no translation has to exist before a post can be published)
                 + blog/drafts/<slug>.json (index title/summary per language)
     review   python3 openblog.py review <slug>
              -> runs the post gate; on pass records status=review + the reviewed file's MD5
@@ -29,6 +30,7 @@ import argparse, datetime, glob, hashlib, json, os, re, shutil, struct, sys, url
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://dawnstudio.app"
 LANGS = ("en", "yue", "cmn", "cmns")
+HTML_LANG = {"en": "en", "yue": "zh-Hant", "cmn": "zh-Hant", "cmns": "zh-Hans"}  # same map as blog/lang.js
 STATUSES = ("draft", "review", "published")
 INDEX_BEGIN = "<!-- @openblog:begin index - GENERATED from blog/posts.json by openblog.py; do not hand-edit -->"
 INDEX_END = "<!-- @openblog:end index -->"
@@ -71,6 +73,11 @@ def save_json(path, data):
     write(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
+def body_langs(entry):
+    """The languages the post's body is written in. The index card is always four-stop."""
+    return list((entry or {}).get("languages", LANGS))
+
+
 # ---------------------------------------------------------------- generated blocks
 def date_labels(d):
     y, m, day = (int(x) for x in d.split("-"))
@@ -90,6 +97,8 @@ def index_entry(post):
     href = 'href="/blog/%s"' % s
     time = "".join('<span class="i18n-%s"%s>%s</span>' % (l, "" if l == "en" else " hidden", dl[l]) for l in LANGS)
     read_en = "Read (繁中) →" if zh_orig else "Read →"
+    en_only = body_langs(post) == ["en"]  # say so on the card before a Chinese reader opens it
+    read_zh = ("睇文（英文）→", "閱讀（英文）→", "阅读（英文）→") if en_only else ("睇文 →", "閱讀 →", "阅读 →")
     return "\n".join([
         '    <article class="entry">',
         '      <time datetime="%s">%s</time>' % (post["date"], time),
@@ -98,9 +107,9 @@ def index_entry(post):
         '      <p class="i18n-en">%s</p>' % sm["en"],
         '      ' + "".join('<p class="i18n-%s" hidden>%s</p>' % (l, sm[l]) for l in LANGS[1:]),
         '      <a class="open-link i18n-en" %s%s>%s</a>' % (href, hl, read_en),
-        '      <a class="open-link i18n-yue" %s hidden>睇文 →</a>' % href
-        + '<a class="open-link i18n-cmn" %s%s hidden>閱讀 →</a>' % (href, hl)
-        + '<a class="open-link i18n-cmns" %s%s hidden>阅读 →</a>' % (href, hl),
+        '      <a class="open-link i18n-yue" %s hidden>%s</a>' % (href, read_zh[0])
+        + '<a class="open-link i18n-cmn" %s%s hidden>%s</a>' % (href, hl, read_zh[1])
+        + '<a class="open-link i18n-cmns" %s%s hidden>%s</a>' % (href, hl, read_zh[2]),
         '    </article>',
     ])
 
@@ -214,10 +223,14 @@ def check_post(root, path, entry, slug, draft=False):
         bad("no <time datetime> in the post")
     elif entry and m.group(1) != entry["date"]:
         bad("post date %s differs from registry date %s" % (m.group(1), entry["date"]))
-    langs = (entry or {}).get("languages", list(LANGS))
+    langs = body_langs(entry)
     if len(langs) == 1:  # a single-language post (e.g. written in 粵語 only) has one plain prose block
         if not re.search(r'class="prose"', html):
             bad("single-language post (%s) has no prose block" % langs[0])
+        if not re.search(r'<html[^>]* lang="%s"' % HTML_LANG[langs[0]], html):
+            bad("single-language post (%s): <html lang> is not %s" % (langs[0], HTML_LANG[langs[0]]))
+        if re.search(r'<button[^>]* data-lang=', html):
+            bad("single-language post (%s) shows a language switch that can switch nothing" % langs[0])
     else:
         for l in langs:
             if not re.search(r'class="prose i18n-%s"' % l, html):
@@ -227,8 +240,8 @@ def check_post(root, path, entry, slug, draft=False):
     if draft:
         if TODO in html:
             bad("draft still contains %s placeholders" % TODO)
-        for l in LANGS:
-            h1 = re.search(r'<h1 class="i18n-%s"[^>]*>(.*?)</h1>' % l, html)
+        for l in langs:
+            h1 = re.search((r'<h1>(.*?)</h1>' if len(langs) == 1 else r'<h1 class="i18n-%s"[^>]*>(.*?)</h1>' % l), html)
             if not h1 or h1.group(1) != entry["title"][l]:
                 bad("h1 (%s) differs from the registry title" % l)
     return errs
@@ -287,6 +300,11 @@ def check(root):
                 errs.append("%s: generated block is stale - run python3 openblog.py build" % rel)
     except Fail as e:
         errs.append(str(e))
+    smap = read(p(root, "sitemap.xml"))
+    for e in posts:
+        n = smap.count("<loc>%s/blog/%s</loc>" % (BASE, e.get("slug")))
+        if n > 1:
+            errs.append("sitemap.xml: %s is listed %d times - a hand-added entry outside the @openblog block" % (e["slug"], n))
     tracked = os.path.join(root, ".gitignore")
     if not os.path.isfile(tracked) or "blog/drafts/" not in read(tracked).split():
         errs.append(".gitignore: blog/drafts/ must be ignored so drafts never deploy")
@@ -298,19 +316,36 @@ def drafts_dir(root):
     return p(root, "blog", "drafts")
 
 
-def new(root, slug, date, source):
+def register_chrome(root, slug):
+    """dawn-chrome.json: a single-language post carries the shared chrome without the language switch."""
+    path = p(root, "dawn-chrome.json")
+    cfg, page = json.loads(read(path)), "blog/%s.html" % slug
+    if page not in cfg["exclude"]:
+        cfg["exclude"].append(page)
+        like = next(i for i, x in enumerate(cfg["pages"]) if isinstance(x, dict) and x["path"] == "blog/*.html")
+        cfg["pages"].insert(like + 1, {"path": page, "override": {"gap": cfg["pages"][like]["override"]["gap"]}})
+        save_json(path, cfg)
+
+
+def new(root, slug, date, source, lang=None):
     reg = load_registry(root)
     if any(x["slug"] == slug for x in reg["posts"]) or os.path.exists(p(drafts_dir(root), slug + ".html")):
         raise Fail("%s already exists" % slug)
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise Fail("slug must be lower-kebab-case")
-    src_slug = source or ordered(reg["posts"])[0]["slug"]
+    langs = [lang] if lang else list(LANGS)
+    # the newest post of the same kind: a single-language page has no language switch to copy
+    same = [x["slug"] for x in ordered(reg["posts"]) if (len(body_langs(x)) == 1) == bool(lang)]
+    if source and source not in same:
+        raise Fail("--from %s is not a published %s post" % (source, "single-language" if lang else "four-language"))
+    src_slug = source or same[0]
     html = read(p(root, "blog", src_slug + ".html"))
     url = "%s/blog/%s" % (BASE, slug)
     dl = date_labels(date)
     # html tag: per-language document titles
-    html = re.sub(r"<html[^>]*>", '<html lang="en"%s>' % "".join(
-        ' data-title-%s="%s — Dawn Studio"' % (l, TODO) for l in LANGS), html, count=1)
+    html = re.sub(r"<html[^>]*>", '<html data-theme="dark" lang="%s"%s>' % (HTML_LANG[langs[0]], "".join(
+        ' data-title-%s="%s — Dawn Studio"' % (l, TODO) for l in langs)), html, count=1)
+    html = re.sub(r'data-langs="[^"]*"', 'data-langs="%s"' % ",".join(langs), html, count=1)
     # card: everything from <title> to the favicon link is the post's own head
     card = "\n".join([
         "  <title>%s — Dawn Studio</title>" % TODO,
@@ -340,11 +375,16 @@ def new(root, slug, date, source):
         + ['      <h1 class="i18n-%s"%s>%s</h1>' % (l, "" if l == "en" else " hidden", TODO) for l in LANGS]
         + ['      <div class="prose i18n-%s"%s>\n        <p>%s</p>\n      </div>' % (l, "" if l == "en" else " hidden", TODO) for l in LANGS]
         + ["    </article>"])
+    if lang:
+        article = "\n".join(["    <article>", '      <p class="kicker"><time datetime="%s">%s</time></p>' % (date, dl[lang]),
+                             "      <h1>%s</h1>" % TODO, '      <div class="prose">', "        <p>%s</p>" % TODO, "      </div>", "    </article>"])
     html = re.sub(r"[ \t]*<article>.*?</article>", lambda m: article, html, count=1, flags=re.S)
     os.makedirs(drafts_dir(root), exist_ok=True)
     write(p(drafts_dir(root), slug + ".html"), html)
-    entry = {"slug": slug, "date": date, "lastmod": date, "status": "draft", "origLang": "en",
+    entry = {"slug": slug, "date": date, "lastmod": date, "status": "draft", "origLang": lang or "en",
              "title": {l: TODO for l in LANGS}, "summary": {l: TODO for l in LANGS}}
+    if lang:
+        entry["languages"] = langs
     save_json(p(drafts_dir(root), slug + ".json"), entry)
     return entry
 
@@ -391,6 +431,8 @@ def publish(root, slug, approved_by, today=None):
     save_json(p(root, "blog", "posts.json"), reg)
     os.remove(hp)
     os.remove(jp)
+    if len(body_langs(pub)) == 1:
+        register_chrome(root, slug)
     build(root)
     errs = check(root)
     if errs:
@@ -441,7 +483,7 @@ def verify(root, base):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="OpenBlog v0 - edit, review, publish, verify the Dawn blog")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    a = sub.add_parser("new"); a.add_argument("slug"); a.add_argument("--date", default=datetime.date.today().isoformat()); a.add_argument("--from", dest="source")
+    a = sub.add_parser("new"); a.add_argument("slug"); a.add_argument("--date", default=datetime.date.today().isoformat()); a.add_argument("--from", dest="source"); a.add_argument("--lang", choices=LANGS)
     a = sub.add_parser("review"); a.add_argument("slug")
     a = sub.add_parser("publish"); a.add_argument("slug"); a.add_argument("--approved-by", required=True)
     sub.add_parser("build"); sub.add_parser("check")
@@ -450,7 +492,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         if args.cmd == "new":
-            new(ROOT, args.slug, args.date, args.source)
+            new(ROOT, args.slug, args.date, args.source, args.lang)
             print("draft blog/drafts/%s.html + .json created - write it, then: openblog.py review %s" % (args.slug, args.slug))
         elif args.cmd == "review":
             review(ROOT, args.slug)

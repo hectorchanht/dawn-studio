@@ -28,6 +28,9 @@
 ## Blog posts
 
 <!-- @openblog:begin llms - GENERATED from blog/posts.json by openblog.py; do not hand-edit -->
+- [Offline is a right](https://dawnstudio.app/blog/offline-is-a-right): Only offline means it is yours. Our rule: store it on the user's device, or state the reason — and an honest count of where we keep it and where we don't yet.
+- [The Revenge of the 諗樣](https://dawnstudio.app/blog/the-revenge-of-the-nam-yeung): In the old world, the people who got ahead were the ones who could do and endure. Now it is the 諗樣 — the one who thinks more than he does. Companion to The Scavenger Economy.
+- [The Two-Minute Window](https://dawnstudio.app/blog/the-two-minute-window): A $2,949 iPhone listed for $1,150. A seller who looks at his phone for two minutes a day. Secure first, verify in parallel.
 - [人機共生 — Human–AI symbiosis, from intern to god (in Cantonese)](https://dawnstudio.app/blog/human-ai-symbiosis): I pour water into the bucket and drink from the pipe beneath. Every AI starts as an intern; becoming a god is not magic inside the model — it is a loop that only turns upward. Written in Cantonese.
 - [OpenTeacher: everything you want to learn, handed to you](https://dawnstudio.app/blog/openteacher): A free AI teacher, not an answer machine. Name what you want to learn and OpenTeacher turns verified canon into a path you play — from 3 to 90.
 - [Canon Night — one brain, one school, and a supplement 2,500 years in the waiting](https://dawnstudio.app/blog/canon-night): One night we set the canon: one brain, one school, and eight characters that complete a 2,500-year-old sentence — the machine abides so the human doesn't have to.

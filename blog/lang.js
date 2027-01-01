@@ -25,6 +25,8 @@
     document.documentElement.lang = HTML_LANG[lang] || "en";
     try { localStorage.setItem("dawn-lang", lang === "yue" ? "zh" : lang); } catch (e) {}
   }
+  /* A post written in one language has no switch: it keeps its own <html lang> and the visitor's saved choice. */
+  if (!document.querySelectorAll("[data-lang]").length) return;
   var saved = "en";
   try { saved = (typeof DawnLang === "object" ? DawnLang.pick(LANGS) : localStorage.getItem("dawn-lang")) || "en"; } catch (e) {}
   if (saved === "zh") saved = "yue";

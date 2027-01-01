@@ -79,7 +79,9 @@
     ]
   },
   "exclude": [
-    "blog/canon-night.html"
+    "blog/canon-night.html",
+    "blog/the-revenge-of-the-nam-yeung.html",
+    "blog/the-two-minute-window.html"
   ],
   "pages": [
     {
@@ -119,6 +121,18 @@
         "header": {
           "actions": "@blogLang"
         },
+        "gap": "40px"
+      }
+    },
+    {
+      "path": "blog/the-two-minute-window.html",
+      "override": {
+        "gap": "40px"
+      }
+    },
+    {
+      "path": "blog/the-revenge-of-the-nam-yeung.html",
+      "override": {
         "gap": "40px"
       }
     },

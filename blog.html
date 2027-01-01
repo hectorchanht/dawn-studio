@@ -1,9 +1,16 @@
 <!doctype html>
-<html lang="en" data-title-en="Blog — Dawn Studio" data-title-zh="網誌 — Dawn Studio">
+<html data-theme="dark" lang="en" data-title-en="Blog — Dawn Studio" data-title-zh="網誌 — Dawn Studio">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0d0e10" />
+  <script data-theme-init>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#0d0e10","light":"#f7f8f5"}[t]||{"dark":"#0d0e10","light":"#f7f8f5"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
+  <script type="module" src="/lib/dawn-theme/v1/switch.js"></script>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>Blog — Dawn Studio</title>
   <meta name="description" content="Notes on building in the open." />
   <link rel="canonical" href="https://dawnstudio.app/blog" />
@@ -17,31 +24,35 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Blog · Dawn Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog" />
+  <meta name="twitter:description" content="Notes on building in the open." />
+  <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/buttons.css">
   <style>
-    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --theme: #E8590C; --tag: #B34700; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --tag: #FF9A52; } }
+    :root { color-scheme: light; --bg: #f7f8f5; --surface: #fdfdfa; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --theme: #E8590C; --theme-text: #B34700; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-theme="dark"] { color-scheme: dark; --theme-text: #FF9A52; --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
     main { width: min(100% - 32px, 860px); margin-inline: auto; padding-block: 48px 80px; }
     h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1; letter-spacing: -.05em; margin: 0 0 14px; text-wrap: balance; }
     .lede { color: var(--muted); font-size: 1.075rem; margin: 0 0 8px; max-width: 620px; text-wrap: pretty; }
     a { color: var(--ink); transition: color .3s var(--ease); }
-    a:hover { color: var(--theme); }
+    a:hover { color: var(--theme-text); }
     :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
-    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-block: 10px 2px; }
     .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
-    .topnav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--theme); padding-bottom: 2px; }
-    .topnav a:hover { color: var(--theme); }
+    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
+    .topnav a:hover { color: var(--theme-text); }
     footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
     footer p { margin: 0; color: var(--muted); }
-    footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
-    footer a:hover { color: var(--theme); }
+    footer a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
+    footer a:hover { color: var(--theme-text); }
     .entry { padding-block: 28px; border-bottom: 1px solid var(--line); }
     .entry:first-of-type { padding-top: 8px; }
     .entry time { font: 500 .78rem/1.3 "IBM Plex Mono", monospace; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
@@ -50,149 +61,530 @@
     .entry p { color: var(--muted); margin: 0; max-width: 680px; text-wrap: pretty; }
     .open-link { display: inline-block; margin-top: 10px; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 
-    .lang-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-    .lang-switch button { min-width: 48px; min-height: 34px; padding: 5px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-weight: 600; }
-    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    .lang-switch { --lang-weight: 600; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
     [hidden] { display: none !important; }
     html[lang^="zh"] h1 { letter-spacing: -.01em; line-height: 1.15; }
     html[lang^="zh"] .prose h2 { letter-spacing: 0; }
+  
+.lang-switch{flex-wrap:wrap;row-gap:3px}
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
+<!--dawn-chrome:style-->
+<style data-dawn-chrome="style" data-v="1">
+header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:14px var(--dawn-pad,20px);background:var(--dawn-bg,transparent);color:inherit;font:inherit;border:0;flex:none}
+header.dawn-header[data-dawn-chrome]{--logo-max:40px;margin-bottom:var(--dawn-gap,0);border-bottom:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent))}
+header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+.dawn-header__inner,.dawn-footer__inner{max-width:var(--dawn-max,1080px);margin:0 auto}
+.dawn-header__inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;min-height:44px}
+.dawn-header[data-dawn-chrome] .dawn-header__brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.dawn-header__brand img{height:var(--logo-max);width:auto;max-width:none;object-fit:contain;border-radius:8px;flex:none}
+.dawn-header__nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;padding-block:12px}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a:hover,.dawn-header[data-dawn-chrome] .dawn-header__nav a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-header__actions{display:flex;align-items:center;gap:8px}
+@media (max-width:640px){.dawn-header__nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bottom:40px;border-top:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent));font-size:.875rem;line-height:1.6}
+.dawn-footer__inner{display:flex;flex-direction:column;gap:10px}
+.dawn-footer[data-dawn-chrome] p{margin:0;color:inherit}
+.dawn-footer__links,.dawn-footer__fleet{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}
+.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none;display:inline-block;padding-block:10px}
+.dawn-footer[data-dawn-chrome] a:hover,.dawn-footer[data-dawn-chrome] a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-footer[data-dawn-chrome] .dawn-footer__fleet a:first-child{font-weight:700;opacity:.9}
+.dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
+</style>
+<!--/dawn-chrome:style-->
+  <script src="/lib/dawn-lang/v1/dawn-lang.js" data-langs="en,yue,cmn,cmns"></script>
 </head>
 <body>
   <main>
-    <div class="topbar">
-      <a class="back" href="/">← Dawn Studio</a>
-      <nav class="topnav" aria-label="Dawn Studio">
-        <a href="/#apps">Apps</a>
-        <a href="/examples">Examples</a>
-        <a href="/changelog">Changelog</a>
-        <a href="/blog" aria-current="page">Blog</a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
-      </div>
-    </div>
+    <!--dawn-chrome:header-->
+<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--theme-text);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line);--dawn-gap:40px">
+  <div class="dawn-header__inner">
+    <a class="dawn-header__brand" href="/" aria-label="Dawn Studio home"><img src="/logo.png" alt="" width="40" height="40"><span>Dawn Studio</span></a>
+    <nav class="dawn-header__nav" aria-label="Dawn Studio"><a href="/games">Games</a><a href="/apps">Apps</a><a href="/jadefall">JadeFall</a><a href="/open">Open Series</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a></nav>
+    <div class="dawn-header__actions"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="yue" aria-pressed="false">粵語</button><button type="button" data-lang="cmn" aria-pressed="false">普通話（繁）</button><button type="button" data-lang="cmns" aria-pressed="false">普通話（簡）</button></div><button type="button" class="theme-switch" data-theme-switch aria-label="Light or dark theme · 淺色或深色"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
+  </div>
+</header>
+<!--/dawn-chrome:header-->
     <h1>Blog</h1>
     <p class="lede i18n-en">Notes on building in the open. Short posts, shipped when there’s something worth saying.</p>
-    <p class="lede i18n-zh" hidden>公開咁起嘢嘅筆記。短文，有嘢值得講先出。</p>
+    <p class="lede i18n-yue" hidden>公開咁起嘢嘅筆記。短文，有嘢值得講先出。</p><p class="lede i18n-cmn" hidden>公開打造產品的筆記。短文，有值得說的才發。</p><p class="lede i18n-cmns" hidden>公开打造产品的笔记。短文，有值得说的才发。</p>
+    <!-- @openblog:begin index - GENERATED from blog/posts.json by openblog.py; do not hand-edit -->
     <article class="entry">
-      <time datetime="2027-01-01"><span class="i18n-en">Jan 1, 2027</span><span class="i18n-zh" hidden>2027 年 1 月 1 日</span></time>
+      <time datetime="2027-01-01"><span class="i18n-en">Jan 1, 2027</span><span class="i18n-yue" hidden>2027 年 1 月 1 日</span><span class="i18n-cmn" hidden>2027 年 1 月 1 日</span><span class="i18n-cmns" hidden>2027 年 1 月 1 日</span></time>
       <h2 class="i18n-en"><a href="/blog/offline-is-a-right">Offline is a right</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/offline-is-a-right">離線係一種權利</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/offline-is-a-right">離線係一種權利</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/offline-is-a-right">離線是一種權利</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/offline-is-a-right">离线是一种权利</a></h2>
       <p class="i18n-en">Only offline means it is yours. Our rule: store it on the user's device, or state the reason — and an honest count of where we keep it and where we don't yet.</p>
-      <p class="i18n-zh" hidden>Only offline means it is yours. 我哋條規則：存喺用戶部機度，否則講出原因 — 連埋今日做到幾多、仲有邊度未做到。</p>
+      <p class="i18n-yue" hidden>Only offline means it is yours. 我哋條規則：存喺用戶部機度，否則講出原因 — 連埋今日做到幾多、仲有邊度未做到。</p><p class="i18n-cmn" hidden>Only offline means it is yours. 我們的規則：存在使用者的裝置上，否則說出原因 — 包括今天做到多少，還有哪裡沒做到。</p><p class="i18n-cmns" hidden>Only offline means it is yours. 我们的规则：存在用户的设备上，否则说出原因 — 包括今天做到多少，还有哪里没做到。</p>
       <a class="open-link i18n-en" href="/blog/offline-is-a-right">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/offline-is-a-right" hidden>睇文 →</a>
+      <a class="open-link i18n-yue" href="/blog/offline-is-a-right" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/offline-is-a-right" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/offline-is-a-right" hidden>阅读 →</a>
     </article>
     <article class="entry">
-      <time datetime="2027-01-01"><span class="i18n-en">Jan 1, 2027</span><span class="i18n-zh" hidden>2027 年 1 月 1 日</span></time>
+      <time datetime="2027-01-01"><span class="i18n-en">Jan 1, 2027</span><span class="i18n-yue" hidden>2027 年 1 月 1 日</span><span class="i18n-cmn" hidden>2027 年 1 月 1 日</span><span class="i18n-cmns" hidden>2027 年 1 月 1 日</span></time>
       <h2 class="i18n-en"><a href="/blog/the-revenge-of-the-nam-yeung">The Revenge of the 諗樣</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/the-revenge-of-the-nam-yeung">諗樣嘅復仇</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/the-revenge-of-the-nam-yeung">諗樣嘅復仇</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/the-revenge-of-the-nam-yeung">諗樣的復仇</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/the-revenge-of-the-nam-yeung">諗样的复仇</a></h2>
       <p class="i18n-en">In the old world, the people who got ahead were the ones who could do and endure. Now it is the 諗樣 — the one who thinks more than he does. Companion to The Scavenger Economy.</p>
-      <p class="i18n-zh" hidden>舊世界入面，行得前嘅係做得到、捱得到嘅人。而家輪到諗樣 — 諗多過做嗰種人。《拾荒經濟》嘅姊妹篇。</p>
+      <p class="i18n-yue" hidden>舊世界入面，行得前嘅係做得到、捱得到嘅人。而家輪到諗樣 — 諗多過做嗰種人。《拾荒經濟》嘅姊妹篇。</p><p class="i18n-cmn" hidden>舊世界裡，走在前面的是做得到、熬得住的人。現在輪到諗樣 — 想得多、做得少的那種人。《拾荒經濟》的姊妹篇。</p><p class="i18n-cmns" hidden>旧世界里，走在前面的是做得到、熬得住的人。现在轮到諗样 — 想得多、做得少的那种人。《拾荒经济》的姊妹篇。</p>
       <a class="open-link i18n-en" href="/blog/the-revenge-of-the-nam-yeung">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/the-revenge-of-the-nam-yeung" hidden>睇文 →</a>
+      <a class="open-link i18n-yue" href="/blog/the-revenge-of-the-nam-yeung" hidden>睇文（英文）→</a><a class="open-link i18n-cmn" href="/blog/the-revenge-of-the-nam-yeung" hidden>閱讀（英文）→</a><a class="open-link i18n-cmns" href="/blog/the-revenge-of-the-nam-yeung" hidden>阅读（英文）→</a>
     </article>
     <article class="entry">
-      <time datetime="2026-11-22"><span class="i18n-en">Nov 22, 2026</span><span class="i18n-zh" hidden>2026 年 11 月 22 日</span></time>
-      <h2 class="i18n-en"><a href="/blog/human-ai-symbiosis">人機共生 — Human–AI symbiosis, from intern to god (in Cantonese)</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/human-ai-symbiosis">人機共生：AI 由實習生到「成神」，靠嘅係一個停唔到嘅 loop</a></h2>
-      <p class="i18n-en">I pour water into the bucket and drink from the pipe beneath. Every AI starts as an intern; becoming a god is not magic inside the model — it is a loop that only turns upward. Written in Cantonese.</p>
-      <p class="i18n-zh" hidden>人倒水入桶，喺桶底飲水。每個 AI 都由實習生開始 — 「成神」唔係模型入面嘅魔法，係一個人同 AI 一齊轉、只會向上嘅 loop。</p>
-      <a class="open-link i18n-en" href="/blog/human-ai-symbiosis">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/human-ai-symbiosis" hidden>睇文 →</a>
-    </article>
-    <article class="entry">
-      <time datetime="2026-11-22"><span class="i18n-en">Nov 22, 2026</span><span class="i18n-zh" hidden>2026 年 11 月 22 日</span></time>
-      <h2 class="i18n-en"><a href="/blog/openteacher">OpenTeacher: everything you want to learn, handed to you</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/openteacher">OpenTeacher 正式出現：所有你要學嘅嘢，全部交俾你</a></h2>
-      <p class="i18n-en">A free AI teacher, not an answer machine. Name what you want to learn and OpenTeacher turns verified canon into a path you play — from 3 to 90.</p>
-      <p class="i18n-zh" hidden>一位免費嘅 AI 老師，唔係答題機。講出你想學乜，OpenTeacher 就將查證過嘅 canon 變成一條玩得嘅路 — 3 歲到 90 歲都啱。</p>
-      <a class="open-link i18n-en" href="/blog/openteacher">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/openteacher" hidden>睇文 →</a>
-    </article>
-    <article class="entry">
-      <time datetime="2026-11-21"><span class="i18n-en">Nov 21, 2026</span><span class="i18n-zh" hidden>2026 年 11 月 21 日</span></time>
-      <h2 class="i18n-en"><a href="/blog/canon-night">Canon Night — one brain, one school, and a supplement 2,500 years in the waiting</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/canon-night">立典之夜 — 一個腦，一間學校，同一個等咗二千五百年嘅補充</a></h2>
-      <p class="i18n-en">One night we set the canon: one brain, one school, and eight characters that complete a 2,500-year-old sentence — the machine abides so the human doesn't have to.</p>
-      <p class="i18n-zh" hidden>今晚，我哋立典：一個腦，一間學校，同埋八個字 — 機安住，人無所住。一個等咗二千五百年嘅補充。</p>
-      <a class="open-link i18n-en" href="/blog/canon-night">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/canon-night" hidden>睇文 →</a>
-    </article>
-    <article class="entry">
-      <time datetime="2027-01-01"><span class="i18n-en">Jan 1, 2027</span><span class="i18n-zh" hidden>2027 年 1 月 1 日</span></time>
+      <time datetime="2027-01-01"><span class="i18n-en">Jan 1, 2027</span><span class="i18n-yue" hidden>2027 年 1 月 1 日</span><span class="i18n-cmn" hidden>2027 年 1 月 1 日</span><span class="i18n-cmns" hidden>2027 年 1 月 1 日</span></time>
       <h2 class="i18n-en"><a href="/blog/the-two-minute-window">The Two-Minute Window</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/the-two-minute-window">兩分鐘窗口</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/the-two-minute-window">兩分鐘窗口</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/the-two-minute-window">兩分鐘窗口</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/the-two-minute-window">两分钟窗口</a></h2>
       <p class="i18n-en">A $2,949 iPhone listed for $1,150. A seller who looks at his phone for two minutes a day. Secure first, verify in parallel.</p>
-      <p class="i18n-zh" hidden>一部 $2,949 嘅 iPhone 掛 $1,150。賣家一日只睇兩分鐘電話。先鎖定，同步查證。</p>
+      <p class="i18n-yue" hidden>一部 $2,949 嘅 iPhone 掛 $1,150。賣家一日只睇兩分鐘電話。先鎖定，同步查證。</p><p class="i18n-cmn" hidden>一部 $2,949 的 iPhone 掛 $1,150。賣家一天只看兩分鐘電話。先鎖定，同步查證。</p><p class="i18n-cmns" hidden>一部 $2,949 的 iPhone 挂 $1,150。卖家一天只看两分钟电话。先锁定，同步查证。</p>
       <a class="open-link i18n-en" href="/blog/the-two-minute-window">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/the-two-minute-window" hidden>睇文 →</a>
+      <a class="open-link i18n-yue" href="/blog/the-two-minute-window" hidden>睇文（英文）→</a><a class="open-link i18n-cmn" href="/blog/the-two-minute-window" hidden>閱讀（英文）→</a><a class="open-link i18n-cmns" href="/blog/the-two-minute-window" hidden>阅读（英文）→</a>
     </article>
     <article class="entry">
-      <time datetime="2026-11-18"><span class="i18n-en">Nov 18, 2026</span><span class="i18n-zh" hidden>2026 年 11 月 18 日</span></time>
+      <time datetime="2026-11-22"><span class="i18n-en">Nov 22, 2026</span><span class="i18n-yue" hidden>2026 年 11 月 22 日</span><span class="i18n-cmn" hidden>2026 年 11 月 22 日</span><span class="i18n-cmns" hidden>2026 年 11 月 22 日</span></time>
+      <h2 class="i18n-en"><a href="/blog/human-ai-symbiosis" hreflang="zh-Hant">人機共生 — Human–AI symbiosis, from intern to god (in Cantonese)</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/human-ai-symbiosis">人機共生：AI 由實習生到「成神」，靠嘅係一個停唔到嘅 loop</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/human-ai-symbiosis">人機共生：AI 從實習生到「成神」，靠的是一個停不下來的 loop</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/human-ai-symbiosis">人机共生：AI 从实习生到「成神」，靠的是一个停不下来的 loop</a></h2>
+      <p class="i18n-en">I pour water into the bucket and drink from the pipe beneath. Every AI starts as an intern; becoming a god is not magic inside the model — it is a loop that only turns upward. Written in Cantonese.</p>
+      <p class="i18n-yue" hidden>人倒水入桶，喺桶底飲水。每個 AI 都由實習生開始 — 「成神」唔係模型入面嘅魔法，係一個人同 AI 一齊轉、只會向上嘅 loop。</p><p class="i18n-cmn" hidden>人把水倒入桶裡，再從桶底的水管喝水。每個 AI 都從實習生開始 — 「成神」不是模型裡的魔法，而是一個人和 AI 一起轉動、只會向上的 loop。</p><p class="i18n-cmns" hidden>人把水倒入桶里，再从桶底的水管喝水。每个 AI 都从实习生开始 — 「成神」不是模型里的魔法，而是一个人和 AI 一起转动、只会向上的 loop。</p>
+      <a class="open-link i18n-en" href="/blog/human-ai-symbiosis" hreflang="zh-Hant">Read (繁中) →</a>
+      <a class="open-link i18n-yue" href="/blog/human-ai-symbiosis" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/human-ai-symbiosis" hreflang="zh-Hant" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/human-ai-symbiosis" hreflang="zh-Hant" hidden>阅读 →</a>
+    </article>
+    <article class="entry">
+      <time datetime="2026-11-22"><span class="i18n-en">Nov 22, 2026</span><span class="i18n-yue" hidden>2026 年 11 月 22 日</span><span class="i18n-cmn" hidden>2026 年 11 月 22 日</span><span class="i18n-cmns" hidden>2026 年 11 月 22 日</span></time>
+      <h2 class="i18n-en"><a href="/blog/openteacher">OpenTeacher: everything you want to learn, handed to you</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/openteacher">OpenTeacher 正式出現：所有你要學嘅嘢，全部交俾你</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/openteacher">OpenTeacher：你想學的一切，全部交到你手上</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/openteacher">OpenTeacher：你想学的一切，全部交到你手上</a></h2>
+      <p class="i18n-en">A free AI teacher, not an answer machine. Name what you want to learn and OpenTeacher turns verified canon into a path you play — from 3 to 90.</p>
+      <p class="i18n-yue" hidden>一位免費嘅 AI 老師，唔係答題機。講出你想學乜，OpenTeacher 就將查證過嘅 canon 變成一條玩得嘅路 — 3 歲到 90 歲都啱。</p><p class="i18n-cmn" hidden>一位免費的 AI 老師，不是一台答案機器。說出你想學什麼，OpenTeacher 就把經過查證的 canon 變成一條你可以玩著走的路徑 — 從 3 歲到 90 歲。</p><p class="i18n-cmns" hidden>一位免费的 AI 老师，不是一台答案机器。说出你想学什么，OpenTeacher 就把经过查证的 canon 变成一条你可以玩着走的路径 — 从 3 岁到 90 岁。</p>
+      <a class="open-link i18n-en" href="/blog/openteacher">Read →</a>
+      <a class="open-link i18n-yue" href="/blog/openteacher" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/openteacher" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/openteacher" hidden>阅读 →</a>
+    </article>
+    <article class="entry">
+      <time datetime="2026-11-21"><span class="i18n-en">Nov 21, 2026</span><span class="i18n-yue" hidden>2026 年 11 月 21 日</span><span class="i18n-cmn" hidden>2026 年 11 月 21 日</span><span class="i18n-cmns" hidden>2026 年 11 月 21 日</span></time>
+      <h2 class="i18n-en"><a href="/blog/canon-night">Canon Night — one brain, one school, and a supplement 2,500 years in the waiting</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/canon-night">立典之夜 — 一個腦，一間學校，同一個等咗二千五百年嘅補充</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/canon-night">立典之夜 — 一個腦，一間學校，同一個等了二千五百年的補充</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/canon-night">立典之夜 — 一个脑，一间学校，和一个等了二千五百年的补充</a></h2>
+      <p class="i18n-en">One night we set the canon: one brain, one school, and eight characters that complete a 2,500-year-old sentence — the machine abides so the human doesn't have to.</p>
+      <p class="i18n-yue" hidden>今晚，我哋立典：一個腦，一間學校，同埋八個字 — 機安住，人無所住。一個等咗二千五百年嘅補充。</p><p class="i18n-cmn" hidden>今晚，我們立典：一個腦，一間學校，以及八個字 — 機安住，人無所住。一個等了二千五百年的補充。</p><p class="i18n-cmns" hidden>今晚，我们立典：一个脑，一间学校，以及八个字 — 机安住，人无所住。一个等了二千五百年的补充。</p>
+      <a class="open-link i18n-en" href="/blog/canon-night">Read →</a>
+      <a class="open-link i18n-yue" href="/blog/canon-night" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/canon-night" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/canon-night" hidden>阅读 →</a>
+    </article>
+    <article class="entry">
+      <time datetime="2026-11-18"><span class="i18n-en">Nov 18, 2026</span><span class="i18n-yue" hidden>2026 年 11 月 18 日</span><span class="i18n-cmn" hidden>2026 年 11 月 18 日</span><span class="i18n-cmns" hidden>2026 年 11 月 18 日</span></time>
       <h2 class="i18n-en"><a href="/blog/why-im-in-canada">Why I'm in Canada</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/why-im-in-canada">我點解會喺加拿大</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/why-im-in-canada">我點解會喺加拿大</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/why-im-in-canada">我為什麼在加拿大</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/why-im-in-canada">我为什么在加拿大</a></h2>
       <p class="i18n-en">The Hong Kong Pathway is why the door existed. Chan Tong-kai is why the door had to exist at all. One programme, one man, and a chant Hong Kong has known by heart for years.</p>
-      <p class="i18n-zh" hidden>Pathway 係點解會有呢道門。陳同佳，係點解呢道門需要存在。一個 programme、一個人，同埋一段成個香港都識背嘅 chant。</p>
+      <p class="i18n-yue" hidden>Pathway 係點解會有呢道門。陳同佳，係點解呢道門需要存在。一個 programme、一個人，同埋一段成個香港都識背嘅 chant。</p><p class="i18n-cmn" hidden>Hong Kong Pathway，是這道門存在的原因；Chan Tong-kai，是這道門不得不存在的原因。一個計畫、一個人，以及一段香港人多年來早已熟記於心的 chant。</p><p class="i18n-cmns" hidden>Hong Kong Pathway，是这道门存在的原因；Chan Tong-kai，是这道门不得不存在的原因。一个计画、一个人，以及一段香港人多年来早已熟记于心的 chant。</p>
       <a class="open-link i18n-en" href="/blog/why-im-in-canada">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/why-im-in-canada" hidden>睇文 →</a>
+      <a class="open-link i18n-yue" href="/blog/why-im-in-canada" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/why-im-in-canada" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/why-im-in-canada" hidden>阅读 →</a>
     </article>
     <article class="entry">
-      <time datetime="2026-11-17"><span class="i18n-en">Nov 17, 2026</span><span class="i18n-zh" hidden>2026 年 11 月 17 日</span></time>
+      <time datetime="2026-11-17"><span class="i18n-en">Nov 17, 2026</span><span class="i18n-yue" hidden>2026 年 11 月 17 日</span><span class="i18n-cmn" hidden>2026 年 11 月 17 日</span><span class="i18n-cmns" hidden>2026 年 11 月 17 日</span></time>
       <h2 class="i18n-en"><a href="/blog/never-cap-the-sessions">Never cap the sessions</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/never-cap-the-sessions">Sessions 永遠唔封頂</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/never-cap-the-sessions">Sessions 永遠唔封頂</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/never-cap-the-sessions">Sessions 永遠不設上限</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/never-cap-the-sessions">Sessions 永远不设上限</a></h2>
       <p class="i18n-en">One architect, a wall of AI sessions, 52 GB of RAM gone. People say running that many AIs at once is hard. It is. The answer is not fewer sessions.</p>
-      <p class="i18n-zh" hidden>一個 architect、一牆 AI sessions、52 GB RAM 蒸發咗。人哋話同時行咁多 AI 好難。的確係難。但答案唔係開少啲 sessions。</p>
+      <p class="i18n-yue" hidden>一個 architect、一牆 AI sessions、52 GB RAM 蒸發咗。人哋話同時行咁多 AI 好難。的確係難。但答案唔係開少啲 sessions。</p><p class="i18n-cmn" hidden>一位架構師、一整面牆的 AI sessions、52 GB 的 RAM 就這樣用光。人們說同時跑這麼多 AI 很難。確實很難。但答案不是減少 sessions。</p><p class="i18n-cmns" hidden>一位架构师、一整面墙的 AI sessions、52 GB 的 RAM 就这样用光。人们说同时跑这么多 AI 很难。确实很难。但答案不是减少 sessions。</p>
       <a class="open-link i18n-en" href="/blog/never-cap-the-sessions">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/never-cap-the-sessions" hidden>睇文 →</a>
+      <a class="open-link i18n-yue" href="/blog/never-cap-the-sessions" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/never-cap-the-sessions" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/never-cap-the-sessions" hidden>阅读 →</a>
     </article>
     <article class="entry">
-      <time datetime="2026-11-16"><span class="i18n-en">Nov 16, 2026</span><span class="i18n-zh" hidden>2026 年 11 月 16 日</span></time>
+      <time datetime="2026-11-16"><span class="i18n-en">Nov 16, 2026</span><span class="i18n-yue" hidden>2026 年 11 月 16 日</span><span class="i18n-cmn" hidden>2026 年 11 月 16 日</span><span class="i18n-cmns" hidden>2026 年 11 月 16 日</span></time>
       <h2 class="i18n-en"><a href="/blog/the-scavenger-economy">The Scavenger Economy</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/the-scavenger-economy">拾荒經濟</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/the-scavenger-economy">拾荒經濟</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/the-scavenger-economy">拾荒經濟</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/the-scavenger-economy">拾荒经济</a></h2>
       <p class="i18n-en">Cyberpunk 2077 and Ready Player One end the same way: whoever owns the essentials sets the rent, and everyone else picks through scraps. The hedge is small and boring: own something.</p>
-      <p class="i18n-zh" hidden>Cyberpunk 2077 同 Ready Player One 結局一樣：邊個揸住必需品，邊個就定租金，其他人就只可以執垃圾。對沖方法細到悶：擁有啲嘢。</p>
+      <p class="i18n-yue" hidden>Cyberpunk 2077 同 Ready Player One 結局一樣：邊個揸住必需品，邊個就定租金，其他人就只可以執垃圾。對沖方法細到悶：擁有啲嘢。</p><p class="i18n-cmn" hidden>Cyberpunk 2077 和 Ready Player One 的結局相同：誰擁有必需品，誰就訂定租金，其他所有人都只能撿拾碎屑。避險做法小而無聊：擁有某樣東西。</p><p class="i18n-cmns" hidden>Cyberpunk 2077 和 Ready Player One 的结局相同：谁拥有必需品，谁就订定租金，其他所有人都只能捡拾碎屑。避险做法小而无聊：拥有某样东西。</p>
       <a class="open-link i18n-en" href="/blog/the-scavenger-economy">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/the-scavenger-economy" hidden>睇文 →</a>
+      <a class="open-link i18n-yue" href="/blog/the-scavenger-economy" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/the-scavenger-economy" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/the-scavenger-economy" hidden>阅读 →</a>
     </article>
     <article class="entry">
-      <time datetime="2026-10-07"><span class="i18n-en">Oct 7, 2026</span><span class="i18n-zh" hidden>2026 年 10 月 7 日</span></time>
+      <time datetime="2026-10-07"><span class="i18n-en">Oct 7, 2026</span><span class="i18n-yue" hidden>2026 年 10 月 7 日</span><span class="i18n-cmn" hidden>2026 年 10 月 7 日</span><span class="i18n-cmns" hidden>2026 年 10 月 7 日</span></time>
       <h2 class="i18n-en"><a href="/blog/muse-ai-review">Muse ships while I sleep</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/muse-ai-review">我瞓覺嗰陣，Muse 已經出咗貨</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/muse-ai-review">我瞓覺嗰陣，Muse 已經出咗貨</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/muse-ai-review">Muse 在我睡覺時出貨</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/muse-ai-review">Muse 在我睡觉时出货</a></h2>
       <p class="i18n-en">I handed all my repos to Muse AI — 1,256 real commits across 7 repos in 7 days, and I checked every one. Why end-to-end agentic beats the Claude Code plan-prove-click loop, and why it's the biggest steal in AI right now.</p>
-      <p class="i18n-zh" hidden>我將所有 repo 交晒畀 Muse AI — 7 日、7 個 repo、1,256 個真 commits，我逐個 check 過。點解 end-to-end agentic 贏過 Claude Code 嗰種 plan-prove-click 循環，同埋點解佢係而家 AI 界最大嘅 steal。</p>
+      <p class="i18n-yue" hidden>我將所有 repo 交晒畀 Muse AI — 7 日、7 個 repo、1,256 個真 commits，我逐個 check 過。點解 end-to-end agentic 贏過 Claude Code 嗰種 plan-prove-click 循環，同埋點解佢係而家 AI 界最大嘅 steal。</p><p class="i18n-cmn" hidden>我把所有儲存庫都交給了 Muse AI — 7 天內、7 個儲存庫、1,256 個真實 commits，而且我逐一檢查過。為什麼端到端的 agentic 模式勝過 Claude Code 那種 plan-prove-click 循環，又為什麼它是目前 AI 界最划算的一筆交易。</p><p class="i18n-cmns" hidden>我把所有存储库都交给了 Muse AI — 7 天内、7 个存储库、1,256 个真实 commits，而且我逐一检查过。为什么端到端的 agentic 模式胜过 Claude Code 那种 plan-prove-click 循环，又为什么它是目前 AI 界最划算的一笔交易。</p>
       <a class="open-link i18n-en" href="/blog/muse-ai-review">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/muse-ai-review" hidden>睇文 →</a>
+      <a class="open-link i18n-yue" href="/blog/muse-ai-review" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/muse-ai-review" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/muse-ai-review" hidden>阅读 →</a>
     </article>
     <article class="entry">
-      <time datetime="2026-10-06"><span class="i18n-en">Oct 6, 2026</span><span class="i18n-zh" hidden>2026 年 10 月 6 日</span></time>
+      <time datetime="2026-10-06"><span class="i18n-en">Oct 6, 2026</span><span class="i18n-yue" hidden>2026 年 10 月 6 日</span><span class="i18n-cmn" hidden>2026 年 10 月 6 日</span><span class="i18n-cmns" hidden>2026 年 10 月 6 日</span></time>
       <h2 class="i18n-en"><a href="/blog/openmusic">I built a free music streaming app — and I still can't believe it works</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/openmusic">我整咗個免費音樂串流 app — 到而家都唔敢相信佢真係得</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/openmusic">我整咗個免費音樂串流 app — 到而家都唔敢相信佢真係得</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/openmusic">我做了一個免費音樂串流 app — 到現在還不敢相信它真的能用</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/openmusic">我做了一个免费音乐串流 app — 到现在还不敢相信它真的能用</a></h2>
       <p class="i18n-en">openmusic: one search box across eight music catalogs. Type almost any song, it plays. Free, no account.</p>
-      <p class="i18n-zh" hidden>openmusic：一個搜尋框，八個音樂目錄。打歌名，佢就播。免費，唔使開戶口。</p>
+      <p class="i18n-yue" hidden>openmusic：一個搜尋框，八個音樂目錄。打歌名，佢就播。免費，唔使開戶口。</p><p class="i18n-cmn" hidden>openmusic：一個搜尋框，橫跨八個音樂目錄。輸入幾乎任何一首歌，它就播放。免費，不用帳號。</p><p class="i18n-cmns" hidden>openmusic：一个搜索框，横跨八个音乐目录。输入几乎任何一首歌，它就播放。免费，不用账号。</p>
       <a class="open-link i18n-en" href="/blog/openmusic">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/openmusic" hidden>睇文 →</a>
+      <a class="open-link i18n-yue" href="/blog/openmusic" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/openmusic" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/openmusic" hidden>阅读 →</a>
     </article>
     <article class="entry">
-      <time datetime="2026-10-05"><span class="i18n-en">Oct 5, 2026</span><span class="i18n-zh" hidden>2026 年 10 月 5 日</span></time>
+      <time datetime="2026-10-06"><span class="i18n-en">Oct 6, 2026</span><span class="i18n-yue" hidden>2026 年 10 月 6 日</span><span class="i18n-cmn" hidden>2026 年 10 月 6 日</span><span class="i18n-cmns" hidden>2026 年 10 月 6 日</span></time>
       <h2 class="i18n-en"><a href="/blog/hackathon">How I rebuilt RealUFO in 6 days with Claude</a></h2>
-      <h2 class="i18n-zh" hidden><a href="/blog/hackathon">我點樣用 Claude 6 日重建 RealUFO</a></h2>
+      <h2 class="i18n-yue" hidden><a href="/blog/hackathon">我點樣用 Claude 6 日重建 RealUFO</a></h2><h2 class="i18n-cmn" hidden><a href="/blog/hackathon">我如何用 Claude 在 6 天內重建 RealUFO</a></h2><h2 class="i18n-cmns" hidden><a href="/blog/hackathon">我如何用 Claude 在 6 天内重建 RealUFO</a></h2>
       <p class="i18n-en">I paused RealUFO for two months. Then a stranger posted in the discussion board — and I shipped 797 commits in 6 days.</p>
-      <p class="i18n-zh" hidden>RealUFO 我停咗兩個月。跟住有個陌生人喺討論區留咗言 — 然後我 6 日入面出咗 797 個 commits。</p>
+      <p class="i18n-yue" hidden>RealUFO 我停咗兩個月。跟住有個陌生人喺討論區留咗言 — 然後我 6 日入面出咗 797 個 commits。</p><p class="i18n-cmn" hidden>我把 RealUFO 停了兩個月。然後一個陌生人在討論區留了言 — 接著我在 6 天內交出了 797 個 commits。</p><p class="i18n-cmns" hidden>我把 RealUFO 停了两个月。然后一个陌生人在讨论区留了言 — 接着我在 6 天内交出了 797 个 commits。</p>
       <a class="open-link i18n-en" href="/blog/hackathon">Read →</a>
-      <a class="open-link i18n-zh" href="/blog/hackathon" hidden>睇文 →</a>
+      <a class="open-link i18n-yue" href="/blog/hackathon" hidden>睇文 →</a><a class="open-link i18n-cmn" href="/blog/hackathon" hidden>閱讀 →</a><a class="open-link i18n-cmns" href="/blog/hackathon" hidden>阅读 →</a>
     </article>
-    <footer>
-      <p>© 2026 Dawn Studio</p>
-      <a href="/examples">Examples</a>
-      <a href="/changelog">Changelog</a>
-      <a href="/blog">Blog</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/">Home</a>
-    </footer>
+    <!-- @openblog:end index -->
+    <!--dawn-chrome:footer-->
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme-text);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line);--dawn-gap:40px">
+  <div class="dawn-footer__inner">
+    <p class="dawn-footer__product"><strong>Dawn Studio</strong> · Small tools. Real life.</p>
+    <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/pricing">Pricing</a><a href="/canon">Canon</a></nav>
+    <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
+    <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
+  </div>
+</footer>
+<!--/dawn-chrome:footer-->
   </main>
   <script src="/blog/lang.js"></script>
+<!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->
+<script>
+/* Dawn Game Analytics — shared fleet module (SINGLE SOURCE, do not fork per game).
+ * Canonical source: github.com/hectorchanht/dawn-analytics browser/dawn-analytics.js
+ * (inline THIS file byte-for-byte; `node scripts/check-inline.mjs <file>` proves a copy is current).
+ * Standard: ~/workspace/dawn-game-analytics-standard.md (v1.1)
+ * Design: hand-rolled PostHog capture-API client. No autocapture, no session
+ * recording, no person profiles, no cookies. Anonymous UUID only.
+ * Pseudonymous guardrails (Hector 2026-11-20 ruling, v1.2.0), pinned by
+ * test/browser-guardrails.test.ts in the canonical repo:
+ *   - the ID is a random UUID, never bound to an account: there is no
+ *     identify, every event sets $process_person_profile:false, and caller
+ *     props starting with '$' are dropped (no $set / $identify smuggling);
+ *   - no IP stored: every event carries $ip:'0.0.0.0' + $geoip_disable:true,
+ *     so PostHog ingestion never writes the request IP into the event;
+ *   - resettable: DA.resetId() swaps in a fresh random ID (a new person);
+ *   - opt-out (DA.setOptOut) and Do-Not-Track stop collection entirely.
+ * Client error capture (v1.3.0, on by default, opt out per product with
+ * DA.init({ errors: false })): uncaught errors and unhandled promise
+ * rejections each become ONE `error` event — error_kind, message, source
+ * file, line, col, page path. No stack; quoted text, e-mail addresses, long
+ * numbers and URL queries are stripped from the message; paths carry no
+ * query or fragment. At most 5 per page load, the same error once. Pinned by
+ * test/browser-errors.test.ts. Listeners are added, never assigned, so a
+ * product's own window.onerror keeps working.
+ * If PH_KEY is empty the module is a silent no-op (games must never break
+ * because analytics is unconfigured or blocked).
+ *
+ * Usage per product (inline this file, then):
+ *   DA.init({ game: 'nighthunt', version: 'nighthunt-v6-...' });
+ *   DA.track('milestone', { milestone_id: 'first_kill' });
+ * The `game` property is the fleet-wide PRODUCT SLUG carrier (historical name,
+ * kept so games/apps/sites share one field — do not rename). Apps and sites
+ * pass type: DA.init({ game: 'openmusic', type: 'app', version: '...' });
+ * type is 'game' (default) | 'app' | 'site', emitted as `product_type`.
+ * Settings opt-out toggle must call DA.setOptOut(true/false).
+ */
+(function () {
+  'use strict';
+
+  /* ===== CONFIG — the ONLY lines that change per rollout ===== */
+  var PH_KEY = 'phc_Dn2EebGR8eVrLKfQwArtfwxE4cUKQq2NPhwMRph4LqUf'; // PostHog project API key (public client key, phc_...). Empty = inert. Filled 2026-11-30 (Default project 657661, US cloud).
+  var PH_HOST = 'https://us.i.posthog.com'; // Confirm region at key pickup: US cloud = us.i.posthog.com, EU cloud = eu.i.posthog.com.
+  /* ============================================================ */
+
+  var LS_ANON = 'dawn-anon-id';
+  var LS_OFF = 'dawn-analytics-off';
+  var LS_LAST = 'dawn-last-visit';
+
+  var state = {
+    inited: false,
+    enabled: false,
+    game: '',
+    type: 'game',
+    version: '',
+    sessionId: '',
+    startedAt: 0,
+    anonId: '',
+    isReturning: false,
+    queue: [],
+    timer: null,
+    errorsSent: 0,
+    errorSeen: {}
+  };
+
+  var MAX_ERRORS = 5; // error events per page load
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0, v = c === 'x' ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
+  }
+
+  function optedOut() {
+    if (lsGet(LS_OFF) === '1') return true;
+    try { if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return true; } catch (e) {}
+    return false;
+  }
+
+  function platform() {
+    var w = window.innerWidth || 0;
+    if (w <= 640) return 'mobile';
+    if (w <= 1024) return 'tablet';
+    return 'desktop';
+  }
+
+  function bucket(sec) {
+    if (sec < 60) return '<60';
+    if (sec < 300) return '60-300';
+    if (sec < 900) return '300-900';
+    return '>900';
+  }
+
+  function baseProps() {
+    return {
+      game: state.game,
+      product_type: state.type,
+      game_version: state.version,
+      lang: (document.documentElement && document.documentElement.lang) || '',
+      session_id: state.sessionId,
+      is_returning: state.isReturning,
+      platform: platform(),
+      $lib: 'dawn-analytics',
+      $lib_version: '1.3.0',
+      // Guardrails — see header. A non-empty $ip is kept by PostHog ingestion
+      // instead of the request IP (null/'' would be overwritten).
+      $ip: '0.0.0.0',
+      $geoip_disable: true,
+      $process_person_profile: false
+    };
+  }
+
+  // Caller props may never set PostHog reserved ($-prefixed) keys: that is how
+  // an IP, a person property or an identify could be smuggled in.
+  function mergeProps(p, props) {
+    if (props) for (var k in props) {
+      if (Object.prototype.hasOwnProperty.call(props, k) && k.charAt(0) !== '$') p[k] = props[k];
+    }
+    return p;
+  }
+
+  function send(events) {
+    if (!events.length) return;
+    var payload = JSON.stringify({
+      api_key: PH_KEY,
+      batch: events.map(function (e) {
+        return {
+          event: e.event,
+          distinct_id: state.anonId,
+          properties: e.properties,
+          timestamp: e.timestamp
+        };
+      })
+    });
+    var url = PH_HOST + '/batch/';
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([payload], { type: 'application/json' });
+        if (navigator.sendBeacon(url, blob)) return;
+      }
+    } catch (e) {}
+    try {
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function flush() {
+    if (!state.enabled || !state.queue.length) return;
+    var evts = state.queue.slice();
+    state.queue.length = 0;
+    send(evts);
+  }
+
+  function track(event, props) {
+    if (!state.inited) return;
+    if (optedOut()) { state.enabled = false; return; }
+    if (!state.enabled) return;
+    var p = mergeProps(baseProps(), props);
+    state.queue.push({ event: event, properties: p, timestamp: new Date().toISOString() });
+    if (state.queue.length >= 10) flush();
+  }
+
+  // ---- client error capture (v1.3.0) ----
+  // No PII: what a user typed reaches error messages through quoted
+  // snippets (JSON.parse, validation), so every quoted run goes; so do
+  // e-mail addresses, numbers of 5+ digits (amounts, ids) and URL queries.
+  function scrub(msg) {
+    return String(msg)
+      .replace(/^Uncaught (\(in promise\) )?/, '')
+      .replace(/"[^"]*"|'[^']*'|`[^`]*`/g, '"..."')
+      .replace(/[^\s@"'`]+@[^\s@"'`]+\.[a-z]{2,}/gi, '[email]')
+      .replace(/(https?:\/\/[^\s?#"'`]*)[?#][^\s"'`]*/gi, '$1')
+      .replace(/\d{5,}/g, '#')
+      .slice(0, 200);
+  }
+
+  // Same-origin file → its path; another origin → origin + path. Never a
+  // query or fragment (tokens live there).
+  function where(url) {
+    if (!url) return '';
+    try {
+      var u = new URL(String(url), location.href);
+      return u.origin === location.origin ? u.pathname : u.origin + u.pathname;
+    } catch (e) { return ''; }
+  }
+
+  function describeReason(r) {
+    if (r instanceof Error || (r && typeof r === 'object' && 'message' in r && 'name' in r)) {
+      return (r.name ? r.name + ': ' : '') + r.message;
+    }
+    if (typeof r === 'string') return r;
+    return 'non-error rejection';
+  }
+
+  function captureError(kind, message, source, line, col) {
+    if (state.errorsSent >= MAX_ERRORS) return;
+    var msg = scrub(message);
+    var src = where(source);
+    var key = kind + '|' + msg + '|' + src + '|' + line;
+    if (state.errorSeen[key]) return;
+    state.errorSeen[key] = 1;
+    state.errorsSent++;
+    track('error', {
+      error_kind: kind,
+      message: msg,
+      source: src,
+      line: typeof line === 'number' ? line : 0,
+      col: typeof col === 'number' ? col : 0,
+      page_path: location.pathname
+    });
+    flush(); // now: the page may be about to die
+  }
+
+  function onError(e) {
+    try {
+      // Script errors are ErrorEvents; a bare Event (a resource that failed
+      // to load, a synthetic dispatch) is not a client JS error.
+      if (!e || typeof e.message !== 'string' || !e.message && !e.error) return;
+      var m = e.error ? describeReason(e.error) : e.message;
+      captureError('error', m, e.filename, e.lineno, e.colno);
+    } catch (x) {}
+  }
+
+  function onRejection(e) {
+    try {
+      var m;
+      try { m = describeReason(e && e.reason); } catch (x) { m = 'unreadable rejection'; }
+      captureError('rejection', m, '', 0, 0);
+    } catch (x) {}
+  }
+
+  function init(opts) {
+    if (state.inited) return;
+    state.inited = true;
+    opts = opts || {};
+    state.game = opts.game || '';
+    state.type = opts.type || 'game';
+    state.version = opts.version || '';
+    if (!PH_KEY) return; // inert until key is configured
+    if (optedOut()) return;
+
+    var prev = lsGet(LS_ANON);
+    state.isReturning = !!prev;
+    state.anonId = prev || uuid();
+    if (!prev) lsSet(LS_ANON, state.anonId);
+
+    var last = parseInt(lsGet(LS_LAST) || '0', 10);
+    var now = Date.now();
+    lsSet(LS_LAST, String(now));
+
+    state.sessionId = uuid();
+    state.startedAt = now;
+    state.enabled = true;
+
+    track('session_start', {});
+    if (state.isReturning && last) {
+      var days = Math.floor((now - last) / 86400000);
+      track('return_visit', { days_since_last: days });
+    }
+
+    state.timer = setInterval(flush, 5000);
+
+    if (opts.errors !== false) {
+      window.addEventListener('error', onError);
+      window.addEventListener('unhandledrejection', onRejection);
+    }
+
+    function endSession() {
+      if (!state.enabled) return;
+      var dur = Math.round((Date.now() - state.startedAt) / 1000);
+      var p = baseProps();
+      p.duration_bucket = bucket(dur);
+      state.queue.push({ event: 'session_end', properties: p, timestamp: new Date().toISOString() });
+      // v1.2.0: flush BEFORE disabling — v1.1.0 disabled first, so flush()
+      // returned early and session_end (plus anything queued) was never sent.
+      flush();
+      state.enabled = false;
+    }
+    window.addEventListener('pagehide', endSession);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') flush();
+    });
+  }
+
+  function setOptOut(off) {
+    if (off) {
+      track('analytics_optout', {}); // last event before shutdown, if enabled
+      flush();
+      state.enabled = false;
+      lsSet(LS_OFF, '1');
+      lsDel(LS_ANON);
+      if (state.timer) clearInterval(state.timer);
+    } else {
+      lsDel(LS_OFF);
+      // Takes effect next session start (init already ran); flag for games to re-init on reload.
+    }
+  }
+
+  // "Reset my anonymous ID": everything after this counts as a NEW person.
+  // Pending events still go out under the old ID first; the old ID is then
+  // never sent again (it was never linked to anything, so nothing to unlink).
+  // Returns the new ID, or '' when collection is off.
+  function resetId() {
+    flush();
+    if (!state.enabled) { lsDel(LS_ANON); return ''; }
+    state.anonId = uuid();
+    lsSet(LS_ANON, state.anonId);
+    state.isReturning = false;
+    state.sessionId = uuid();
+    state.startedAt = Date.now();
+    return state.anonId;
+  }
+
+  window.DA = {
+    init: init,
+    track: track,
+    setOptOut: setOptOut,
+    resetId: resetId,
+    flush: flush,
+    _state: state // exposed for probes/tests only
+  };
+})();
+
+/* Dawn Analytics — landing/site minimal set: pageview + cta_click + outbound */
+(function () {
+  if (!window.DA) return;
+  DA.init({ game: 'dawnstudio', type: 'site', version: 'analytics-v1' });
+  DA.track('pageview', { page: location.pathname });
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el !== document) {
+      if (el.getAttribute && el.getAttribute('data-cta')) {
+        DA.track('cta_click', { cta_id: el.getAttribute('data-cta') });
+        break;
+      }
+      el = el.parentNode;
+    }
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (a) {
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.host && u.host !== location.host) DA.track('outbound', { dest: u.host });
+      } catch (e) {}
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>

@@ -28,7 +28,7 @@ def fill_draft(root, slug):
 class Repo(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp(prefix="openblog-test-")
-        for f in ("blog.html", "sitemap.xml", "llms.txt", "og.png", ".gitignore"):
+        for f in ("blog.html", "sitemap.xml", "llms.txt", "og.png", ".gitignore", "dawn-chrome.json"):
             shutil.copy(os.path.join(HERE, f), self.root)
         shutil.copytree(os.path.join(HERE, "blog"), os.path.join(self.root, "blog"),
                         ignore=shutil.ignore_patterns("drafts"))
@@ -118,6 +118,72 @@ class TestPipeline(Repo):
             ob.new(self.root, "hackathon", "2026-12-06", None)
 
 
+class TestSingleLanguage(Repo):
+    """A post Hector wrote in one language ships without an invented translation."""
+    SLUG = "one-language"
+
+    def draft(self, lang="en"):
+        ob.new(self.root, self.SLUG, "2099-01-01", None, lang)
+        fill_draft(self.root, self.SLUG)
+        f = self.path("blog", "drafts", self.SLUG + ".html")
+        html = open(f, encoding="utf-8").read().replace("<h1>Test post</h1>", "<h1>%s title</h1>" % LANG_TEXT[lang])
+        open(f, "w", encoding="utf-8").write(html)
+
+    def page(self):
+        return open(self.path("blog", self.SLUG + ".html"), encoding="utf-8").read()
+
+    def test_english_only_from_new_to_publish(self):
+        self.draft()
+        ob.review(self.root, self.SLUG)
+        ob.publish(self.root, self.SLUG, "Hector", today="2099-01-01")
+        self.assertEqual(self.errs(), [])
+        html = self.page()
+        self.assertIn('<html data-theme="dark" lang="en"', html)
+        self.assertIn('data-langs="en"', html)
+        self.assertNotIn("data-lang=", html)
+        cfg = json.load(open(self.path("dawn-chrome.json"), encoding="utf-8"))
+        self.assertIn("blog/%s.html" % self.SLUG, cfg["exclude"])
+        self.assertIn("blog/%s.html" % self.SLUG, [x["path"] for x in cfg["pages"] if isinstance(x, dict)])
+        card = open(self.path("blog.html"), encoding="utf-8").read().split("</article>")[0]
+        self.assertIn("睇文（英文）→", card)
+
+    def test_next_four_language_draft_does_not_copy_a_single_language_page(self):
+        self.draft()
+        ob.review(self.root, self.SLUG)
+        ob.publish(self.root, self.SLUG, "Hector", today="2099-01-01")
+        ob.new(self.root, "next-post", "2099-01-02", None)
+        html = open(self.path("blog", "drafts", "next-post.html"), encoding="utf-8").read()
+        for l in ob.LANGS:
+            self.assertIn('data-lang="%s"' % l, html)
+        self.assertIn('data-langs="en,yue,cmn,cmns"', html)
+
+    def test_dead_switch_and_wrong_html_lang_are_caught(self):
+        f = self.path("blog", "the-two-minute-window.html")
+        s = open(f, encoding="utf-8").read()
+        open(f, "w", encoding="utf-8").write(s.replace(' lang="en"', ' lang="zh-Hant"', 1).replace(
+            "<article>", '<button type="button" data-lang="yue">粵語</button><article>', 1))
+        errs = " ".join(self.errs())
+        self.assertIn("<html lang> is not en", errs)
+        self.assertIn("switch nothing", errs)
+
+    def test_h1_must_match_index_title(self):
+        self.draft()
+        f = self.path("blog", "drafts", self.SLUG + ".html")
+        s = open(f, encoding="utf-8").read()
+        open(f, "w", encoding="utf-8").write(s.replace("<h1>", "<h1>Other ", 1))
+        with self.assertRaises(ob.Fail):
+            ob.review(self.root, self.SLUG)
+
+
+class TestPublishedText(unittest.TestCase):
+    """Posts whose page was replaced by hand once: the highlighted core phrase must survive a rebuild."""
+    def test_core_phrases_stay_highlighted(self):
+        for slug, phrase in (("the-revenge-of-the-nam-yeung", "希望我依個諗樣都可以早日成功。"),
+                             ("the-two-minute-window", "The deal was never about the price. It was about a two-minute window.")):
+            html = open(os.path.join(HERE, "blog", slug + ".html"), encoding="utf-8").read()
+            self.assertRegex(html, r'<p class="core-phrase"[^>]*><mark>%s</mark></p>' % re.escape(phrase))
+
+
 class TestGate(Repo):
     def test_hand_edited_index_is_caught(self):
         s = open(self.path("blog.html"), encoding="utf-8").read().replace("Never cap the sessions</a>", "Never cap</a>", 1)
@@ -128,6 +194,12 @@ class TestGate(Repo):
         s = open(self.path("sitemap.xml"), encoding="utf-8").read().replace(ob.MAP_END, "")
         open(self.path("sitemap.xml"), "w", encoding="utf-8").write(s)
         self.assertTrue(any("sitemap.xml" in e for e in self.errs()))
+
+    def test_hand_added_sitemap_entry_is_caught(self):
+        s = open(self.path("sitemap.xml"), encoding="utf-8").read()
+        extra = "<url><loc>%s/blog/hackathon</loc></url></urlset>" % ob.BASE
+        open(self.path("sitemap.xml"), "w", encoding="utf-8").write(s.replace("</urlset>", extra))
+        self.assertTrue(any("hackathon is listed 2 times" in e for e in self.errs()))
 
     def test_post_outside_registry_is_caught(self):
         shutil.copy(self.path("blog", "hackathon.html"), self.path("blog", "sneaky.html"))
