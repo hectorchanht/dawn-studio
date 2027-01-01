@@ -4,79 +4,110 @@
     "hectorchan": "https://hectorchan.com/"
   },
   "adopted": {
-    "dawnstudio": {}
+    "dawnstudio": {},
+    "openmusic": {
+      "copy": "https://openmusic.lol/dawn-lang.js"
+    },
+    "openteacher": {},
+    "openmovies": {
+      "only": "en"
+    },
+    "realufo": {
+      "only": "en"
+    },
+    "huntsteals": {
+      "only": "en"
+    },
+    "numerology": {},
+    "moneyrate": {
+      "copy": "https://moneyrate.lol/dawn-lang.js"
+    },
+    "zhconvert": {
+      "only": "zh"
+    },
+    "openq": {
+      "only": "en"
+    },
+    "openblog": {},
+    "openpaper": {},
+    "openlaw": {},
+    "openhealth": {},
+    "openbible": {},
+    "openlanguage": {},
+    "openschool": {},
+    "openbook": {},
+    "openstory": {},
+    "opennews": {},
+    "openpodcast": {},
+    "holdr": {},
+    "pennyvest": {},
+    "clipbin": {
+      "only": "en"
+    },
+    "jadefall": {
+      "only": "en"
+    },
+    "globalnewsshorts": {
+      "only": "en"
+    },
+    "strangedocs": {
+      "only": "en"
+    },
+    "openai": {
+      "copy": "https://openai.dawnstudio.app/dawn-lang.js"
+    },
+    "opencanon": {},
+    "openclassics": {},
+    "opendefi": {},
+    "openearth": {},
+    "opengoogle": {},
+    "openinsurance": {},
+    "openlove": {},
+    "openmath": {},
+    "openmetaphysics": {},
+    "openmirror": {},
+    "openoracle": {},
+    "openquantum": {},
+    "openrent": {},
+    "opensecret": {},
+    "openshort": {},
+    "opent1": {},
+    "opentriad": {},
+    "openvehicle": {},
+    "nighthunt": {
+      "only": "zh"
+    },
+    "orbfall": {
+      "only": "en"
+    },
+    "starbreaker": {},
+    "nightwatcher": {},
+    "pactbound": {},
+    "beastbrawl": {},
+    "sunchaser": {},
+    "fireandhope": {},
+    "emberhaven": {},
+    "godsgambit": {},
+    "nightdetective": {},
+    "goldenseam": {},
+    "onespends": {
+      "only": "zh"
+    },
+    "ownerledgr": {},
+    "openfaker": {},
+    "openhistory": {},
+    "openfuture": {},
+    "opendo": {},
+    "openacademy": {},
+    "dawnglance": {},
+    "dawnkids": {},
+    "dawnsci": {},
+    "dawnfate": {},
+    "dawnbuddha": {},
+    "jadebrawl": {},
+    "hectorchan": {
+      "only": "en"
+    }
   },
-  "pending": {
-    "openmusic": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openteacher": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openmovies": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "realufo": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "huntsteals": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "numerology": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "moneyrate": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "zhconvert": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openq": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openblog": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openpaper": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openlaw": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openhealth": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openbible": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openlanguage": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openschool": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openbook": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openstory": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "opennews": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openpodcast": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "holdr": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "pennyvest": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "clipbin": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "jadefall": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "globalnewsshorts": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "strangedocs": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openai": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "opencanon": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openclassics": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "opendefi": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openearth": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "opengoogle": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openinsurance": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openlove": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openmath": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openmetaphysics": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openmirror": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openoracle": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openquantum": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openrent": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "opensecret": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openshort": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "opent1": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "opentriad": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openvehicle": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "nighthunt": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "orbfall": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "starbreaker": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "nightwatcher": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "pactbound": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "beastbrawl": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "sunchaser": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "fireandhope": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "emberhaven": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "godsgambit": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "nightdetective": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "goldenseam": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "onespends": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "ownerledgr": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openfaker": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openhistory": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openfuture": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "opendo": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "openacademy": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "dawnglance": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "dawnkids": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "dawnsci": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "dawnfate": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "dawnbuddha": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "jadebrawl": "adoption in progress (board todo dawn-lang-flow-all-apps)",
-    "hectorchan": "adoption in progress (board todo dawn-lang-flow-all-apps)"
-  }
+  "pending": {}
 }
