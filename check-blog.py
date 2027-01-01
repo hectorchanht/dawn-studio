@@ -57,6 +57,11 @@ for path in sorted(glob.glob("blog/*.html")):
     if m and m.group(1) >= "2026-11-22":
         if meta(html, "name", "twitter:card") != "summary_large_image": bad("twitter:card summary_large_image missing")
         if meta(html, "name", "twitter:image") != img: bad("twitter:image missing or differs from og:image")
+    # Draft leftovers: Markdown bold or a [CORE PHRASE]-style marker that the HTML conversion did not turn into markup.
+    # A self-censored "f** you, f**" is text, not a marker.
+    shown = re.sub(r"(?s)<!--.*?-->|<(script|style|pre|code)\b.*?</\1\s*>", "", html)
+    leak = re.search(r"(?<!\w)\*\*(?=\S)[^*\n<]+(?<=\S)\*\*(?!\w)|\[[A-Z]{2,}(?: [A-Z]+)+\]", shown)
+    if leak: bad(f"draft marker left in the text: {leak.group(0)}")
     # Highlight rule (design lint T18, conv-459): a keyword <mark> keeps the text colour and is marked by an
     # accent underline only — no recolour, no background fill. One rule, identical on every post.
     for rule in re.findall(r"(?:^|[\s}])(?:\.prose\s+)?mark\s*\{([^}]*)\}", html):

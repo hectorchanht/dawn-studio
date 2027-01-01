@@ -130,6 +130,12 @@ class BlogSeamGate(GateCase):
         self.write(rel, text)
         self.assertFailsWith(rel, "twitter:card summary_large_image missing")
 
+    def test_leaked_draft_marker_fails(self):
+        rel, _ = first_post(self)
+        text = self.read(rel)
+        self.write(rel, text.replace("</article>", "<p>**[CORE PHRASE]**\nA line.</p></article>", 1))
+        self.assertFailsWith(rel, "draft marker left in the text")
+
 
 class MediaCardGate(GateCase):
     gate = "check-media-card.py"
