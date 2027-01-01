@@ -1,5 +1,5 @@
 {
-  "_note": "Dawn Offline roster, read by fleet-check.mjs. adopted: opens with the network cut (own: its own service worker). stated: needs a network by nature, with the reason. pending: does not open offline yet. pending only shrinks: a product that opens now fails as STALE.",
+  "_note": "Dawn Offline roster, read by fleet-check.mjs. adopted: opens with the network cut (own: its own service worker; share: its lists are live, so it may show less text offline). stated: needs a network by nature, with the reason. pending: does not open offline yet. pending only shrinks: a product that opens now fails as STALE.",
   "adopted": {
     "openmusic": {
       "own": true
@@ -37,13 +37,14 @@
     "openshort": {},
     "openstory": {},
     "opent1": {},
-    "openvehicle": {}
+    "openvehicle": {},
+    "openai": {},
+    "openlove": {},
+    "openmovies": {
+      "share": 0.3
+    },
+    "openq": {}
   },
   "stated": {},
-  "pending": {
-    "openai": "measured 2027-01-01: does not open offline; not adopted yet",
-    "openlove": "measured 2027-01-01: does not open offline; not adopted yet",
-    "openmovies": "measured 2027-01-01: does not open offline; not adopted yet",
-    "openq": "measured 2027-01-01: does not open offline; not adopted yet"
-  }
+  "pending": {}
 }
