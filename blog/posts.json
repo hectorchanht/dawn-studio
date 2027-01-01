@@ -1,6 +1,63 @@
 {
   "posts": [
     {
+      "slug": "offline-is-a-right",
+      "date": "2027-01-01",
+      "lastmod": "2027-01-01",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "Offline is a right",
+        "yue": "離線係一種權利",
+        "cmn": "離線是一種權利",
+        "cmns": "离线是一种权利"
+      },
+      "summary": {
+        "en": "Only offline means it is yours. Our rule: store it on the user's device, or state the reason — and an honest count of where we keep it and where we don't yet.",
+        "yue": "Only offline means it is yours. 我哋條規則：存喺用戶部機度，否則講出原因 — 連埋今日做到幾多、仲有邊度未做到。",
+        "cmn": "Only offline means it is yours. 我們的規則：存在使用者的裝置上，否則說出原因 — 包括今天做到多少，還有哪裡沒做到。",
+        "cmns": "Only offline means it is yours. 我们的规则：存在用户的设备上，否则说出原因 — 包括今天做到多少，还有哪里没做到。"
+      }
+    },
+    {
+      "slug": "the-revenge-of-the-nam-yeung",
+      "date": "2027-01-01",
+      "lastmod": "2027-01-01",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "The Revenge of the 諗樣",
+        "yue": "諗樣嘅復仇",
+        "cmn": "諗樣的復仇",
+        "cmns": "諗样的复仇"
+      },
+      "summary": {
+        "en": "In the old world, the people who got ahead were the ones who could do and endure. Now it is the 諗樣 — the one who thinks more than he does. Companion to The Scavenger Economy.",
+        "yue": "舊世界入面，行得前嘅係做得到、捱得到嘅人。而家輪到諗樣 — 諗多過做嗰種人。《拾荒經濟》嘅姊妹篇。",
+        "cmn": "舊世界裡，走在前面的是做得到、熬得住的人。現在輪到諗樣 — 想得多、做得少的那種人。《拾荒經濟》的姊妹篇。",
+        "cmns": "旧世界里，走在前面的是做得到、熬得住的人。现在轮到諗样 — 想得多、做得少的那种人。《拾荒经济》的姊妹篇。"
+      }
+    },
+    {
+      "slug": "the-two-minute-window",
+      "date": "2027-01-01",
+      "lastmod": "2027-01-01",
+      "status": "published",
+      "origLang": "en",
+      "title": {
+        "en": "The Two-Minute Window",
+        "yue": "兩分鐘窗口",
+        "cmn": "兩分鐘窗口",
+        "cmns": "两分钟窗口"
+      },
+      "summary": {
+        "en": "A $2,949 iPhone listed for $1,150. A seller who looks at his phone for two minutes a day. Secure first, verify in parallel.",
+        "yue": "一部 $2,949 嘅 iPhone 掛 $1,150。賣家一日只睇兩分鐘電話。先鎖定，同步查證。",
+        "cmn": "一部 $2,949 的 iPhone 掛 $1,150。賣家一天只看兩分鐘電話。先鎖定，同步查證。",
+        "cmns": "一部 $2,949 的 iPhone 挂 $1,150。卖家一天只看两分钟电话。先锁定，同步查证。"
+      }
+    },
+    {
       "slug": "human-ai-symbiosis",
       "date": "2026-11-22",
       "lastmod": "2026-11-22",

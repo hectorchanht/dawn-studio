@@ -1,0 +1,614 @@
+<!doctype html>
+<html data-theme="dark" lang="en" data-title-en="Offline is a right — Dawn Studio" data-title-yue="離線係一種權利 — Dawn Studio" data-title-cmn="離線是一種權利 — Dawn Studio" data-title-cmns="离线是一种权利 — Dawn Studio">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0d0e10" />
+  <script data-theme-init>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#0d0e10","light":"#f7f8f5"}[t]||{"dark":"#0d0e10","light":"#f7f8f5"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
+  <script type="module" src="/lib/dawn-theme/v1/switch.js"></script>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <title>Offline is a right — Dawn Studio</title>
+  <meta name="description" content="Only offline means it is yours. Our rule: store it on the user's device, or state the reason — and an honest count of where we keep it and where we don't yet." />
+  <link rel="canonical" href="https://dawnstudio.app/blog/offline-is-a-right" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Dawn Studio" />
+  <meta property="og:title" content="Offline is a right" />
+  <meta property="og:description" content="Only offline means it is yours. Our rule: store it on the user's device, or state the reason — and an honest count of where we keep it and where we don't yet." />
+  <meta property="og:url" content="https://dawnstudio.app/blog/offline-is-a-right" />
+  <meta property="og:image" content="https://dawnstudio.app/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Offline is a right · Dawn Studio" />
+  <meta property="article:published_time" content="2027-01-01" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Offline is a right" />
+  <meta name="twitter:description" content="Only offline means it is yours. Our rule: store it on the user's device, or state the reason — and an honest count of where we keep it and where we don't yet." />
+  <meta name="twitter:image" content="https://dawnstudio.app/og.png" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/buttons.css">
+  <style>
+    :root { color-scheme: light; --bg: #f7f8f5; --surface: #fdfdfa; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --theme: #E8590C; --theme-text: #B34700; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-theme="dark"] { color-scheme: dark; --theme-text: #FF9A52; --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
+    main { width: min(100% - 32px, 860px); margin-inline: auto; padding-block: 48px 80px; }
+    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1; letter-spacing: -.05em; margin: 0 0 14px; text-wrap: balance; }
+    a { color: var(--ink); transition: color .3s var(--ease); }
+    a:hover { color: var(--theme-text); }
+    :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
+    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-block: 10px 2px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
+    .topnav a:hover { color: var(--theme-text); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    footer p { margin: 0; color: var(--muted); }
+    footer a { font-weight: 600; text-decoration: none; color: var(--muted); display: inline-block; padding-block: 10px; }
+    footer a:hover { color: var(--theme-text); }
+    .kicker { font: 500 .78rem/1.3 "IBM Plex Mono", monospace; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; margin: 0 0 12px; }
+    .prose { max-width: 680px; font-size: 1.05rem; line-height: 1.75; }
+    .prose p { margin: 0 0 1.4em; text-wrap: pretty; }
+    .prose h2 { font-size: 1.55rem; line-height: 1.2; letter-spacing: -.02em; margin: 2.2em 0 .6em; text-wrap: balance; }
+    .prose a { text-decoration: underline; text-underline-offset: 3px; }
+    .prose blockquote { border-left: 3px solid var(--theme); padding-left: 1.25rem; margin: 2rem 0; }
+    .prose mark { background: none; color: inherit; font-weight: 700; font-style: normal; text-decoration: underline; text-decoration-color: var(--theme); text-decoration-thickness: .14em; text-underline-offset: .2em; text-decoration-skip-ink: none; }
+    .prose .core-phrase { font-size: 1.18em; line-height: 1.6; font-weight: 700; }
+    .prose ul { padding-left: 1.2em; margin: 0 0 1.4em; }
+    .prose li { margin: 0 0 .6em; }
+    .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+    .photo { margin: 2rem 0; }
+    .photo img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
+    .photo figcaption { margin-top: .75rem; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+    .lang-switch { --lang-weight: 600; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+    [hidden] { display: none !important; }
+    html[lang^="zh"] h1 { letter-spacing: -.01em; line-height: 1.15; }
+    html[lang^="zh"] .prose h2 { letter-spacing: 0; }
+  
+    /* Medium-style centered reading layout + image caps (2026-11-24) */
+    main { width: min(100% - 40px, 860px); }
+    article { max-width: 680px; margin-inline: auto; }
+    h1 { font-size: clamp(2rem, 6vw, 2.625rem); line-height: 1.15; letter-spacing: -.02em; }
+    html[lang^="zh"] h1 { letter-spacing: -.01em; }
+    .prose { font-family: Georgia, "Times New Roman", "Noto Serif TC", serif; font-size: 1.25rem; line-height: 1.7; letter-spacing: -.003em; max-width: none; }
+    .prose table, .chart { font-family: "Manrope", "Noto Sans TC", sans-serif; }
+    .photo img { display: block; max-width: 100%; height: auto; max-height: 480px; object-fit: contain; margin-inline: auto; }
+    .prose > figure.photo:first-of-type img { width: 100%; object-fit: cover; }
+    .photo figcaption { text-align: center; }
+    @media (max-width: 640px) {
+      .prose { font-size: 1.125rem; }
+      .photo img { max-height: 300px; }
+    }
+  
+.lang-switch{flex-wrap:wrap;row-gap:3px}
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+<!--dawn-chrome:style-->
+<style data-dawn-chrome="style" data-v="1">
+header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:14px var(--dawn-pad,20px);background:var(--dawn-bg,transparent);color:inherit;font:inherit;border:0;flex:none}
+header.dawn-header[data-dawn-chrome]{--logo-max:40px;margin-bottom:var(--dawn-gap,0);border-bottom:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent))}
+header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+.dawn-header__inner,.dawn-footer__inner{max-width:var(--dawn-max,1080px);margin:0 auto}
+.dawn-header__inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;min-height:44px}
+.dawn-header[data-dawn-chrome] .dawn-header__brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.dawn-header__brand img{height:var(--logo-max);width:auto;max-width:none;object-fit:contain;border-radius:8px;flex:none}
+.dawn-header__nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;padding-block:12px}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a:hover,.dawn-header[data-dawn-chrome] .dawn-header__nav a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-header__actions{display:flex;align-items:center;gap:8px}
+@media (max-width:640px){.dawn-header__nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bottom:40px;border-top:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent));font-size:.875rem;line-height:1.6}
+.dawn-footer__inner{display:flex;flex-direction:column;gap:10px}
+.dawn-footer[data-dawn-chrome] p{margin:0;color:inherit}
+.dawn-footer__links,.dawn-footer__fleet{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}
+.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none;display:inline-block;padding-block:10px}
+.dawn-footer[data-dawn-chrome] a:hover,.dawn-footer[data-dawn-chrome] a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-footer[data-dawn-chrome] .dawn-footer__fleet a:first-child{font-weight:700;opacity:.9}
+.dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
+</style>
+<!--/dawn-chrome:style-->
+  <script src="/lib/dawn-lang/v1/dawn-lang.js" data-langs="en,yue,cmn,cmns"></script>
+</head>
+<body>
+  <main>
+    <!--dawn-chrome:header-->
+<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--theme-text);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line);--dawn-gap:40px">
+  <div class="dawn-header__inner">
+    <a class="dawn-header__brand" href="/" aria-label="Dawn Studio home"><img src="/logo.png" alt="" width="40" height="40"><span>Dawn Studio</span></a>
+    <nav class="dawn-header__nav" aria-label="Dawn Studio"><a href="/games">Games</a><a href="/apps">Apps</a><a href="/jadefall">JadeFall</a><a href="/open">Open Series</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a></nav>
+    <div class="dawn-header__actions"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="yue" aria-pressed="false">粵語</button><button type="button" data-lang="cmn" aria-pressed="false">普通話（繁）</button><button type="button" data-lang="cmns" aria-pressed="false">普通話（簡）</button></div><button type="button" class="theme-switch" data-theme-switch aria-label="Light or dark theme · 淺色或深色"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
+  </div>
+</header>
+<!--/dawn-chrome:header-->
+    <article>
+      <p class="kicker"><time datetime="2027-01-01"><span class="i18n-en">Jan 1, 2027</span><span class="i18n-yue" hidden>2027 年 1 月 1 日</span><span class="i18n-cmn" hidden>2027 年 1 月 1 日</span><span class="i18n-cmns" hidden>2027 年 1 月 1 日</span></time></p>
+      <h1 class="i18n-en">Offline is a right</h1>
+      <h1 class="i18n-yue" hidden>離線係一種權利</h1>
+      <h1 class="i18n-cmn" hidden>離線是一種權利</h1>
+      <h1 class="i18n-cmns" hidden>离线是一种权利</h1>
+      <div class="prose i18n-en">
+        <p>You know the feeling of walking into a library: shelves on every side, no book asks you to log in, and none of them disappears when the network drops. You take one down, read, put it back, and it is still there tomorrow.</p>
+        <p>We want that feeling back, inside everyone's own device.</p>
+        <h2>The question: where do your most precious things live?</h2>
+        <p>On the night OpenSchool was founded we were putting together the first batch of canon. Then came a simple wish: to have all of it stored offline on an iPad, there to pick up at any time, because this was the material that person treasured most. And a belief that every future Open user would feel the same.</p>
+        <p>That wish became one of Dawn's gold rules.</p>
+        <h2>The rule: store it on the user's device, or state the reason</h2>
+        <p><strong>Anything that can be stored on the device and is worth storing must be stored. If it isn't, there has to be a real reason, stated.</strong></p>
+        <p>The default is "store". The only alternative is a reason you can say out loud — licensing forbids it, or the data changes every minute. Quietly shipping online-only is not a reason.</p>
+        <h2>Offline is not a reduced mode</h2>
+        <p>Many apps have an "offline mode" that opens and then does nothing. We don't count that.</p>
+        <p>Our bar is OpenMusic's local play: no network, only the songs you downloaded, and you can still search them, pick one and play it. Offline means <strong>full function</strong>, not a "check your connection" screen.</p>
+        <h2>How far we have got</h2>
+        <ul>
+          <li><strong>OpenMusic opens with no network.</strong> Downloaded songs still play. A song's confirmed record has no expiry date, and the app never clears the record of a downloaded song to save space.</li>
+          <li><strong>What you write in a Space stays on your device.</strong> Today the Spaces in OpenBible, OpenHealth and OpenInsurance keep your notes and ticks in your own browser only, and you can export them to a file you keep.</li>
+          <li><strong>Not there yet:</strong> after one visit, OpenSchool and twelve of its sister sites now open with no connection. 25 other Open products still do not. By our own rule that is a bug, and it stays written here until it is fixed. (One visit with a network is needed first, and Safari may clear a site nobody opened for 7 days unless it is on the Home Screen.)</li>
+        </ul>
+        <h2>Why a right, not a feature</h2>
+        <p>A light that depends on someone else's network can be switched off by someone else. A light that sits on your own device can't be switched off by anyone.</p>
+        <p>Companies close, servers start charging, accounts get suspended. Knowledge that is already in your hands should be yours. We don't think that is a selling point; it is what users were owed all along — so we call it a right.</p>
+        <h2>How we hold ourselves to it</h2>
+        <p>For every product we have to answer one question: <strong>can this live on the user's device?</strong> If yes, store it. If not, say why.</p>
+        <p>If you find something in a Dawn product that stops working offline and we never said why — that is our bug, not your problem.</p>
+        <p><strong>Only offline means it is yours.</strong></p>
+        <p class="kicker">— Dawn Studio</p>
+      </div>
+      <div class="prose i18n-yue" hidden>
+        <p>有一種感覺，好多人都試過：行入一間圖書館，四面都係書，冇一本要你登入，冇一本會因為網絡斷咗而消失。你攞起就睇，睇完放返低，聽日返嚟佢仲喺度。</p>
+        <p>我哋想將呢種感覺，放返入每個人自己嘅裝置。</p>
+        <h2>一個問題：最珍貴嘅嘢，放喺邊？</h2>
+        <p>開 OpenSchool 嗰晚，我哋整理緊第一批 canon。整完之後，有人講咗一個好簡單嘅願望：將呢啲資料全部離線放喺部 iPad 度，幾時攞上手都見到，因為呢啲係佢最珍貴、最想見到嘅嘢。佢仲相信，將來每一個用 Open 嘅人，感覺都係一樣。</p>
+        <p>就係呢個願望，成為咗 Dawn 嘅金律。</p>
+        <h2>規則：存喺用戶部機度，否則講出原因</h2>
+        <p><strong>凡係可以存喺裝置、又值得存嘅嘢，就一定要存。唔存，就要講出一個真嘅原因。</strong></p>
+        <p>預設係「存」。唯一嘅例外，係一個講得出口嘅原因 — 例如版權唔畀、或者份資料每分鐘都變。「靜靜雞淨係得 online 版」，唔算原因。</p>
+        <h2>離線唔係「減配版」</h2>
+        <p>好多 app 都有所謂「離線模式」：可以打開，但乜都做唔到。我哋唔計呢種。</p>
+        <p>我哋嘅標準係 OpenMusic 嘅本地播放：冇網絡，淨係得你下載咗嘅歌，但照樣搜尋到、揀到、播到。離線要係<strong>完整功能</strong>，唔係一個「請檢查網絡連線」嘅畫面。</p>
+        <h2>今日做到幾多</h2>
+        <ul>
+          <li><strong>OpenMusic 斷網都開得。</strong> 下載咗嘅歌照播；一首歌確認咗嘅記錄冇到期日，下載咗嘅歌，個 app 唔會為咗慳位而清走份記錄。</li>
+          <li><strong>你喺 Space 寫嘅嘢，留喺你部機。</strong> 而家 OpenBible、OpenHealth 同 OpenInsurance 嘅 Space，筆記同剔選都只存喺你個瀏覽器，仲可以匯出成一個檔案自己保管。</li>
+          <li><strong>仲未做到：</strong> OpenSchool 同另外十二個姊妹站，去過一次之後，斷網都開得。仲有 25 個 Open 產品未做到。按我哋自己條規則，呢個係一個 bug，我哋寫喺度，直到修好為止。（第一次要有網絡先去到；Safari 可能會清走七日冇開過嘅站，除非佢喺主畫面。）</li>
+        </ul>
+        <h2>點解係「權利」，唔係「功能」</h2>
+        <p>靠人哋網絡先著嘅燈，人哋熄得返。坐喺你自己部機入面嘅燈，冇人熄得到。</p>
+        <p>一間公司可以倒閉，一個伺服器可以收費，一個帳號可以被停。但已經喺你手上嘅知識，應該係你嘅。我哋覺得，呢個唔係一個賣點，而係用戶本來就應該有嘅嘢 — 所以我哋叫佢做權利。</p>
+        <h2>我哋點樣守</h2>
+        <p>對每一樣產品，我哋要答同一條問題：<strong>呢樣嘢可唔可以存喺用戶部機度？</strong> 可以，就存；唔可以，就講明原因。</p>
+        <p>如果你喺 Dawn 嘅產品見到一樣嘢斷網就用唔到，而我哋冇講原因 — 嗰個係我哋嘅 bug，唔係你嘅問題。</p>
+        <p><strong>Only offline means it is yours.</strong></p>
+        <p class="kicker">— Dawn Studio</p>
+      </div>
+      <div class="prose i18n-cmn" hidden>
+        <p>有一種感覺，很多人都有過：走進一間圖書館，四面都是書，沒有一本要你登入，也沒有一本會因為網路斷了而消失。你拿起來就讀，讀完放回去，明天再來它還在那裡。</p>
+        <p>我們想把這種感覺，放回每個人自己的裝置裡。</p>
+        <h2>一個問題：最珍貴的東西，放在哪裡？</h2>
+        <p>創立 OpenSchool 的那一晚，我們正在整理第一批 canon。整理完之後，有人說了一個很簡單的願望：把這些資料全部離線放進 iPad，隨時拿起來都看得到，因為這是他們最珍惜、最想看到的東西。他們也相信，將來每一個使用 Open 的人，感受都會一樣。</p>
+        <p>就是這個願望，成了 Dawn 的金律。</p>
+        <h2>規則：存在使用者的裝置上，否則說出原因</h2>
+        <p><strong>凡是可以存在裝置上、又值得存的東西，就一定要存。不存，就要說出一個真正的原因。</strong></p>
+        <p>預設是「存」。唯一的例外，是一個說得出口的原因 — 例如版權不允許，或者資料每分鐘都在變。「悄悄地只做 online 版」，不算原因。</p>
+        <h2>離線不是「縮水版」</h2>
+        <p>很多 app 都有所謂的「離線模式」：打得開，但什麼都做不了。我們不算這種。</p>
+        <p>我們的標準是 OpenMusic 的本機播放：沒有網路，只有你下載過的歌，但一樣搜尋得到、選得到、播得出來。離線要有<strong>完整功能</strong>，而不是一個「請檢查網路連線」的畫面。</p>
+        <h2>今天做到多少</h2>
+        <ul>
+          <li><strong>OpenMusic 斷網也打得開。</strong> 下載過的歌照樣播放；一首歌確認過的記錄沒有到期日，app 也不會為了節省空間而清掉已下載歌曲的記錄。</li>
+          <li><strong>你在 Space 寫下的東西，留在你的裝置上。</strong> 目前 OpenBible、OpenHealth 和 OpenInsurance 的 Space，筆記和勾選都只存在你的瀏覽器裡，還可以匯出成一個檔案自己保管。</li>
+          <li><strong>還沒做到：</strong> OpenSchool 和另外十二個姊妹站，去過一次之後，斷網也打得開。還有 25 個 Open 產品沒做到。按照我們自己的規則，這是一個 bug，我們把它寫在這裡，直到修好為止。（第一次需要有網路才能去；Safari 可能會清除七天沒開過的站，除非它在主畫面。）</li>
+        </ul>
+        <h2>為什麼是「權利」，不是「功能」</h2>
+        <p>靠別人的網路才亮的燈，別人也關得掉。放在你自己裝置裡的燈，沒有人關得掉。</p>
+        <p>公司可能倒閉，伺服器可能開始收費，帳號可能被停用。但已經在你手上的知識，應該是你的。我們認為這不是賣點，而是使用者本來就應該擁有的東西 — 所以我們稱它為權利。</p>
+        <h2>我們怎麼守住它</h2>
+        <p>對每一項產品，我們都要回答同一個問題：<strong>這個東西可以存在使用者的裝置上嗎？</strong> 可以，就存；不可以，就說明原因。</p>
+        <p>如果你在 Dawn 的產品裡發現有東西斷網就不能用，而我們沒有說明原因 — 那是我們的 bug，不是你的問題。</p>
+        <p><strong>Only offline means it is yours.</strong></p>
+        <p class="kicker">— Dawn Studio</p>
+      </div>
+      <div class="prose i18n-cmns" hidden>
+        <p>有一种感觉，很多人都有过：走进一间图书馆，四面都是书，没有一本要你登录，也没有一本会因为网络断了而消失。你拿起来就读，读完放回去，明天再来它还在那里。</p>
+        <p>我们想把这种感觉，放回每个人自己的设备里。</p>
+        <h2>一个问题：最珍贵的东西，放在哪里？</h2>
+        <p>创立 OpenSchool 的那一晚，我们正在整理第一批 canon。整理完之后，有人说了一个很简单的愿望：把这些资料全部离线放进 iPad，随时拿起来都看得到，因为这是他们最珍惜、最想看到的东西。他们也相信，将来每一个使用 Open 的人，感受都会一样。</p>
+        <p>就是这个愿望，成了 Dawn 的金律。</p>
+        <h2>规则：存在用户的设备上，否则说出原因</h2>
+        <p><strong>凡是可以存在设备上、又值得存的东西，就一定要存。不存，就要说出一个真正的原因。</strong></p>
+        <p>默认是「存」。唯一的例外，是一个说得出口的原因 — 例如版权不允许，或者资料每分钟都在变。「悄悄地只做 online 版」，不算原因。</p>
+        <h2>离线不是「缩水版」</h2>
+        <p>很多 app 都有所谓的「离线模式」：打得开，但什么都做不了。我们不算这种。</p>
+        <p>我们的标准是 OpenMusic 的本地播放：没有网络，只有你下载过的歌，但一样搜索得到、选得到、播得出来。离线要有<strong>完整功能</strong>，而不是一个「请检查网络连接」的画面。</p>
+        <h2>今天做到多少</h2>
+        <ul>
+          <li><strong>OpenMusic 断网也打得开。</strong> 下载过的歌照样播放；一首歌确认过的记录没有到期日，app 也不会为了节省空间而清掉已下载歌曲的记录。</li>
+          <li><strong>你在 Space 写下的东西，留在你的设备上。</strong> 目前 OpenBible、OpenHealth 和 OpenInsurance 的 Space，笔记和勾选都只存在你的浏览器里，还可以导出成一个文件自己保管。</li>
+          <li><strong>还没做到：</strong> OpenSchool 和另外十二个姊妹站，去过一次之后，断网也打得开。还有 25 个 Open 产品没做到。按照我们自己的规则，这是一个 bug，我们把它写在这里，直到修好为止。（第一次需要有网络才能去；Safari 可能会清除七天没开过的站，除非它在主画面。）</li>
+        </ul>
+        <h2>为什么是「权利」，不是「功能」</h2>
+        <p>靠别人的网络才亮的灯，别人也关得掉。放在你自己设备里的灯，没有人关得掉。</p>
+        <p>公司可能倒闭，服务器可能开始收费，账号可能被停用。但已经在你手上的知识，应该是你的。我们认为这不是卖点，而是用户本来就应该拥有的东西 — 所以我们称它为权利。</p>
+        <h2>我们怎么守住它</h2>
+        <p>对每一项产品，我们都要回答同一个问题：<strong>这个东西可以存在用户的设备上吗？</strong> 可以，就存；不可以，就说明原因。</p>
+        <p>如果你在 Dawn 的产品里发现有东西断网就不能用，而我们没有说明原因 — 那是我们的 bug，不是你的问题。</p>
+        <p><strong>Only offline means it is yours.</strong></p>
+        <p class="kicker">— Dawn Studio</p>
+      </div>
+    </article>
+    <!--dawn-chrome:footer-->
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--theme-text);--dawn-max:none;--dawn-pad:0;--dawn-line:var(--line);--dawn-gap:40px">
+  <div class="dawn-footer__inner">
+    <p class="dawn-footer__product"><strong>Dawn Studio</strong> · Small tools. Real life.</p>
+    <nav class="dawn-footer__links" aria-label="Dawn Studio"><a href="/jadefall">JadeFall</a><a href="/treasures">Treasures</a><a href="/examples">Examples</a><a href="/pricing">Pricing</a><a href="/canon">Canon</a></nav>
+    <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
+    <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
+  </div>
+</footer>
+<!--/dawn-chrome:footer-->
+  </main>
+  <script src="/blog/lang.js"></script>
+<!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->
+<script>
+/* Dawn Game Analytics — shared fleet module (SINGLE SOURCE, do not fork per game).
+ * Canonical source: github.com/hectorchanht/dawn-analytics browser/dawn-analytics.js
+ * (inline THIS file byte-for-byte; `node scripts/check-inline.mjs <file>` proves a copy is current).
+ * Standard: ~/workspace/dawn-game-analytics-standard.md (v1.1)
+ * Design: hand-rolled PostHog capture-API client. No autocapture, no session
+ * recording, no person profiles, no cookies. Anonymous UUID only.
+ * Pseudonymous guardrails (Hector 2026-11-20 ruling, v1.2.0), pinned by
+ * test/browser-guardrails.test.ts in the canonical repo:
+ *   - the ID is a random UUID, never bound to an account: there is no
+ *     identify, every event sets $process_person_profile:false, and caller
+ *     props starting with '$' are dropped (no $set / $identify smuggling);
+ *   - no IP stored: every event carries $ip:'0.0.0.0' + $geoip_disable:true,
+ *     so PostHog ingestion never writes the request IP into the event;
+ *   - resettable: DA.resetId() swaps in a fresh random ID (a new person);
+ *   - opt-out (DA.setOptOut) and Do-Not-Track stop collection entirely.
+ * Client error capture (v1.3.0, on by default, opt out per product with
+ * DA.init({ errors: false })): uncaught errors and unhandled promise
+ * rejections each become ONE `error` event — error_kind, message, source
+ * file, line, col, page path. No stack; quoted text, e-mail addresses, long
+ * numbers and URL queries are stripped from the message; paths carry no
+ * query or fragment. At most 5 per page load, the same error once. Pinned by
+ * test/browser-errors.test.ts. Listeners are added, never assigned, so a
+ * product's own window.onerror keeps working.
+ * If PH_KEY is empty the module is a silent no-op (games must never break
+ * because analytics is unconfigured or blocked).
+ *
+ * Usage per product (inline this file, then):
+ *   DA.init({ game: 'nighthunt', version: 'nighthunt-v6-...' });
+ *   DA.track('milestone', { milestone_id: 'first_kill' });
+ * The `game` property is the fleet-wide PRODUCT SLUG carrier (historical name,
+ * kept so games/apps/sites share one field — do not rename). Apps and sites
+ * pass type: DA.init({ game: 'openmusic', type: 'app', version: '...' });
+ * type is 'game' (default) | 'app' | 'site', emitted as `product_type`.
+ * Settings opt-out toggle must call DA.setOptOut(true/false).
+ */
+(function () {
+  'use strict';
+
+  /* ===== CONFIG — the ONLY lines that change per rollout ===== */
+  var PH_KEY = 'phc_Dn2EebGR8eVrLKfQwArtfwxE4cUKQq2NPhwMRph4LqUf'; // PostHog project API key (public client key, phc_...). Empty = inert. Filled 2026-11-30 (Default project 657661, US cloud).
+  var PH_HOST = 'https://us.i.posthog.com'; // Confirm region at key pickup: US cloud = us.i.posthog.com, EU cloud = eu.i.posthog.com.
+  /* ============================================================ */
+
+  var LS_ANON = 'dawn-anon-id';
+  var LS_OFF = 'dawn-analytics-off';
+  var LS_LAST = 'dawn-last-visit';
+
+  var state = {
+    inited: false,
+    enabled: false,
+    game: '',
+    type: 'game',
+    version: '',
+    sessionId: '',
+    startedAt: 0,
+    anonId: '',
+    isReturning: false,
+    queue: [],
+    timer: null,
+    errorsSent: 0,
+    errorSeen: {}
+  };
+
+  var MAX_ERRORS = 5; // error events per page load
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0, v = c === 'x' ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
+  }
+
+  function optedOut() {
+    if (lsGet(LS_OFF) === '1') return true;
+    try { if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return true; } catch (e) {}
+    return false;
+  }
+
+  function platform() {
+    var w = window.innerWidth || 0;
+    if (w <= 640) return 'mobile';
+    if (w <= 1024) return 'tablet';
+    return 'desktop';
+  }
+
+  function bucket(sec) {
+    if (sec < 60) return '<60';
+    if (sec < 300) return '60-300';
+    if (sec < 900) return '300-900';
+    return '>900';
+  }
+
+  function baseProps() {
+    return {
+      game: state.game,
+      product_type: state.type,
+      game_version: state.version,
+      lang: (document.documentElement && document.documentElement.lang) || '',
+      session_id: state.sessionId,
+      is_returning: state.isReturning,
+      platform: platform(),
+      $lib: 'dawn-analytics',
+      $lib_version: '1.3.0',
+      // Guardrails — see header. A non-empty $ip is kept by PostHog ingestion
+      // instead of the request IP (null/'' would be overwritten).
+      $ip: '0.0.0.0',
+      $geoip_disable: true,
+      $process_person_profile: false
+    };
+  }
+
+  // Caller props may never set PostHog reserved ($-prefixed) keys: that is how
+  // an IP, a person property or an identify could be smuggled in.
+  function mergeProps(p, props) {
+    if (props) for (var k in props) {
+      if (Object.prototype.hasOwnProperty.call(props, k) && k.charAt(0) !== '$') p[k] = props[k];
+    }
+    return p;
+  }
+
+  function send(events) {
+    if (!events.length) return;
+    var payload = JSON.stringify({
+      api_key: PH_KEY,
+      batch: events.map(function (e) {
+        return {
+          event: e.event,
+          distinct_id: state.anonId,
+          properties: e.properties,
+          timestamp: e.timestamp
+        };
+      })
+    });
+    var url = PH_HOST + '/batch/';
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([payload], { type: 'application/json' });
+        if (navigator.sendBeacon(url, blob)) return;
+      }
+    } catch (e) {}
+    try {
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function flush() {
+    if (!state.enabled || !state.queue.length) return;
+    var evts = state.queue.slice();
+    state.queue.length = 0;
+    send(evts);
+  }
+
+  function track(event, props) {
+    if (!state.inited) return;
+    if (optedOut()) { state.enabled = false; return; }
+    if (!state.enabled) return;
+    var p = mergeProps(baseProps(), props);
+    state.queue.push({ event: event, properties: p, timestamp: new Date().toISOString() });
+    if (state.queue.length >= 10) flush();
+  }
+
+  // ---- client error capture (v1.3.0) ----
+  // No PII: what a user typed reaches error messages through quoted
+  // snippets (JSON.parse, validation), so every quoted run goes; so do
+  // e-mail addresses, numbers of 5+ digits (amounts, ids) and URL queries.
+  function scrub(msg) {
+    return String(msg)
+      .replace(/^Uncaught (\(in promise\) )?/, '')
+      .replace(/"[^"]*"|'[^']*'|`[^`]*`/g, '"..."')
+      .replace(/[^\s@"'`]+@[^\s@"'`]+\.[a-z]{2,}/gi, '[email]')
+      .replace(/(https?:\/\/[^\s?#"'`]*)[?#][^\s"'`]*/gi, '$1')
+      .replace(/\d{5,}/g, '#')
+      .slice(0, 200);
+  }
+
+  // Same-origin file → its path; another origin → origin + path. Never a
+  // query or fragment (tokens live there).
+  function where(url) {
+    if (!url) return '';
+    try {
+      var u = new URL(String(url), location.href);
+      return u.origin === location.origin ? u.pathname : u.origin + u.pathname;
+    } catch (e) { return ''; }
+  }
+
+  function describeReason(r) {
+    if (r instanceof Error || (r && typeof r === 'object' && 'message' in r && 'name' in r)) {
+      return (r.name ? r.name + ': ' : '') + r.message;
+    }
+    if (typeof r === 'string') return r;
+    return 'non-error rejection';
+  }
+
+  function captureError(kind, message, source, line, col) {
+    if (state.errorsSent >= MAX_ERRORS) return;
+    var msg = scrub(message);
+    var src = where(source);
+    var key = kind + '|' + msg + '|' + src + '|' + line;
+    if (state.errorSeen[key]) return;
+    state.errorSeen[key] = 1;
+    state.errorsSent++;
+    track('error', {
+      error_kind: kind,
+      message: msg,
+      source: src,
+      line: typeof line === 'number' ? line : 0,
+      col: typeof col === 'number' ? col : 0,
+      page_path: location.pathname
+    });
+    flush(); // now: the page may be about to die
+  }
+
+  function onError(e) {
+    try {
+      // Script errors are ErrorEvents; a bare Event (a resource that failed
+      // to load, a synthetic dispatch) is not a client JS error.
+      if (!e || typeof e.message !== 'string' || !e.message && !e.error) return;
+      var m = e.error ? describeReason(e.error) : e.message;
+      captureError('error', m, e.filename, e.lineno, e.colno);
+    } catch (x) {}
+  }
+
+  function onRejection(e) {
+    try {
+      var m;
+      try { m = describeReason(e && e.reason); } catch (x) { m = 'unreadable rejection'; }
+      captureError('rejection', m, '', 0, 0);
+    } catch (x) {}
+  }
+
+  function init(opts) {
+    if (state.inited) return;
+    state.inited = true;
+    opts = opts || {};
+    state.game = opts.game || '';
+    state.type = opts.type || 'game';
+    state.version = opts.version || '';
+    if (!PH_KEY) return; // inert until key is configured
+    if (optedOut()) return;
+
+    var prev = lsGet(LS_ANON);
+    state.isReturning = !!prev;
+    state.anonId = prev || uuid();
+    if (!prev) lsSet(LS_ANON, state.anonId);
+
+    var last = parseInt(lsGet(LS_LAST) || '0', 10);
+    var now = Date.now();
+    lsSet(LS_LAST, String(now));
+
+    state.sessionId = uuid();
+    state.startedAt = now;
+    state.enabled = true;
+
+    track('session_start', {});
+    if (state.isReturning && last) {
+      var days = Math.floor((now - last) / 86400000);
+      track('return_visit', { days_since_last: days });
+    }
+
+    state.timer = setInterval(flush, 5000);
+
+    if (opts.errors !== false) {
+      window.addEventListener('error', onError);
+      window.addEventListener('unhandledrejection', onRejection);
+    }
+
+    function endSession() {
+      if (!state.enabled) return;
+      var dur = Math.round((Date.now() - state.startedAt) / 1000);
+      var p = baseProps();
+      p.duration_bucket = bucket(dur);
+      state.queue.push({ event: 'session_end', properties: p, timestamp: new Date().toISOString() });
+      // v1.2.0: flush BEFORE disabling — v1.1.0 disabled first, so flush()
+      // returned early and session_end (plus anything queued) was never sent.
+      flush();
+      state.enabled = false;
+    }
+    window.addEventListener('pagehide', endSession);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') flush();
+    });
+  }
+
+  function setOptOut(off) {
+    if (off) {
+      track('analytics_optout', {}); // last event before shutdown, if enabled
+      flush();
+      state.enabled = false;
+      lsSet(LS_OFF, '1');
+      lsDel(LS_ANON);
+      if (state.timer) clearInterval(state.timer);
+    } else {
+      lsDel(LS_OFF);
+      // Takes effect next session start (init already ran); flag for games to re-init on reload.
+    }
+  }
+
+  // "Reset my anonymous ID": everything after this counts as a NEW person.
+  // Pending events still go out under the old ID first; the old ID is then
+  // never sent again (it was never linked to anything, so nothing to unlink).
+  // Returns the new ID, or '' when collection is off.
+  function resetId() {
+    flush();
+    if (!state.enabled) { lsDel(LS_ANON); return ''; }
+    state.anonId = uuid();
+    lsSet(LS_ANON, state.anonId);
+    state.isReturning = false;
+    state.sessionId = uuid();
+    state.startedAt = Date.now();
+    return state.anonId;
+  }
+
+  window.DA = {
+    init: init,
+    track: track,
+    setOptOut: setOptOut,
+    resetId: resetId,
+    flush: flush,
+    _state: state // exposed for probes/tests only
+  };
+})();
+
+/* Dawn Analytics — landing/site minimal set: pageview + cta_click + outbound */
+(function () {
+  if (!window.DA) return;
+  DA.init({ game: 'dawnstudio', type: 'site', version: 'analytics-v1' });
+  DA.track('pageview', { page: location.pathname });
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el !== document) {
+      if (el.getAttribute && el.getAttribute('data-cta')) {
+        DA.track('cta_click', { cta_id: el.getAttribute('data-cta') });
+        break;
+      }
+      el = el.parentNode;
+    }
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (a) {
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.host && u.host !== location.host) DA.track('outbound', { dest: u.host });
+      } catch (e) {}
+    }
+  }, true);
+})();
+</script>
+
+</body>
+</html>
