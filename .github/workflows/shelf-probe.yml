@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**, lib/dawn-404/**, lib/dawn-publish/**, lib/dawn-lang/**]
+    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**, lib/dawn-404/**, lib/dawn-publish/**, lib/dawn-lang/**, lib/dawn-offline/**]
 
 jobs:
   probe:
@@ -38,3 +38,6 @@ jobs:
       - name: The language follows the visitor through every shelf product (real browser - hop, reload, outbound links)
         if: always()
         run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps --only-shell chromium && node lib/dawn-lang/v1/fleet-check.mjs
+      - name: Every Open product opens with the network cut, or states its reason (real browser; playwright comes from the step above)
+        if: always()
+        run: node lib/dawn-offline/v1/fleet-check.mjs

@@ -1,0 +1,49 @@
+{
+  "_note": "Dawn Offline roster, read by fleet-check.mjs. adopted: opens with the network cut (own: its own service worker). stated: needs a network by nature, with the reason. pending: does not open offline yet. pending only shrinks: a product that opens now fails as STALE.",
+  "adopted": {
+    "openmusic": {
+      "own": true
+    }
+  },
+  "stated": {},
+  "pending": {
+    "openacademy": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openai": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openbible": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "openblog": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openbook": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "opencanon": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openclassics": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "opendefi": "measured 2027-01-01: does not open offline; not adopted yet",
+    "opendo": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openearth": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openfaker": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openfuture": "measured 2027-01-01: does not open offline; not adopted yet",
+    "opengoogle": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openhealth": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "openhistory": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openinsurance": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "openlanguage": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openlaw": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "openlove": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openmath": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "openmetaphysics": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openmirror": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openmovies": "measured 2027-01-01: does not open offline; not adopted yet",
+    "opennews": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openoracle": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openpaper": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "openpodcast": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openq": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openquantum": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "openrent": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openschool": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "opensecret": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "openshort": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openstory": "measured 2027-01-01: does not open offline; not adopted yet",
+    "opent1": "measured 2027-01-01: does not open offline; not adopted yet",
+    "openteacher": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "opentriad": "rollout 2027-01-01, the 13 sites of the first measurement",
+    "openvehicle": "measured 2027-01-01: does not open offline; not adopted yet"
+  }
+}
