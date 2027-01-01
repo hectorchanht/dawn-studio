@@ -79,13 +79,11 @@ class Ci(unittest.TestCase):
         for check in ("check-private-live.mjs", "check-live.mjs --wait", "check-live.mjs --schema"):
             self.assertIn(check, text)
 
-    @drift
     def test_lib_readme_checks_said_to_run_in_dawn_gate_do(self):
         line = next(l for l in read("lib/README.md").splitlines() if l.startswith("Check: "))
         self.assertIn("all run in the dawn-gate workflow", line)
         self.assertEqual([s for s in SCRIPT.findall(line) if s not in workflow("dawn-gate")], [])
 
-    @drift
     def test_every_test_file_runs_in_a_workflow(self):
         ci = "".join(read(f) for f in files(".github/workflows/*.yml"))
         tests = files("test_*.py", "test_*.js", "lib/**/*.test.js", "workers/**/*.test.mjs")
