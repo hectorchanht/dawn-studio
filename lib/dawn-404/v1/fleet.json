@@ -4,7 +4,6 @@
     "huntsteals": "branch dawn-404 ready (404 stub + /app route rewrites); deploys only via workflow_dispatch huntsteals-deploy (wrangler, repo secrets) — not yet run (board todo fleet-real-404-pages-2026-12-10)",
     "jadefall": "live jadefall.dawnstudio.app is an older direct-upload build, not this repo HEAD; deploy path unknown — owner to confirm (board todo fleet-real-404-pages-2026-12-10)",
     "openai": "branch dawn-404 ready (site/404.html); project ships by Pages direct upload — needs a wrangler deploy with the Cloudflare token (board todo fleet-real-404-pages-2026-12-10)",
-    "openlove": "branch dawn-404 ready; project ships by Pages direct upload — needs a wrangler deploy with the Cloudflare token (board todo fleet-real-404-pages-2026-12-10)",
     "openmovies": "branch dawn-404 ready (static/404.html + client-route rewrites); ships by Pages direct upload — needs build + wrangler deploy (board todo fleet-real-404-pages-2026-12-10)",
     "openteacher": "branch dawn-404 ready (public/404.html); ships by Pages direct upload — needs build + wrangler deploy (board todo fleet-real-404-pages-2026-12-10)",
     "zhconvert": "branch dawn-404 ready (public/404.html); ships by Pages direct upload — needs build + wrangler deploy (board todo fleet-real-404-pages-2026-12-10)"
