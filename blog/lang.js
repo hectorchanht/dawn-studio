@@ -3,7 +3,7 @@
    Shares the homepage's localStorage key ("dawn-lang") so a visitor's
    choice carries across the whole site; the 粵語 stop persists as the
    legacy value "zh" (the homepage's 繁中) and maps back to "yue" here.
-   EN is the default and the original text.
+   EN is the default and the original text. ?lang= wins over the saved choice (lib/dawn-lang).
    The 粵語 blocks are written Cantonese (Traditional). The 普通話 blocks
    are authored written Mandarin in Taiwanese 國語 register (Traditional);
    the 普通話（簡） blocks were generated from them at build time with
@@ -26,7 +26,7 @@
     try { localStorage.setItem("dawn-lang", lang === "yue" ? "zh" : lang); } catch (e) {}
   }
   var saved = "en";
-  try { saved = localStorage.getItem("dawn-lang") || "en"; } catch (e) {}
+  try { saved = (typeof DawnLang === "object" ? DawnLang.pick(LANGS) : localStorage.getItem("dawn-lang")) || "en"; } catch (e) {}
   if (saved === "zh") saved = "yue";
   if (LANGS.indexOf(saved) < 0) saved = "en";
   document.querySelectorAll("[data-lang]").forEach(function (b) {

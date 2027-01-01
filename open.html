@@ -146,6 +146,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 .dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
 </style>
 <!--/dawn-chrome:style-->
+  <script src="/lib/dawn-lang/v1/dawn-lang.js" data-langs="en,zh"></script>
 </head>
 <body>
   <main>
@@ -342,7 +343,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
     });
 
     var savedLang = null;
-    try { savedLang = localStorage.getItem("dawn-lang"); } catch (e) {}
+    try { savedLang = window.DawnLang ? DawnLang.pick(["en", "zh"]) : localStorage.getItem("dawn-lang"); } catch (e) {}
     var startLang = savedLang || (/^zh/i.test(navigator.language || "") ? "zh" : "en");
     if (startLang === "zh") { setLanguage("zh"); } else { render(); }
   </script>

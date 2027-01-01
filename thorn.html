@@ -121,6 +121,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 .dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
 </style>
 <!--/dawn-chrome:style-->
+  <script src="/lib/dawn-lang/v1/dawn-lang.js" data-langs="en,zh"></script>
 </head>
 <body>
   <main>
@@ -332,7 +333,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
     document.querySelectorAll("[data-lang]").forEach(function (b) {
       b.addEventListener("click", function () { var n = b.getAttribute("data-lang"); try { localStorage.setItem("dawn-lang", n); } catch (e) {} setLanguage(n); });
     });
-    var saved = null; try { saved = localStorage.getItem("dawn-lang"); } catch (e) {}
+    var saved = null; try { saved = window.DawnLang ? DawnLang.pick(["en", "zh"]) : localStorage.getItem("dawn-lang"); } catch (e) {}
     setLanguage(saved || (/^zh/i.test(navigator.language || "") ? "zh" : "en"));
     (window.ThornLrc ? window.ThornLrc.load("/thorn/thorn_lrc.wasm") : Promise.reject(new Error("thorn-lrc.js missing")))
       .then(function (e) { engine = e; document.body.setAttribute("data-thorn", "ready"); reparse(); })

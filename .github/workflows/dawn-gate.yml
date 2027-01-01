@@ -70,6 +70,10 @@ jobs:
         run: node lib/dawn-chrome/v1/dawn-chrome.mjs selftest
       - name: Dawn Chrome check (every dawnstudio.app page carries the shared chrome, no hand-rolled header/footer)
         run: node lib/dawn-chrome/v1/dawn-chrome.mjs check .
+      - name: Dawn Lang seam tests (lib/dawn-lang — the language follows the visitor; a dropped language, a lost toggle and a flattened choice each fail)
+        run: node lib/dawn-lang/v1/dawn-lang.test.js
+      - name: Dawn Lang fleet-check selftest (a language lost on the hop, the reload or a link each fail)
+        run: node lib/dawn-lang/v1/fleet-check.mjs --selftest
       - name: Dawn 404 seam tests (lib/dawn-404 — one shared not-found page, HTTP 404 + not_found beacon)
         run: node lib/dawn-404/v1/dawn-404.test.js
       - name: Dawn Publish selftest (lib/dawn-publish — publish an allowlist, never the whole repo; a leak, a lost page and an edited guard each fail)

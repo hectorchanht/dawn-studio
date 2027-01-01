@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**, lib/dawn-404/**, lib/dawn-publish/**]
+    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**, lib/dawn-404/**, lib/dawn-publish/**, lib/dawn-lang/**]
 
 jobs:
   probe:
@@ -35,3 +35,6 @@ jobs:
       - name: No shelf product serves its own repo (README.md, .github/, package.json) - a new site that does goes red here
         if: always()
         run: node lib/dawn-publish/v1/dawn-publish.mjs fleet
+      - name: The language follows the visitor through every shelf product (real browser - hop, reload, outbound links)
+        if: always()
+        run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps --only-shell chromium && node lib/dawn-lang/v1/fleet-check.mjs
