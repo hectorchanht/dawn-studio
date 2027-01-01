@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-title-en="The Two-Minute Window — Dawn Studio" data-title-zh="兩分鐘窗口 — Dawn Studio">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>The Two-Minute Window — Dawn Studio</title>
+  <meta name="description" content="A $2,949 iPhone listed for $1,150, a seller who never replied, and the lesson: secure first, verify in parallel — a price that needs a story is usually the story being sold." />
+  <link rel="canonical" href="https://dawnstudio.app/blog/the-two-minute-window" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Dawn Studio" />
+  <meta property="og:title" content="The Two-Minute Window" />
+  <meta property="og:description" content="A $2,949 iPhone listed for $1,150, a seller who never replied, and the lesson: secure first, verify in parallel." />
+  <meta property="og:url" content="https://dawnstudio.app/blog/the-two-minute-window" />
+  <meta property="og:image" content="https://dawnstudio.app/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Two-Minute Window · Dawn Studio" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f8f5; --surface: #ffffff; --ink: #111214; --muted: #555b62; --line: #c9cdd0; --theme: #E8590C; --tag: #B34700; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0d0e10; --surface: #15171a; --ink: #f4f5ef; --muted: #b5bac0; --line: #383c40; --tag: #FF9A52; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", "Noto Sans TC", sans-serif; font-size: 16px; line-height: 1.55; }
+    main { width: min(100% - 32px, 860px); margin-inline: auto; padding-block: 48px 80px; }
+    h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1; letter-spacing: -.05em; margin: 0 0 14px; text-wrap: balance; }
+    .lede { color: var(--muted); font-size: 1.075rem; margin: 0 0 8px; max-width: 620px; text-wrap: pretty; }
+    a { color: var(--ink); transition: color .3s var(--ease); }
+    a:hover { color: var(--theme); }
+    :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; border-radius: 4px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
+    .back { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .topnav a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    .topnav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--theme); padding-bottom: 2px; }
+    .topnav a:hover { color: var(--theme); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    footer p { margin: 0; color: var(--muted); }
+    footer a { font-weight: 600; text-decoration: none; color: var(--muted); }
+    footer a:hover { color: var(--theme); }
+    .kicker { font: 500 .78rem/1.3 "IBM Plex Mono", monospace; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; margin: 0 0 12px; }
+    .prose { max-width: 680px; font-size: 1.05rem; line-height: 1.75; }
+    .prose p { margin: 0 0 1.4em; text-wrap: pretty; }
+    .prose h2 { font-size: 1.55rem; line-height: 1.2; letter-spacing: -.02em; margin: 2.2em 0 .6em; text-wrap: balance; }
+    .prose h3 { font-size: 1.28rem; line-height: 1.25; letter-spacing: -.01em; margin: 2em 0 .6em; }
+    .prose a { text-decoration: underline; text-underline-offset: 3px; }
+    .prose blockquote { border-left: 3px solid var(--theme); padding-left: 1.25rem; margin: 2rem 0; }
+    .prose mark { background: var(--theme); color: #14100a; padding: .1em .3em; border-radius: 4px; font-weight: 700; font-style: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .prose .core-phrase { font-size: 1.18em; line-height: 1.6; font-weight: 700; }
+    .prose .clarke-quote { font-size: 1.22em; line-height: 1.55; }
+    .prose .clarke-quote p { margin-bottom: .6em; }
+    .prose .clarke-quote cite { display: block; font-size: .78em; font-style: normal; color: var(--muted); }
+    .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .92rem; line-height: 1.45; }
+    .prose th, .prose td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+    .prose th { color: var(--muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+    .prose td:nth-child(2), .prose th:nth-child(2), .prose td:last-child, .prose th:last-child { text-align: right; }
+    .chart { margin: 2rem 0; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+    .chart figcaption { margin-top: 1rem; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+    .ch-months { display: flex; gap: 4px; margin-bottom: 6px; }
+    .ch-month { width: 13px; margin-right: 4px; font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: visible; }
+    .ch-grid { display: flex; gap: 4px; }
+    .ch-week { display: grid; grid-template-rows: repeat(7, 13px); gap: 4px; }
+    .ch-cell { width: 13px; height: 13px; border-radius: 3px; display: inline-block; flex: none; }
+    .ch-future { background: transparent; border: 1px dashed var(--line); }
+    .ch-legend { display: flex; align-items: center; gap: 4px; margin-top: 10px; font-size: .7rem; color: var(--muted); }
+    .ch-total { margin-top: 6px; font-size: .8rem; color: var(--muted); }
+    .bc-wrap { display: flex; align-items: flex-end; gap: 10px; height: 220px; padding-top: 34px; }
+    .bc-bar { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; position: relative; }
+    .bc-fill { width: 100%; max-width: 64px; background: #1f6feb; border-radius: 6px 6px 0 0; min-height: 3px; }
+    .bc-peak .bc-fill { background: var(--theme); }
+    .bc-count { position: absolute; top: 0; font-size: .8rem; font-weight: 700; color: var(--ink); }
+    .bc-day { margin-top: 8px; font-size: .75rem; color: var(--muted); white-space: nowrap; }
+    @media (max-width: 560px) {
+      .chart { padding: 1rem; }
+      .bc-wrap { gap: 4px; }
+      .prose table { display: block; overflow-x: auto; }
+    }
+
+    .lang-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+    .lang-switch button { min-width: 48px; min-height: 34px; padding: 5px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-weight: 600; }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    [hidden] { display: none !important; }
+    html[lang^="zh"] h1 { letter-spacing: -.01em; line-height: 1.15; }
+    html[lang^="zh"] .prose h2 { letter-spacing: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <a class="back" href="/blog">← Blog</a>
+      <nav class="topnav" aria-label="Dawn Studio"><a href="/#apps">Apps</a><a href="/examples">Examples</a><a href="/changelog">Changelog</a></nav>
+    </div>
+    <article>
+      <p class="kicker"><time datetime="2027-01-01">Jan 1, 2027</time></p>
+      <h1>The Two-Minute Window</h1>
+      <div class="prose">
+<p>A $2,949 iPhone listed for $1,150. A seller who looks at his phone for two minutes a day. And the real price of checking everything before you reply.</p>
+<p>The listing was three lines long. iPhone 17 Pro Max. 2TB. Cosmic Orange. Sealed, brand new, unactivated.</p>
+<p>Price: $1,150.</p>
+<p>Apple Canada sells that phone for $2,949. The cheapest Pro Max — a quarter of the storage — is $1,749. This one was listed below the price of the smallest model, in my city, a short drive away. My deal alerts found it because I had set the line long before: any Pro Max under $1,200 gets my attention. This one was not under the line by a little. It was $1,799 under the retail price.</p>
+<h2>The seller is the moat</h2>
+<p>The seller&#x27;s story: a birthday gift, receipt and shopping bag included, being sold for some extra cash before Christmas. Friends with money, a household that does not need the money, and — this is the important part — a seller who has never checked what the phone is worth. Apple&#x27;s own trade-in would have paid him more than $1,150, instantly, no strangers, no messages. He did not check. Checking was beneath the effort.</p>
+<p>He would not ship it. He would not do any legwork. His Kijiji profile said it plainly: reply rate under 75%, average reply time three days or more.</p>
+<p>This is a kind of seller the internet cannot reach. A buyer in another city, another country, can see the same listing I see — the price is public. But the deal is not public. The deal only exists for someone local, who can be standing in front of him, cash ready, inside the short window when he feels like answering. I wrote about this gap before, when I started building HuntSteals: the city hunter and the global hunter are not playing the same game.</p>
+<p>So I messaged him on November 16. Then I waited a day.</p>
+<h2>Two minutes</h2>
+<p>On the evening of November 17, he replied — all at once, the way he does everything. He had not sent me the serial number. He had done something stranger: edited the public listing, from one photo to three, adding a photo of the back of the box — the label with the serial number, both IMEIs and the EID, visible to anyone who opened the ad. Exactly what I had asked for, published to the whole internet instead of sent to one buyer.</p>
+<p>I did what I always do. I checked. My AI read the listing, read the box label character by character, matched both IMEIs against the IMEI check, confirmed the part number — 2TB, Cosmic Orange, the Canadian model, unlocked. All of it checked out. Go, it said. Drive.</p>
+<p>Then the last check came back, the one from Apple&#x27;s own coverage site, and it had a twist in it.</p>
+<h2>Purchased: April 1, 1978</h2>
+<p>That is what Apple says about this phone. Purchased April 1, 1978. Coverage expired April 2, 1978.</p>
+<p>The phone was released in September 2025.</p>
+<p>That 1978 date is a known placeholder. Apple uses it for what the trade calls AS-IS stock: units that went out into the world and came back through the return and trade-in channels, then were sold on with the warranty stripped off. No Apple warranty. No AppleCare+, ever. The phone can be perfect — sealed, genuine, never used. It just has no relationship with Apple anymore.</p>
+<p>I almost found a hole in the seller&#x27;s story, too, re-reading it: a birthday gift received in August, for a phone Apple released on September 19. Then I checked the year. The release was September 2025. The birthday was August 2026 — eleven months later. No hole. Just a check of my own, run carelessly, inventing one.</p>
+<p>My answer took one second. No warranty? Completely acceptable. At $1,150, the warranty is not missing — it is the discount. You do not get $1,799 off <em>and</em> the safety net. You pick one. I picked the discount, and I would self-insure the rest.</p>
+<h2>The window closes</h2>
+<p>Here is the part I keep replaying.</p>
+<p>I watched his messages arrive. Then I talked to my AI — the checking, the coverage result, the 1978 question. A minute. Two minutes. Then I replied to him: e-transfer ready, I can pick up any time, just tell me when and where.</p>
+<p>He had already put his phone down.</p>
+<p>That is his rhythm. He picks the phone up, fires off everything in one burst, and disappears — for hours, for days. My reply was fast by any normal standard. It was not fast enough for a two-minute window that had already closed while I was still verifying.</p>
+<blockquote><p class="core-phrase"><mark>The deal was never about the price. It was about a two-minute window.</mark></p></blockquote>
+<p>Two hours later, the ad was gone. Removed.</p>
+<p>I still do not know what that means. Maybe someone else got there inside a window I missed. Maybe he changed his mind. Maybe he took it down because the phone is spoken for — by me. But my best guess now is simpler, and it is about that label photo: he realised he had put the serial number, both IMEIs and the EID on a public listing, for anyone to copy, and pulled the ad down to stop them circulating. Kijiji does not tell you. The chat thread is still there. My message is still the last one in it.</p>
+<h2>Secure first. Verify in parallel.</h2>
+<p>I built my whole hunting setup on one belief: do the homework first. Set the steal line in advance. Check the serial, check the coverage, check the story — then move.</p>
+<p>This deal taught me the homework has a deadline, and the deadline is not mine. Every check I ran was worth running. The mistake was the order. The checks were standing in front of the reply.</p>
+<p>So the protocol changes, starting now. When a seller like this is live — phone in hand, replying — the first message goes out in seconds: I will take it, money ready, I am coming. One line. The verification runs after that, in parallel, while I drive. If a check fails on the way, I can still walk away at the door. Nothing is paid until the phone is in my hands and switched on. But the window does not wait for my diligence, and a perfect check that finishes after the window closes is worth exactly nothing.</p>
+<p>That, in the end, is what HuntSteals has to be. Not a tool that finds cheap phones — anyone can see a cheap phone. A tool that does all the homework <em>before</em> the window opens, so that when it opens, the only thing left to do is reply.</p>
+<p>As for the phone: I am still waiting for a man who looks at his phone two minutes a day to look at it again.</p>
+<h2>Update — January 1, 2027</h2>
+<p>He never replied. Not that day, not after. The price was fake, and the seller was most likely a scammer — a too-cheap listing, a story that explained the price away, and silence the moment a real buyer said yes at full price, any time, no hassle.</p>
+<p>That changes the lesson, and makes it sharper. The two-minute window was real, but what was inside it was not a deal. Secure first, verify in parallel — and remember that a price that needs a story is usually the story being sold.</p>
+<p>— Hector</p>
+<p>— Hector</p>
+<p><em>Written November 17, 2026. Ending updated January 1, 2027: the seller never replied; the price was fake and he was most likely a scammer.</em></p>
+      </div>
+    </article>
+    <footer><p>© 2027 Dawn Studio</p><a href="/examples">Examples</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a><a href="/privacy.html">Privacy</a><a href="/">Home</a></footer>
+  </main>
+</body>
+</html>
