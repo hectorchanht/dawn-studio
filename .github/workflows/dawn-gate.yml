@@ -155,6 +155,9 @@ jobs:
       - name: Dawn Top Picks shared core (lib/dawn-toppicks — cache tiers, timeouts, last-good, key gate)
         if: always()
         run: node --test lib/dawn-toppicks/v1/dawn-toppicks.test.mjs
+      - name: Dawn Tester core (lib/dawn-tester — hash compare, label, claim and revoke; v1 frozen)
+        if: always()
+        run: node --test lib/dawn-tester/v1/dawn-tester.test.mjs
       - name: Gateway checker, GitHub heatmap, changelog filter
         if: always()
         run: node test_page_scripts.js
