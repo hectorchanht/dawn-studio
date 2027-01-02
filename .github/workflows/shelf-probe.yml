@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-focus-lock/**, lib/dawn-404/**, lib/dawn-publish/**, lib/dawn-lang/**, lib/dawn-offline/**]
+    paths: [products.json, shelf.py, check-jadefall-series.py, lib/dawn-glyph/**, lib/dawn-focus-lock/**, lib/dawn-404/**, lib/dawn-publish/**, lib/dawn-lang/**, lib/dawn-offline/**]
 
 jobs:
   probe:
@@ -29,6 +29,9 @@ jobs:
       - name: Every shelf game with ground rules loads the ONE shared Dawn Map Lib (no private terrain meanings)
         if: always()
         run: node lib/dawn-map/v1/fleet-check.js
+      - name: Every shelf game keeps the numbers and the monster looks it declared in the ONE shared Dawn Glyph Lib
+        if: always()
+        run: node lib/dawn-glyph/v1/fleet-check.js
       - name: Every shelf product answers an unknown path with HTTP 404 + the ONE shared Dawn 404 page
         if: always()
         run: node lib/dawn-404/v1/fleet-check.js

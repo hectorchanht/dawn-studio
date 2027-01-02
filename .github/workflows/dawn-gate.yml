@@ -56,6 +56,10 @@ jobs:
         run: node lib/check-libs.js
       - name: Dawn Glyph seam tests (lib/dawn-glyph — every sign a game uses resolves)
         run: node lib/dawn-glyph/v1/dawn-glyph.test.js
+      - name: Dawn Glyph monster register + Dawn Scale number baseline (a twin id, an unlisted look, an inflated number each fail)
+        run: node lib/dawn-glyph/v1/library.test.js
+      - name: Dawn Glyph fleet-check selftest (an undeclared game, a drifted number, a private copy and an emoji beast each fail)
+        run: node lib/dawn-glyph/v1/fleet-check.js --selftest
       - name: Dawn Map seam tests (lib/dawn-map — a flipped meaning, a number with no icon, a moved seed and a broken template each fail)
         run: node lib/dawn-map/v1/dawn-map.test.js
       - name: Dawn Map fleet-check selftest (a copied lib and private ground rules each fail)
