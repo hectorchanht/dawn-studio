@@ -1,0 +1,9 @@
+{
+  "exempt": {
+    "jadefall": "series hub page (links to the games), no play surface",
+    "nightdetective": "shows terrain-highland as the picture of one clue place; its ground has no rules"
+  },
+  "pending": {
+    "nighthunt": "its seven biomes (TERRAINS / BIOMES in play/nh-a.js, nh-c.js) still carry their own names and emoji icons. The lib has an id for each: wild=grass, swamp, fogwood, frost=ice, thorn, lava, vale. Board todo: nighthunt-dawn-map-lib-biomes-2027-01-01."
+  }
+}

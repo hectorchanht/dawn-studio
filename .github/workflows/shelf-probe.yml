@@ -26,6 +26,9 @@ jobs:
       - name: Every shelf game mounts the ONE shared Dawn Focus Lock (no vendored / private copies)
         if: always()
         run: node lib/dawn-focus-lock/v1/fleet-check.js
+      - name: Every shelf game with ground rules loads the ONE shared Dawn Map Lib (no private terrain meanings)
+        if: always()
+        run: node lib/dawn-map/v1/fleet-check.js
       - name: Every shelf product answers an unknown path with HTTP 404 + the ONE shared Dawn 404 page
         if: always()
         run: node lib/dawn-404/v1/fleet-check.js
