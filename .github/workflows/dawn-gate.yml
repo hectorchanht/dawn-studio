@@ -77,7 +77,7 @@ jobs:
       - name: Dawn Save seam tests (lib/dawn-save — one versioned device save; lost progress, stale tabs and silent storage failure each fail)
         run: node lib/dawn-save/v1/dawn-save.test.js
       - name: Dawn Glyph fleet check, offline half (a private or unregistered game sign fails; the live half runs in shelf-probe)
-        run: node lib/dawn-glyph/v1/fleet-check.js --selftest
+        run: node lib/dawn-glyph/v1/sign-check.js --selftest
       - name: Dawn Teach seam tests (lib/dawn-teach — a step without its event, a lesson shown twice, no printed limit each fail)
         run: node lib/dawn-teach/v1/dawn-teach.test.js
       - name: Dawn Pack seam tests (lib/dawn-pack — a pack given without the unlock, given twice or not saved each fail)
