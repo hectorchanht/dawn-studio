@@ -106,6 +106,13 @@ for token in ("dawnstudio.app/gateway", "dawnstudio.app/canon", "openteacher.daw
     need(token in llms, f"llms.txt: missing {token}")
 need("rebuilt in 7 days" not in llms, "llms.txt: 7 days returned (truth: 6)")
 
+# Cloudflare's edge adds the Web Analytics beacon itself (curl does not see it: it is added for browsers only).
+# A hand-written tag wins over the edge one, posts to cloudflareinsights.com and is refused there by CORS,
+# so the page reports nothing (found on index.html, 2027-01-01).
+for page in sorted(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)):
+    rel = os.path.relpath(page, ROOT)
+    need("static.cloudflareinsights.com" not in read(rel), f"{rel}: remove the hand-written Cloudflare beacon tag, the edge adds it")
+
 if fails:
     print("FAIL site-qa gate:")
     for f in fails: print(" -", f)
