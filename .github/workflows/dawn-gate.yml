@@ -68,6 +68,8 @@ jobs:
         run: node lib/dawn-game-settings/v1/dawn-game-settings.test.js
       - name: Dawn Save seam tests (lib/dawn-save — one versioned device save; lost progress, stale tabs and silent storage failure each fail)
         run: node lib/dawn-save/v1/dawn-save.test.js
+      - name: Dawn Pack seam tests (lib/dawn-pack — a pack given without the unlock, given twice or not saved each fail)
+        run: node lib/dawn-pack/v1/dawn-pack.test.js
       - name: "Dawn Game Chrome seam tests (lib/dawn-game-chrome — Dawn-Design §7: game header + 2-5 one-row footer tabs)"
         run: node lib/dawn-game-chrome/v1/dawn-game-chrome.test.js
       - name: Dawn Chrome seam tests (lib/dawn-chrome — one shared header/footer; drift, hand-rolled chrome and stale fleet entries each fail)
