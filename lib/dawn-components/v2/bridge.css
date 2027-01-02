@@ -1,0 +1,33 @@
+/* Dawn Components — host bridge. Import after tokens.css and the whole kit wears the app's own skin and follows
+   the user's accent live. It reads Astryx names (--color-accent, --color-background-*) first, then the Dawn app
+   names (--color-primary, --color-bg). A name the app does not define falls through to the Dawn palette.
+   Put data-theme="dark|light" on the element that carries the app's tokens (usually <html>). */
+:root, [data-theme], [data-astryx-theme] {
+  --dc-host-bg: var(--color-background-body, var(--color-bg));
+  --dc-host-surface: var(--color-background-surface, var(--color-surface));
+  --dc-host-surface-2: var(--color-background-muted, var(--color-surface-2));
+  --dc-host-card: var(--color-background-card, var(--color-surface));
+  --dc-host-text: var(--color-text-primary, var(--color-text));
+  --dc-host-muted: var(--color-text-secondary, var(--color-text-muted));
+  --dc-host-border: var(--color-border);
+  --dc-host-accent: var(--color-accent, var(--color-primary));
+  --dc-host-on-accent: var(--color-on-accent, var(--color-on-primary));
+  --dc-host-accent-text: var(--color-text-accent);
+  --dc-host-success: var(--color-text-success, var(--color-success));
+  --dc-host-warning: var(--color-text-warning, var(--color-warning));
+  --dc-host-error: var(--color-text-error, var(--color-danger-text, var(--color-error)));
+  --dc-host-info: var(--color-text-info, var(--color-info));
+  --dc-host-focus: var(--color-focus);
+  --dc-host-radius: var(--radius-element, var(--radius-md));
+  --dc-host-radius-lg: var(--radius-container, var(--radius-lg));
+  --dc-host-font-scale: var(--fs-app);
+}
+/* No on-accent from the app: black or white, whichever the accent's luminance (y) makes at least 4.5:1. */
+@supports (color: color(from red xyz-d65 x y z)) {
+  :root, [data-theme], [data-astryx-theme] {
+    --dc-host-on-accent: var(--color-on-accent, var(--color-on-primary, color(from var(--dc-accent) xyz-d65
+      calc(clamp(0, (0.179 - y) * 99999, 1) * 0.9505) clamp(0, (0.179 - y) * 99999, 1) calc(clamp(0, (0.179 - y) * 99999, 1) * 1.089))));
+    --dc-host-on-error: var(--color-on-error, color(from var(--dc-error) xyz-d65
+      calc(clamp(0, (0.179 - y) * 99999, 1) * 0.9505) clamp(0, (0.179 - y) * 99999, 1) calc(clamp(0, (0.179 - y) * 99999, 1) * 1.089)));
+  }
+}

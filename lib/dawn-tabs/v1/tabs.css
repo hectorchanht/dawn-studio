@@ -1,0 +1,21 @@
+/* Dawn Tab Design — reference styles. One accent, icon + text selected state, >=44px targets. */
+.dtd-tabbar {
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--dtd-border, #d8d2c4);
+}
+.dtd-tabbar::-webkit-scrollbar { display: none; }
+.dtd-tab {
+  min-height: 44px; min-width: 44px; padding: 10px 16px;
+  background: transparent; border: 0; border-bottom: 2px solid transparent;
+  color: var(--dtd-muted, #6b675c); font: inherit; cursor: pointer;
+  touch-action: manipulation; white-space: nowrap;
+}
+.dtd-tab[aria-selected="true"] {
+  color: var(--dtd-text, #1c1a15); border-bottom-color: var(--dtd-accent, #b8860b);
+  font-weight: 600;
+}
+.dtd-tab:focus-visible { outline: 2px solid var(--dtd-accent, #b8860b); outline-offset: 2px; }
+.dtd-panel { padding: 16px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .dtd-tab, .dtd-panel { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,21 @@
+# Keyboard and focus behaviour of the shared controls, in a real browser: gateway tabs, homepage years,
+# the settings sheet every game loads, and the kit files in lib/.
+name: kit-controls
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kit-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps --only-shell chromium
+      - run: node test_kit_controls.mjs

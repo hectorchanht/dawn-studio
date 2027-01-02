@@ -434,6 +434,7 @@
     }
     .hm-year-pill {
       font: 600 .82rem/1 "IBM Plex Mono", monospace;
+      min-height: 44px;
       padding: 8px 14px;
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -1230,7 +1231,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
               <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
-          <div class="activity-years" id="activity-years" role="tablist" aria-label="Year"></div>
+          <div class="activity-years" id="activity-years" data-dtd-tabs role="tablist" aria-label="Year"></div>
           <div id="activity-graph" role="img" aria-label="GitHub contribution heatmap"></div>
           <div class="activity-foot">
             <span class="activity-note" id="activity-note"></span>
@@ -2259,16 +2260,32 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
       return years[years.length - 1];
     }
 
+    var drawnYears = "";
+    /* Arrow keys and the single Tab stop: @dawn-studio/tab-design. Without it every year stays a plain button. */
+    var tabKit = null;
+    if (yearsEl) import("/lib/dawn-tabs/v1/tabs.js").then(function (kit) {
+      tabKit = kit;
+      if (drawnYears) kit.initTabs(yearsEl.parentElement);
+    }).catch(function () {});
+
     function renderYearPills(S) {
       if (!yearsEl) return;
       yearsEl.setAttribute("aria-label", S.yearLabel);
-      var html = "";
-      for (var i = 0; i < state.data.years.length; i++) {
-        var y = state.data.years[i].year;
-        html += '<button type="button" class="hm-year-pill" role="tab" data-year="' + y +
-          '" aria-selected="' + (y === selectedYear ? "true" : "false") + '">' + y + "</button>";
+      var years = state.data.years.map(function (x) { return x.year; });
+      if (years.join() === drawnYears) { // same years: keep the buttons, so the focused one keeps its focus
+        for (var k = 0; k < yearsEl.children.length; k++) {
+          var pill = yearsEl.children[k], on = years[k] === selectedYear;
+          pill.setAttribute("aria-selected", on ? "true" : "false");
+          if (tabKit) pill.tabIndex = on ? 0 : -1;
+        }
+        return;
       }
-      yearsEl.innerHTML = html;
+      drawnYears = years.join();
+      yearsEl.innerHTML = years.map(function (y) {
+        return '<button type="button" class="hm-year-pill dtd-tab" role="tab" data-year="' + y +
+          '" aria-selected="' + (y === selectedYear ? "true" : "false") + '" aria-controls="activity-graph">' + y + "</button>";
+      }).join("");
+      if (tabKit) tabKit.initTabs(yearsEl.parentElement);
     }
 
     function render() {
@@ -2306,6 +2323,15 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
         var btn = ev.target && ev.target.closest ? ev.target.closest("[data-year]") : null;
         if (btn) selectYear(parseInt(btn.getAttribute("data-year"), 10), true);
       });
+      // An arrow key selects a year, then focuses it. The address follows with no history step per key.
+      yearsEl.addEventListener("focusin", function (ev) {
+        var y = parseInt(ev.target.getAttribute("data-year"), 10);
+        if (!state || ev.target.getAttribute("aria-selected") !== "true" || y === selectedYear) return;
+        selectYear(y, false);
+        writeYearURL(y, true);
+      });
+      // The kit also selects on pointerdown, which would change the year when a finger only starts a scroll here.
+      yearsEl.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); }, true);
     }
     window.addEventListener("popstate", function () {
       if (!state) return;

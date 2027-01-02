@@ -36,6 +36,9 @@ jobs:
       - name: Every game sign comes from the ONE shared Dawn Glyph Lib (no private or unregistered signs)
         if: always()
         run: node lib/dawn-glyph/v1/sign-check.js
+      - name: The npm packages in lib still match the registry; a newer release is named
+        if: always()
+        run: node lib/npm-libs.mjs npm
       - name: Every shelf product answers an unknown path with HTTP 404 + the ONE shared Dawn 404 page
         if: always()
         run: node lib/dawn-404/v1/fleet-check.js

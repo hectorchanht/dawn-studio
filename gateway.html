@@ -208,12 +208,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange,#E8590C);out
     </div>
 
     <!-- TABS -->
-    <div class="tabs">
+    <div class="tabs" data-dtd-tabs>
       <div class="tab-list" role="tablist" aria-label="Dawn free apps">
-        <button class="tab-btn" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true" data-tab="all">All Apps</button>
-        <button class="tab-btn" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false" data-tab="music"><span class="dot"></span>OpenMusic</button>
-        <button class="tab-btn" role="tab" id="tab-movies" aria-controls="panel-movies" aria-selected="false" data-tab="movies"><span class="dot"></span>OpenMovies</button>
-        <button class="tab-btn" role="tab" id="tab-future" aria-controls="panel-future" aria-selected="false" data-tab="future"><span class="dot soon"></span>More to Come</button>
+        <button type="button" class="tab-btn dtd-tab" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true" data-tab="all">All Apps</button>
+        <button type="button" class="tab-btn dtd-tab" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false" data-tab="music"><span class="dot"></span>OpenMusic</button>
+        <button type="button" class="tab-btn dtd-tab" role="tab" id="tab-movies" aria-controls="panel-movies" aria-selected="false" data-tab="movies"><span class="dot"></span>OpenMovies</button>
+        <button type="button" class="tab-btn dtd-tab" role="tab" id="tab-future" aria-controls="panel-future" aria-selected="false" data-tab="future"><span class="dot soon"></span>More to Come</button>
       </div>
 
       <!-- PANEL: ALL APPS -->
@@ -518,10 +518,16 @@ function activateTab(name, pushHash){
 }
 tabBtns.forEach(function(btn){
   btn.addEventListener("click", function(){ activateTab(btn.getAttribute("data-tab"), true); });
+  // an arrow key of the tab kit selects a tab, then focuses it
+  btn.addEventListener("focus", function(){ if(btn.getAttribute("aria-selected") === "true") activateTab(btn.getAttribute("data-tab"), true); });
 });
+// the kit also selects on pointerdown, which would switch tabs when a finger only starts a scroll here: a click selects
+document.querySelector(".tab-list").addEventListener("pointerdown", function(e){ e.stopPropagation(); }, true);
+// arrow keys and the single Tab stop: @dawn-studio/tab-design. If it does not load, every tab stays a plain button.
+import("/lib/dawn-tabs/v1/tabs.js").then(function(kit){ kit.initTabs(); }).catch(function(){});
 document.querySelectorAll("[data-goto]").forEach(function(el){
   el.addEventListener("click", function(){
-    activateTab(el.getAttribute("data-goto"), true);
+    document.getElementById("tab-" + el.getAttribute("data-goto")).click();
     document.querySelector(".tabs").scrollIntoView({behavior:"smooth", block:"start"});
   });
 });

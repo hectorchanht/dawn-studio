@@ -1,0 +1,32 @@
+{
+  "dawn-components/v2": {
+    "name": "@dawn-studio/components",
+    "version": "2.0.0",
+    "integrity": "sha512-GEFxAAnO8Hz1FYaHonmMdYFC0hc+xhV74P0nFguS437Gy8ergIj8xB/LxmgEVoxym9NdqYixi1FwS8m28Zl9jg==",
+    "files": {
+      "LICENSE": "bda5ce6b09cf0787affab2dfe90acb02fe5f5b24dd404a0bae0ae81d1613da2a",
+      "bridge.css": "ad2d6459ac94fb21964cfe4518a5b29c0135df22c6d14759487e6fc8f83baf4e",
+      "components.css": "f5ef9df306bbdcc5cbc02c284adce7b7f5110ad53f97d40618550f19f590dd0e",
+      "components.js": "b10e069c0f9b3e129dfa8443ae82acc2870241a99cd4eb19503735dce5e927cc",
+      "core/THIRD-PARTY-NOTICES.txt": "e8bae901d150591bd30101fbbb12eeb1fdd9cd9f12466d52f96834563d383b1a",
+      "core/app.js": "f63bd3fb1e72e36b2392d26e3ef26bf1785c2de8c08221c72e2a25bd24480a29",
+      "core/dialog.js": "c9b56708075dcdc74e1d68b57fa95321014ea47e9f22a41eb8acd54cdb10811a",
+      "core/inputs.js": "720322cbb789dabb962f863bb1762d96ff0c747bf4db35db66b3407753559dc0",
+      "core/popups.js": "3e579f4fcfaaa4a4b1cc155db5fa951378ad4a54a8479188c4d7ddf284b88557",
+      "core/toast.js": "53d20125ba6a27ef3065744fd6bccf16188f4a2348889f9fa81a0b67fda3e5f6",
+      "core/toggles.js": "8134a72ad001a2503a13c0f89966570f36cbe5c537e6637864e3aa86c5e4b205",
+      "core/util.js": "5a8889bd30dfe3298ade849f4afd834362238fcc63b633032392cd2bb37c8a5d",
+      "tokens.css": "efa85b422485dcdbd2e0c738a1acbb961b66311d5884a29ffd578000f627c0c4",
+      "vendor.js": "1315181ff1dd012a3cc4d3d54bf217b0c9bbe4d1f1954bdc1ce2c43dc5a2bce7"
+    }
+  },
+  "dawn-tabs/v1": {
+    "name": "@dawn-studio/tab-design",
+    "version": "1.2.0",
+    "integrity": "sha512-Ej3ReBV3UfP/soBgOjDN2nv+1j0cpHS0YtgjitVJKgCho2X4zCixHQyeI+72R3dpViRUjjCck16u3qHQVxPNVw==",
+    "files": {
+      "tabs.css": "7bae514c6188585a7a9216999055d1571b8d6558793aaaf633f6778cf996ba5d",
+      "tabs.js": "9606d6e2ddecb93db96211521a951570cbe72a100026f6b30539ea5b1f2a86da"
+    }
+  }
+}

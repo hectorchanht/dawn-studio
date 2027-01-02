@@ -1,0 +1,44 @@
+/* Dawn Components — design tokens. Dark default; light theme is warm beige, never pure white.
+   Every token reads a --dc-host-* value first: bridge.css fills those from the app's own tokens. */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --dc-bg: var(--dc-host-bg, #12100d); --dc-surface: var(--dc-host-surface, #1c1915); --dc-surface-2: var(--dc-host-surface-2, #26221c); --dc-card: var(--dc-host-card, #201d18);
+  --dc-text: var(--dc-host-text, #f2ede3); --dc-muted: var(--dc-host-muted, #a49c8d); --dc-border: var(--dc-host-border, #35302a);
+  --dc-accent: var(--dc-host-accent, #d9a441); --dc-on-accent: var(--dc-host-on-accent, #1a1408);
+  --dc-success: var(--dc-host-success, #4caf7d); --dc-warning: var(--dc-host-warning, #e0a63f); --dc-error: var(--dc-host-error, #e0655f); --dc-info: var(--dc-host-info, #5f9de0);
+  --dc-on-error: var(--dc-host-on-error, #1a0807);
+  --dc-focus: var(--dc-host-focus, #e8c37a);
+  --dc-label-min-l: .76; --dc-label-max-l: 1; /* lightness range in which accent-coloured text stays readable on this theme */
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --dc-bg: var(--dc-host-bg, #efece1); --dc-surface: var(--dc-host-surface, #f7f5ee); --dc-surface-2: var(--dc-host-surface-2, #e9e5d8); --dc-card: var(--dc-host-card, #faf8f2);
+  --dc-text: var(--dc-host-text, #221f1a); --dc-muted: var(--dc-host-muted, #655f53); --dc-border: var(--dc-host-border, #d8d2c2);
+  --dc-accent: var(--dc-host-accent, #8a6210); --dc-on-accent: var(--dc-host-on-accent, #fffaf0);
+  --dc-success: var(--dc-host-success, #22724c); --dc-warning: var(--dc-host-warning, #855c0a); --dc-error: var(--dc-host-error, #b3372f); --dc-info: var(--dc-host-info, #2f66a3);
+  --dc-on-error: var(--dc-host-on-error, #fffaf0);
+  --dc-focus: var(--dc-host-focus, #7a5a10);
+  --dc-label-min-l: 0; --dc-label-max-l: .46;
+}
+/* Accent as text: the accent's hue, held in the readable range, whatever accent the user picks. Worked out on each
+   component, so an --dc-accent set on any part of the page is followed. To fix it by hand set --dc-host-accent-text. */
+:where([class^="dc-"], [class*=" dc-"]) {
+  --dc-accent-text: var(--dc-host-accent-text, color-mix(in srgb, var(--dc-accent) 75%, var(--dc-text)));
+}
+@supports (color: oklch(from red l c h)) {
+  :where([class^="dc-"], [class*=" dc-"]) { --dc-accent-text: var(--dc-host-accent-text, oklch(from var(--dc-accent) clamp(var(--dc-label-min-l), l, var(--dc-label-max-l)) c h)); }
+}
+:root {
+  --dc-radius: var(--dc-host-radius, 12px); --dc-radius-lg: var(--dc-host-radius-lg, 16px); --dc-radius-sheet: 28px;
+  /* Size ladder + component sizes: override any of these to resize without forking components.css. */
+  --dc-size-sm: 40px; --dc-size-md: 48px; --dc-size-lg: 56px; --dc-size-xl: 64px;
+  --dc-field-height: 56px; --dc-dialog-width: 560px; --dc-dialog-gutter: 32px; --dc-backdrop: rgb(0 0 0 / .32);
+  --dc-sheet-height: 50dvh; --dc-touch-min: 0px; --dc-space: 16px;
+  /* Text inherits the app's size. Set --dc-font-scale (a number) for a "text size" setting; unset, this line is void. */
+  --dc-font-size: calc(1rem * var(--dc-font-scale, var(--dc-host-font-scale)));
+}
+/* A finger needs to SEE 44px. The small step is for pointers; on touch it is lifted, compact density included. */
+@media (pointer: coarse) { :root { --dc-touch-min: 44px; } }
+[data-density="compact"] {
+  --dc-size-sm: 32px; --dc-size-md: 40px; --dc-size-lg: 48px; --dc-size-xl: 56px; --dc-field-height: 48px; --dc-space: 12px;
+}
