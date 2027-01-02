@@ -31,6 +31,7 @@ jobs:
         run: node lib/dawn-map/v1/fleet-check.js
       - name: Every shelf game keeps the numbers and the monster looks it declared in the ONE shared Dawn Glyph Lib
         if: always()
+        timeout-minutes: 3
         run: node lib/dawn-glyph/v1/fleet-check.js
       - name: Every game sign comes from the ONE shared Dawn Glyph Lib (no private or unregistered signs)
         if: always()
