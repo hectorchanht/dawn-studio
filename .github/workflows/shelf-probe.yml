@@ -32,6 +32,9 @@ jobs:
       - name: Every shelf game keeps the numbers and the monster looks it declared in the ONE shared Dawn Glyph Lib
         if: always()
         run: node lib/dawn-glyph/v1/fleet-check.js
+      - name: Every game sign comes from the ONE shared Dawn Glyph Lib (no private or unregistered signs)
+        if: always()
+        run: node lib/dawn-glyph/v1/fleet-check.js
       - name: Every shelf product answers an unknown path with HTTP 404 + the ONE shared Dawn 404 page
         if: always()
         run: node lib/dawn-404/v1/fleet-check.js
