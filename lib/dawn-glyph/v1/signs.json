@@ -1,5 +1,4 @@
 {
-  "nighthunt": "ICON_PATHS in play/nh-a.js and one sign in play/nh-c.js are its own line icons from before the dictionary; they move over in its next glyph wave (FLEET-ENGINE).",
   "nightwatcher": "not a sign: the plain ring its svg() draws when the shared lib did not load.",
   "orbfall": "JadeFall's pixel hand: one Icon component (jadefall src/lib/Icon.svelte, pixelarticons on a 12x12 grid) matches its pixel creatures; only jade and portal carry a dictionary id. It goes when the lib can draw a sign in pixels."
 }
